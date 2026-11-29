@@ -3,6 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Cheese/Final Cheese Data")]
 public class FinalResultCheese : ScriptableObject
 {
+    //this script will be definition of each cheese
     [Header("ID")]
     public string itemID; //for save system
     public string cheeseName;

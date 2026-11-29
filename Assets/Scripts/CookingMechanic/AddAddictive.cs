@@ -11,14 +11,12 @@ public class AddAddictive : MonoBehaviour
     public RectTransform arrow;
     public RectTransform greenZone;
     public RectTransform orangeZone;
-    [SerializeField] private Image stabilityProgressBar;
 
     private float defaultSpeed;
+    private int successfulHits;
     [SerializeField] private float speed = 1f;
     [SerializeField] private float incrementalSpeed = 20f;
     private float direction = 1f;
-
-    public CookingSessionData session = new CookingSessionData();
 
     [SerializeField] private float leftBound;
     [SerializeField] private float rightBound;
@@ -28,15 +26,12 @@ public class AddAddictive : MonoBehaviour
         thirdPersonController = ThirdPersonController.Instance;
         defaultSpeed = speed;
 
-
         RandomizeOrangeZone();
     }
     void OnEnable()
     {
         //speed = defaultSpeed;
-        session.stability = 100f;
-        session.successfulHits = 0;
-        stabilityProgressBar.fillAmount = session.stability / 100f;
+        successfulHits = 0;
     }
 
     void Update()
@@ -68,7 +63,7 @@ public class AddAddictive : MonoBehaviour
         SoundManager.Instance.PlayUISound(SoundManager.Instance.sprinkleAddictive);
 
         float arrowX = arrow.anchoredPosition.x;
-        session.successfulHits++;
+        successfulHits++;
 
         speed = speed * (100+incrementalSpeed) / 100; // Increase speed after each hit
         
@@ -76,25 +71,23 @@ public class AddAddictive : MonoBehaviour
         if (IsInside(arrow, greenZone))
         {
             //RandomizeOrangeZone();
-
+            CookingManager.Instance.AddMinigameQuality(3f);
             
         }
         else if (IsInside(arrow, orangeZone))
         {
-            session.stability -= 5f;
+            CookingManager.Instance.AddMinigameQuality(2f);
         }
         else
         {
-            session.stability -= 25f;
+            CookingManager.Instance.AddMinigameQuality(-2f);
         }
 
-        // Clamp stability
-        session.stability = Mathf.Clamp(session.stability, 0f, 100f);
-        stabilityProgressBar.fillAmount = session.stability / 100f;
+        // Clamp quality
         ShowSprinkleFeedback();
         RandomizeOrangeZone();
 
-        if (session.successfulHits >= 4)
+        if (successfulHits >= 4)
         {
             FinishMinigame();
             SoundManager.Instance.PlayUISound(SoundManager.Instance.cookingComplete);
@@ -122,7 +115,7 @@ public class AddAddictive : MonoBehaviour
 
         //CheeseData cheese = new CheeseData(session.stability);
         //reset values
-        session.successfulHits = 0;
+        successfulHits = 0;
         speed = defaultSpeed;
 
         // Send to inventory or manager

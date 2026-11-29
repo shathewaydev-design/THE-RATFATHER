@@ -19,6 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 1196a90066fe8421a92333ed2c9c8a38, type: 3}
   ingredientRarity: 0
   type: 1
+  ingredientQuality: 5
   price: 
   basePrice: 0
   maxStack: 10

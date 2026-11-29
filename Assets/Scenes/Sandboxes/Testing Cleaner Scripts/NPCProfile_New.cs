@@ -40,18 +40,19 @@ public class NPCProfile_New : ScriptableObject
 
     private void OnEnable()
     {
-        FavorManager.OnFavorComplete += IncreaseCompFavors;
-        FavorManager.OnTrustReward += IncreaseTrustLevel;
-        FavorManager.OnFavorActivated += SetActiveFavor;
+        //Favor manager is offline rn 11/29/2026
+        // FavorManager.OnFavorComplete += IncreaseCompFavors;
+        // FavorManager.OnTrustReward += IncreaseTrustLevel;
+        //FavorManager.OnFavorActivated += SetActiveFavor;
         UseButton.OnSellAttempt += CheckPreference;
 
     }
 
     private void OnDisable()
     {
-        FavorManager.OnFavorComplete -= IncreaseCompFavors;
-        FavorManager.OnFavorActivated -= SetActiveFavor;
-        FavorManager.OnTrustReward -= IncreaseTrustLevel;
+        // FavorManager.OnFavorComplete -= IncreaseCompFavors;
+        // FavorManager.OnFavorActivated -= SetActiveFavor;
+        //FavorManager.OnTrustReward -= IncreaseTrustLevel;
         UseButton.OnSellAttempt -= CheckPreference;
 
 
@@ -181,7 +182,7 @@ public class NPCProfile_New : ScriptableObject
         state.activeFavor = favorState.favor;
     }
 
-    public bool CheckPreference(FinalResultCheese cheese) // maybe in NPC_New to send through specific profile?
+    public bool CheckPreference(FinalResultCheese_Runtime cheese) // maybe in NPC_New to send through specific profile?
     {
         bool canSell = false;
 

@@ -241,7 +241,7 @@ public class DragObject : MonoBehaviour
         {
             // objectToDrag.layer = LayerMask.NameToLayer("Default");
             SoundManager.Instance.PlayUISound(SoundManager.Instance.addFlavor);
-
+            
             CookingManager.Instance.StartHeat();
         }
     }

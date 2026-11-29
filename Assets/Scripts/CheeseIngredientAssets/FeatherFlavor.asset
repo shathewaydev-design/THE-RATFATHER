@@ -16,8 +16,9 @@ MonoBehaviour:
   description: A light feather. Maybe using this might make you become lighter
   ingredientName: Feather
   icon: {fileID: -969290372, guid: 8d91357996e7540b9be70982afa7a121, type: 3}
-  rarity: 0
+  ingredientRarity: 1
   type: 1
+  ingredientQuality: 15
   price: 100
   basePrice: 100
   maxStack: 10

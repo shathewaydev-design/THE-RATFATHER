@@ -151,7 +151,7 @@ public class DialogueManager_New : MonoBehaviour
             return;
         }
 
-        FavorManager.Instance.StartFavor(currentNPC.GetProfile().GetCurrentFavor());
+        //FavorManager.Instance.StartFavor(currentNPC.GetProfile().GetCurrentFavor());
     }
 
     public void ActivateSelling()

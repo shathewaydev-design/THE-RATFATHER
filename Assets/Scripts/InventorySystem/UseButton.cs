@@ -7,7 +7,7 @@ using System;
 public class UseButton : MonoBehaviour
 {
 
-    public static Func<FinalResultCheese, bool> OnSellAttempt;
+    public static Func<FinalResultCheese_Runtime, bool> OnSellAttempt;
 
     //this script is for the use button that appears when player selects a cheese; 
     // it allows player to consume the cheese or sell it to NPC
@@ -82,7 +82,7 @@ public class UseButton : MonoBehaviour
             if (cheeseSlot.quantity > 0)
             {
                 
-                FinalResultCheese cheeseData = cheeseSlot.finalCheeseData;
+                FinalResultCheese_Runtime cheeseData = cheeseSlot.finalResultCheeseRuntime;
 
                 // Check if the player is allowed to consume this cheese.
                 bool canConsume = CheeseAbilitySystem.Instance.TryConsumeCheese(cheeseData);
@@ -90,10 +90,11 @@ public class UseButton : MonoBehaviour
                 {
                     if(withdrawalMechanicScript != null)
                     {
-                        WithdrawalMechanic.Instance.EatCheese(cheeseSlot.finalCheeseData.cheeseRarity);
+                        WithdrawalMechanic.Instance.EatCheese(cheeseSlot.finalResultCheeseRuntime.finalResultCheese.cheeseRarity);
+                        Debug.Log("Used cheese: " + cheeseSlot.finalResultCheeseRuntime.finalResultCheese.cheeseRarity);
                     }
-                    Debug.Log("Used cheese: " + cheeseSlot.finalCheeseData.cheeseRarity);
-                    inventorySystem.RemoveFinalCheese(cheeseSlot.finalCheeseData, 1);
+                    
+                    inventorySystem.RemoveFinalCheese(cheeseSlot.finalResultCheeseRuntime, 1);
                     // HIDE INFO PANEL
                     InventoryUIController.Instance.HideCheeseInfo();
                     InventoryUIController.Instance.useButton.SetActive(false);
@@ -116,13 +117,13 @@ public class UseButton : MonoBehaviour
             {
 
                 // check npc preference by triggering event
-                bool canSell = OnSellAttempt.Invoke(cheeseSlot.finalCheeseData);
+                bool canSell = OnSellAttempt.Invoke(cheeseSlot.finalResultCheeseRuntime);
 
                 if (canSell)
                 {
-                    inventorySystem.RemoveFinalCheese(cheeseSlot.finalCheeseData, 1); // successful sell? remove cheese
+                    inventorySystem.RemoveFinalCheese(cheeseSlot.finalResultCheeseRuntime, 1); // successful sell? remove cheese
 
-                    int newPrice = cheeseSlot.finalCheeseData.basePrice;
+                    int newPrice = cheeseSlot.finalResultCheeseRuntime.finalResultCheese.basePrice;
 
                     newPrice = 75; // FOR PLAYTESTING PLACEHOLDER
 

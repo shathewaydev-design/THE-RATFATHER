@@ -264,7 +264,7 @@ public class GameManager : MonoBehaviour
 
     //}
 
-    public void SellItem(FinalResultCheese cheese)
+    public void SellItem(FinalResultCheese_Runtime cheese)
     {
         // logic will become more complicated later on
         // can check if rat wants the cheese here later

@@ -198,7 +198,7 @@ public class InventoryUIController : MonoBehaviour
     {
         itemInfoPanel.Hide();
     }
-    public void ShowCheeseInfo(FinalResultCheese data)
+    public void ShowCheeseInfo(FinalResultCheese_Runtime data)
     //for more details TextBox
     {
         itemInfoPanel.ShowCheese(data);

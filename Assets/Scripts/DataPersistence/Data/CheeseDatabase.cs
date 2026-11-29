@@ -5,12 +5,12 @@ using UnityEngine;
     menuName = "Database/Cheese Database")]
 public class CheeseDatabase : ScriptableObject
 {
-    public List<FinalResultCheese> allIngredients;
+    public List<FinalResultCheese> allCheeses;
 
     public FinalResultCheese GetCheeseByID(string id)
     {
-        return allIngredients.Find(
-            ingredient => ingredient.itemID == id
+        return allCheeses.Find(
+            cheese => cheese.itemID == id
         );
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,9 +21,36 @@ public class CookingStepUI
     public GameObject root;     // container object
     public Animator animator;   // for punch/glow/etc
 }
+//Keep track of ingredient quality and minigame quality
+[Serializable]
+public class CookingSessionData
+{
+    public float ingredientQuality;
+    public float minigameQuality;
+
+    public float totalQuality => ingredientQuality + minigameQuality;
+
+    public void Reset()
+    {
+        ingredientQuality = 0f;
+        minigameQuality = 0f;
+    }
+
+    public Quality GetQualityTier()
+    {
+        if (totalQuality >= 60f)
+            return Quality.High;
+
+        if (totalQuality > 30f)
+            return Quality.Medium;
+
+        return Quality.Low;
+    }
+}
 public class CookingManager : MonoBehaviour, IInteractable
 {
     public static CookingManager Instance;
+    public CookingSessionData session = new CookingSessionData();
 
     [Header("Camera")]
     public CinemachineCamera playerCamera;
@@ -51,6 +79,10 @@ public class CookingManager : MonoBehaviour, IInteractable
     public List<CheeseButton> selectedCheeses = new List<CheeseButton>();//store selected cheeses that are selected when player click on CheeseButton.
     public List<CheeseRecipeTemplate> allRecipes;//all cheese recipes
     private CheeseRecipeTemplate currentRecipe;
+
+    public IngredientButton selectedMilk { get; private set; }
+    public IngredientButton selectedFlavor { get; private set; }
+    public IngredientButton selectedActiveIngredient { get; private set; }
 
     [Header("UI")]
     public Animator promptAnimator;
@@ -229,6 +261,46 @@ public class CookingManager : MonoBehaviour, IInteractable
         CheckRecipe();
         
     }
+/////REPLACE VISUALS WHEN SELECTING INGREDIENTS////
+    public void SetSelectedIngredients(IngredientButton milk, IngredientButton flavor, IngredientButton active)
+    {
+        selectedMilk = milk;
+        selectedFlavor = flavor;
+        selectedActiveIngredient = active;
+    }
+/////COOKING QUALITY CALCULATOR////
+
+    public void StartNewCookingSession()
+    {
+        session.Reset();
+        CalculateIngredientQuality();
+        StartPourMilk();
+    }
+
+    public void AddMinigameQuality(float amount)
+    {
+        session.minigameQuality += amount;
+        ShowQualityFeedback(amount);
+    }
+
+    public void ShowQualityFeedback(float amount)
+    {
+        //this will be moved to a script that handles UI later
+        Debug.Log($"+{amount} Quality!");
+    }
+
+    public void CalculateIngredientQuality()
+    {
+        session.ingredientQuality = 0f;
+
+        foreach (IngredientButton ingredient in selectedIngredients)
+        {
+            session.ingredientQuality += ingredient.inventorySlot.itemData.ingredientQuality;
+        }
+
+        //qualityUI.UpdateQuality(session.TotalQuality);
+    }
+    
 /////CHEESE RECIPES AND CRAFTING CHEESE////
     
     public CheeseRecipeTemplate GetMatchingRecipe(List<IngredientButton> selectedIngredients)
@@ -295,8 +367,11 @@ public class CookingManager : MonoBehaviour, IInteractable
             Debug.LogWarning("No recipe cached");
             return;
         }
+
+        FinalResultCheese_Runtime craftedCheese = new FinalResultCheese_Runtime(currentRecipe.resultCheese, session.GetQualityTier());
+        GivePlayerCheese(craftedCheese);
         
-        GivePlayerCheese(currentRecipe.resultCheese);
+        //GivePlayerCheese(currentRecipe.resultCheese);
         NotificationUIController.Instance.ShowNotification($"{currentRecipe.resultCheese.cheeseName} is added");
         //show UI notification then remove the cached selectedIngredients
         foreach (IngredientButton ingredient in selectedIngredients)
@@ -309,7 +384,11 @@ public class CookingManager : MonoBehaviour, IInteractable
         currentRecipe = null;
     }
     
-    public void GivePlayerCheese(FinalResultCheese cheese)
+    // public void GivePlayerCheese(FinalResultCheese cheese)
+    // {
+    //     InventorySystem.Instance.AddFinalCheese(cheese);
+    // }
+    public void GivePlayerCheese(FinalResultCheese_Runtime cheese)
     {
         InventorySystem.Instance.AddFinalCheese(cheese);
     }

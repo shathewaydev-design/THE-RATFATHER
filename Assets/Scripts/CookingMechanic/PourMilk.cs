@@ -13,16 +13,22 @@ public class PourMilkStep : MonoBehaviour
     [SerializeField] private float startingRotation = 90f;
     public float targetMin = 40f;
     public float targetMax = 60f;
-
+    //targetMin and targetMax will be randomized, the zone is smaller for higher quality ingredients
     private float currentFill = 0f;
     public ThirdPersonController thirdPersonController;
+    [Header("Milk Carton objects")]
+    [SerializeField] private GameObject expiredMilkCarton;
+    [SerializeField] private GameObject freshMilkCarton;
+    [SerializeField] private GameObject premiumMilkCarton;
     
-    void Start ()
+    void Start()
     {
         thirdPersonController = ThirdPersonController.Instance;
     }
     void OnEnable()
-    {        //reset values
+    {        
+        //reset values
+        UpdateMilkVisual();
         currentFill = 0f;
         progressBar.fillAmount = currentFill / 100.0f;
         milkCarton.rotation = Quaternion.Euler(milkCarton.rotation.x, milkCarton.rotation.y, startingRotation);
@@ -81,18 +87,47 @@ public class PourMilkStep : MonoBehaviour
             Evaluate();
         }
     }
+    void UpdateMilkVisual()
+    {
+        var selectedMilk = CookingManager.Instance.selectedMilk;
 
+        if (selectedMilk == null) return;
+
+        expiredMilkCarton.SetActive(false);
+        freshMilkCarton.SetActive(false);
+        premiumMilkCarton.SetActive(false);
+
+        switch (selectedMilk.inventorySlot.itemData.itemID)
+        {
+            case "expiredMilk":
+                expiredMilkCarton.SetActive(true);
+                
+                break;
+
+            case "freshMilk":
+                freshMilkCarton.SetActive(true);
+                
+                break;
+
+            case "premiumMilk":
+                premiumMilkCarton.SetActive(true);
+                
+                break;
+        }
+    }
     void Evaluate()
     {
         bool finishPour = false;
         if (currentFill >= targetMin && currentFill <= targetMax)
         {
             //Debug.Log("Perfect pour");
+            CookingManager.Instance.AddMinigameQuality(8f);
             finishPour = true;
         }
         if(currentFill > targetMax)
         {
             //Debug.Log("Overpour penalty");
+            CookingManager.Instance.AddMinigameQuality(-5f);
             finishPour = true;
         }
         if(finishPour)

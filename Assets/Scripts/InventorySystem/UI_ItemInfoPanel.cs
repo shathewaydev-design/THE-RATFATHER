@@ -17,8 +17,8 @@ public class UI_ItemInfoPanel : MonoBehaviour
     public GameObject effectContainer;
     public Text effectText;
 
-    public GameObject stabilityContainer;
-    public Text stabilityText;
+    public GameObject qualityContainer;
+    public Text qualityText;
     // Optional fields (hidden for cheese)
     public GameObject ingredientTypeContainer;
     public Text ingredientTypeText;
@@ -31,27 +31,29 @@ public class UI_ItemInfoPanel : MonoBehaviour
         rarityText.text = data.ingredientRarity.ToString();
         descriptionText.text = data.description;
         ingredientTypeText.text = data.type.ToString();
-
+        qualityText.text = data.ingredientQuality.ToString();
         //Show fields relevant to ingredients
         ingredientTypeContainer.SetActive(true);
+        qualityContainer.SetActive(true);
 
         // Hide fields not used by ingredients
         basePriceContainer.SetActive(false);
         effectContainer.SetActive(false);
-        stabilityContainer.SetActive(false);
+        
     }
-    public void ShowCheese(FinalResultCheese data)
+    public void ShowCheese(FinalResultCheese_Runtime data)
     {
         itemInfoPanelGameObject.SetActive(true);
 
-        nameText.text = data.cheeseName;
-        rarityText.text = data.cheeseRarity.ToString();
-        descriptionText.text = data.description;
-        basePriceText.text = data.basePrice.ToString();
+        nameText.text = data.finalResultCheese.cheeseName;
+        rarityText.text = data.finalResultCheese.cheeseRarity.ToString();
+        descriptionText.text = data.finalResultCheese.description;
+        basePriceText.text = data.finalResultCheese.basePrice.ToString();
+        qualityText.text = data.quality.ToString();
         //Show fields relevant to cheese
         effectContainer.SetActive(true);
         basePriceContainer.SetActive(true);
-        stabilityContainer.SetActive(true);
+        qualityContainer.SetActive(true);
         // Hide fields not used by cheese
         ingredientTypeContainer.SetActive(false);
         

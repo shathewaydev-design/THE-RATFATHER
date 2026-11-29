@@ -27,8 +27,8 @@ public class UI_CheeseInventorySlot : MonoBehaviour
     //grab data from the inventory slot and display the UI elements accordingly
     {
         //ingredientButton.Initialize(recipeMenuUI);
-        icon.sprite = cheeseInventorySlot.finalCheeseData.icon;
-        cheeseNameText.text = cheeseInventorySlot.finalCheeseData.cheeseName;
+        icon.sprite = cheeseInventorySlot.finalResultCheeseRuntime.finalResultCheese.icon;
+        cheeseNameText.text = cheeseInventorySlot.finalResultCheeseRuntime.finalResultCheese.cheeseName;
 
         quantityText.text = cheeseInventorySlot.quantity.ToString();
         //ingredientButton.type = cheeseInventorySlot.finalCheeseData.type;

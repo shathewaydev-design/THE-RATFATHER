@@ -19,6 +19,7 @@ public class CheeseIngredientData : ScriptableObject
     [Header("Gameplay")]
     public IngredientRarity ingredientRarity;
     public IngredientType type;
+    public float ingredientQuality;
 
     [Header("Economy")]
     public string price;

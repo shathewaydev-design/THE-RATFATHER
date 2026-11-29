@@ -200,16 +200,23 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
         OnInventoryChange?.Invoke(item, null); // soph added
     }
     /// Add and remove final result cheese
-    public void AddFinalCheese(FinalResultCheese cheese, int amount = 1)
+    public void AddFinalCheese(FinalResultCheese_Runtime cheese, int amount = 1)
     {
         int remaining = amount;
 
         // fill existing stacks first
         foreach (CheeseInventorySlot slot in cheeseInventory)
         {
-            if (slot.finalCheeseData == cheese && !slot.IsFull())
+            bool sameCheese =
+                slot.finalResultCheeseRuntime.finalResultCheese == cheese.finalResultCheese &&
+                slot.finalResultCheeseRuntime.quality == cheese.quality;
+            //check if the [quality] of FinalResultCheese_Runtime (being added from minigame/quest) is the same (quality) with FinalResultCheese (inside inventory)
+            //check if the same cheese
+            //if yes, increase stack
+            //if no, create new stack
+            if (sameCheese && !slot.IsFull())
             {
-                int spaceLeft = cheese.maxStack - slot.quantity;
+                int spaceLeft = cheese.finalResultCheese.maxStack - slot.quantity;
 
                 int amountToAdd = Mathf.Min(spaceLeft, remaining);
 
@@ -228,7 +235,7 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
         // create new stacks if needed
         while (remaining > 0)
         {
-            int amountToAdd = Mathf.Min(cheese.maxStack, remaining);
+            int amountToAdd = Mathf.Min(cheese.finalResultCheese.maxStack, remaining);
 
             CheeseInventorySlot newSlot =
                 new CheeseInventorySlot(cheese, amountToAdd);
@@ -239,15 +246,16 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
         }
 
         RefreshCheeseUI();
-        OnInventoryChange?.Invoke(null, cheese); // soph added
+        OnInventoryChange?.Invoke(null, cheese.finalResultCheese); // soph added
 
         //Debug.Log($"Added {item.ingredientName}");
     }
-    public bool ContainsCheese(FinalResultCheese cheese)
+    public bool ContainsCheese(FinalResultCheese_Runtime cheese)
     {
         foreach (CheeseInventorySlot slot in cheeseInventory)
         {
-            if (slot.finalCheeseData == cheese)
+            if (slot.finalResultCheeseRuntime.finalResultCheese == cheese.finalResultCheese
+                && slot.finalResultCheeseRuntime.quality == cheese.quality)
             {
                 return true;
             }
@@ -257,7 +265,7 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
     }
 
 
-    public void RemoveFinalCheese(FinalResultCheese cheese, int amount = 1)
+    public void RemoveFinalCheese(FinalResultCheese_Runtime cheese, int amount = 1)
     {
         int remaining = amount;
 
@@ -267,7 +275,8 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
         {
             CheeseInventorySlot slot = cheeseInventory[i];
 
-            if (slot.finalCheeseData == cheese)
+            if (slot.finalResultCheeseRuntime.finalResultCheese == cheese.finalResultCheese
+            && slot.finalResultCheeseRuntime.quality == cheese.quality)
             {
                 if (slot.quantity > remaining)
                 {
@@ -286,7 +295,7 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
         }
 
         RefreshCheeseUI();
-        OnInventoryChange?.Invoke(null, cheese); // soph added
+        OnInventoryChange?.Invoke(null, cheese.finalResultCheese); // soph added
 
     }
 
@@ -324,16 +333,19 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
         //load cheese
         foreach (CheeseSaveData savedItem in data.playerCheese)
         {
-            FinalResultCheese cheese =
+            // Retrieve the shared ScriptableObject definition
+            FinalResultCheese cheeseData =
                 cheeseDatabase.GetCheeseByID(savedItem.itemID);
 
-            if (cheese == null)
+            if (cheeseData == null)
             {
                 Debug.LogWarning("Could not find cheese: " + savedItem.itemID);
                 continue;
             }
+            FinalResultCheese_Runtime runtimeCheese =
+                new FinalResultCheese_Runtime(cheeseData, savedItem.quality);
 
-            CheeseInventorySlot newSlot = new CheeseInventorySlot(cheese, savedItem.quantity);
+            CheeseInventorySlot newSlot = new CheeseInventorySlot(runtimeCheese, savedItem.quantity);
 
             cheeseInventory.Add(newSlot);
         }
@@ -368,12 +380,13 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
 
         foreach (CheeseInventorySlot slot in cheeseInventory)
         {
-            if (slot.finalCheeseData == null)
+            if (slot.finalResultCheeseRuntime.finalResultCheese == null || slot.finalResultCheeseRuntime.finalResultCheese == null)
                 continue;
 
             CheeseSaveData savedItem = new CheeseSaveData(
-                slot.finalCheeseData.itemID,
-                slot.quantity
+                slot.finalResultCheeseRuntime.finalResultCheese.itemID,
+                slot.quantity,
+                slot.finalResultCheeseRuntime.quality
             );
 
             data.playerCheese.Add(savedItem);

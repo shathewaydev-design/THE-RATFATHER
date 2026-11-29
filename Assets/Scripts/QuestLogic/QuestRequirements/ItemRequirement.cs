@@ -7,9 +7,9 @@ public class ItemRequirement : QuestRequirement
    // public InventorySystem inventorySystem;
 
     public CheeseIngredientData item;
-    public override bool CheckRequirement()
-    {
-        //throw new System.NotImplementedException();
-        return InventorySystem.Instance.Inventory.ContainsKey(item);
-    }
+    // public override bool CheckRequirement()
+    // {
+    //     //throw new System.NotImplementedException();
+    //     return InventorySystem.Instance.Inventory.ContainsKey(item);
+    // }
 }

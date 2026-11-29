@@ -31,7 +31,7 @@ public class CheeseButton : MonoBehaviour
         {
             isSelected = true;
             // SHOW INFO PANEL
-            InventoryUIController.Instance.ShowCheeseInfo(cheeseInventorySlot.finalCheeseData);
+            InventoryUIController.Instance.ShowCheeseInfo(cheeseInventorySlot.finalResultCheeseRuntime);
             ClearSelectedCheese();//if the player already has a selected cheese, 
             CacheSelectedCheese();//replace it with the new one
         }

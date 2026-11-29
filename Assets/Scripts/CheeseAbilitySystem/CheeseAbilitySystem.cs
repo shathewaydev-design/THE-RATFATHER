@@ -33,12 +33,12 @@ public class CheeseAbilitySystem : MonoBehaviour
  
     
     
-    public bool TryConsumeCheese(FinalResultCheese finalResultCheese)
+    public bool TryConsumeCheese(FinalResultCheese_Runtime finalResultCheeseRuntime)
     {
-        if (finalResultCheese == null)
+        if (finalResultCheeseRuntime == null)
             return false;
 
-        switch (finalResultCheese.cheeseType)
+        switch (finalResultCheeseRuntime.finalResultCheese.cheeseType)
         {
             case CheeseType.Upper:
 

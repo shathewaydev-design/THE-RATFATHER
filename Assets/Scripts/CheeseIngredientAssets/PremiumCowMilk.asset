@@ -16,8 +16,9 @@ MonoBehaviour:
   description: Premium milk
   ingredientName: Premium Cow Milk
   icon: {fileID: 21300000, guid: 9d69e8784297a4a60a023bfde1a18e29, type: 3}
-  ingredientRarity: 0
+  ingredientRarity: 2
   type: 0
+  ingredientQuality: 30
   price: 100
   basePrice: 100
   maxStack: 10

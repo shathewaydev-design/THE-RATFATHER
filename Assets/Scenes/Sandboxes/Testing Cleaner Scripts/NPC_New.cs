@@ -46,7 +46,7 @@ public class NPC_New : MonoBehaviour, IInteractable
     {
         // laptop.PriceChanged += OnPriceChanged;
         NPCProfile_New.OnTrustLevelChange += CheckTrustLevel;
-        FavorManager.OnFavorComplete += CompletedFavor;
+        //FavorManager.OnFavorComplete += CompletedFavor;
 
 
     }
@@ -54,7 +54,7 @@ public class NPC_New : MonoBehaviour, IInteractable
     void OnDisable()
     {
         NPCProfile_New.OnTrustLevelChange -= CheckTrustLevel;
-        FavorManager.OnFavorComplete -= CompletedFavor;
+        //FavorManager.OnFavorComplete -= CompletedFavor;
     }
 
     public void Interact()

@@ -5,6 +5,8 @@ using Yarn.Unity;
 
 public class FavorManager : MonoBehaviour
 {
+    /*OFFLINE THIS SCRIPT 11/29/2026
+    
     public static FavorManager Instance;
 
     // action on favor activated
@@ -135,7 +137,7 @@ public class FavorManager : MonoBehaviour
         }
     }
 
-    public void CheckItemObtained(CheeseIngredientData item, FinalResultCheese cheese)
+    public void CheckItemObtained(CheeseIngredientData item, FinalResultCheese_Runtime cheese)
     {
         foreach (FavorState state in activeFavors)
         {
@@ -221,7 +223,7 @@ public class FavorManager : MonoBehaviour
         }
 
     }
-    public void CheckTrade(NPCProfile rat, FinalResultCheese item)
+    public void CheckTrade(NPCProfile rat, FinalResultCheese_Runtime item)
     {
         foreach (FavorState state in activeFavors)
         {
@@ -277,5 +279,5 @@ public class FavorManager : MonoBehaviour
 
     }
 
-
+    */
 }

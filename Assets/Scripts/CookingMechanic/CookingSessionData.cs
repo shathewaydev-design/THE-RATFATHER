@@ -1,6 +1,9 @@
+using UnityEngine;
+using System;
+
 [System.Serializable]
-public class CookingSessionData
+public class CookingSessionDatah
 {
-    public float stability = 100f;
+    public float quality = 0f;
     public int successfulHits = 0;
 }

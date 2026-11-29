@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using System.Collections;
 using System.Collections.Generic;
 using StarterAssets;
@@ -11,11 +12,24 @@ public class CursorManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        thirdPersonController = ThirdPersonController.Instance;
+        
     }
+    
     private void Start()
     {
-        thirdPersonController.OnToggleCursor += ToggleCursor;
+        thirdPersonController = ThirdPersonController.Instance;
+
+        if (thirdPersonController != null)
+        {
+            thirdPersonController.OnToggleCursor += ToggleCursor;
+        }
+    }
+    private void OnDestroy()
+    {
+        if (thirdPersonController != null)
+        {
+            thirdPersonController.OnToggleCursor -= ToggleCursor;
+        }
     }
 
     public void ToggleCursor()//for debugging purposes

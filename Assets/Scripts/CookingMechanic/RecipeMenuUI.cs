@@ -62,6 +62,9 @@ public class RecipeMenuUI : MonoBehaviour
 
     public void OnCookPressed()
     {
+        //pass reference to Cooking Manager so we can visually replace each ingredient based on selection
+        CookingManager.Instance.SetSelectedIngredients(selectedMilk, selectedFlavor, selectedActiveIngredient);
+
         currentRecipe = CookingManager.Instance.GetMatchingRecipe(CookingManager.Instance.selectedIngredients);//cache this recipe
         if(currentRecipe == null)
         {
@@ -69,7 +72,7 @@ public class RecipeMenuUI : MonoBehaviour
             return;
         }
         // Valid recipe
-        CookingManager.Instance.StartPourMilk();
+        CookingManager.Instance.StartNewCookingSession();
         cookButton.interactable = false;
 
         ResetSelections();

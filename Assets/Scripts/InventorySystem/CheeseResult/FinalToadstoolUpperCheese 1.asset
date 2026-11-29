@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FinalResultCheese
   itemID: toadstoolUpperCheese
   cheeseName: Mushroom Upper Cheese
-  cheeseRarity: 1
+  cheeseRarity: 0
   cheeseType: 0
-  stability: 2
+  quality: 0
   icon: {fileID: 21300000, guid: b28381f902ae8454ba3020ffda0994bb, type: 3}
   description: Upper Cheese
   basePrice: 75

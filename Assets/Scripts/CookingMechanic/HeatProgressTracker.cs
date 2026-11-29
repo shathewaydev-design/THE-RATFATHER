@@ -116,6 +116,8 @@ public class HeatProgressTracker : MonoBehaviour
     private void EvaluateDoness()
     {
         Debug.Log("Dish is done!");
+        //CookingManager.Instance.AddMinigameQuality(10f);
+        
         currentDoness = 0f;//reset doness for next time
         donessProgressBar.fillAmount = 0f;
         canPump = true;
