@@ -8,7 +8,7 @@ public class NPCProfile : ScriptableObject
 {
 
     public string npcName;
-    public NPCState npcState = new NPCState();
+    //public NPCState npcState = new NPCState();
 
     public CheeseType typePreference;
     public Quality qualityPreference;

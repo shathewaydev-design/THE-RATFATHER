@@ -56,7 +56,7 @@ public class InteractionScript : MonoBehaviour
                 }
 
                 interactablesInRange[closestInteractableIndex].Interact();
-                interactablesInRange.RemoveAt(closestInteractableIndex);//remove from list to avoid bug
+                //interactablesInRange.RemoveAt(closestInteractableIndex);//remove from list to avoid bug
 
                 // IInteractable closest = null;
                 // float closestDistance = Mathf.Infinity;

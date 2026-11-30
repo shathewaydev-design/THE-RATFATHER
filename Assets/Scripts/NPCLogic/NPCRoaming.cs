@@ -6,7 +6,7 @@ public class NPCRoaming : MonoBehaviour
 
     [SerializeField] private NavMeshAgent agent;
 
-    [SerializeField] private float roamRadius = 10f;
+    [SerializeField] private float roamRadius = 0f;
     [SerializeField] private float minWaitTime = 2f;
     [SerializeField] private float maxWaitTime = 5f;
 

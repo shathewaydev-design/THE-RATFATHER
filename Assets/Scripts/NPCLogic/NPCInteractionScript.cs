@@ -7,42 +7,48 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
 {
 
     [SerializeField] private NPCProfile profile;
+    private NPCState npcState;
 
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI npcName;
     public Animator promptAnimator;
     [SerializeField] private GameObject promptCanvas;
-    [SerializeField] private GameObject TrustPanel;
-    [SerializeField] private GameObject TrustIndicator;
+    // [SerializeField] private GameObject TrustPanel;
+    // [SerializeField] private GameObject TrustIndicator;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created   
-    void Start()
+
+    private void Awake()
     {
-        NPCState npcState = new NPCState();
+        npcState = new NPCState();
         npcState.hasMetPlayer = false;
         npcState.isCustomer = false;
         npcState.currDialogueNode = profile.introNode;
+        if (profile == null)
+        {
+            UnityEngine.Debug.LogError($"NPC Profile missing on {gameObject.name}");
+            return;
+        }
+        //profile.npcState = npcState;
 
-        profile.npcState = npcState;
-
+        if (npcName != null)
+            npcName.text = profile.npcName;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
+    // void Update()
+    // {
 
-    }
+    // }
 
 
-    void OnEnable()
-    {
+    // void OnEnable()
+    // {
 
-    }
+    // }
 
-    void OnDisable()
-    {
+    // void OnDisable()
+    // {
 
-    }
+    // }
 
     public void Interact()
     {
@@ -50,7 +56,7 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
         // currDialogueNode, THEN SIMPLY JUST CALL DialogueManager.Instance.StartConversation(profile.introNode); HERE!!!
         // FIGURE IT OUT PLEASE
 
-
+        /*
         if (!profile.npcState.hasMetPlayer)
         {
             // ALSO NEED TO CHECK IF THE FREE SAMPLE WAS SUCCESFUL
@@ -74,6 +80,16 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
 
         // trigger new dialoguemanager (yarnspinner) with profile.customerNode
         DialogueManager.Instance.StartConversation(profile.customerNode);
+        */
+        if (profile == null)
+            return;
+
+        if (DialogueManager.Instance == null)
+        {
+            UnityEngine.Debug.LogError("DialogueManager instance missing!");
+            return;
+        }
+        DialogueManager.Instance.StartConversation(npcState.currDialogueNode);
         UnityEngine.Debug.Log("talk npc");
     }
 

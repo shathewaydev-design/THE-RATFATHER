@@ -34,19 +34,19 @@ public class DialogueManager : MonoBehaviour
 
         // SWITCH INPUT MAP
         ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Mouse");
-        CursorManager.Instance.LockCursor();
+        CursorManager.Instance.UnlockCursor();
 
         // TELL YARNSPINNER DIALOGUE SYSTEM TO PLAY DIALOGUE
         customLineAdvancer.OnDialogueStarted();
         dialogueRunner.StartDialogue(dialogueNode);
-
+        UIManager_New.Instance.ShowDialoguePanel();
     }
 
     public void EndConversation() // CALLED VIA DIALOGUE RUNNER
     {
         // SWITCH INPUT MAP
         ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Player");
-        CursorManager.Instance.UnlockCursor();
+        CursorManager.Instance.LockCursor();
 
         // DISABLE FURTHER INPUT
         customLineAdvancer.OnDialogueComplete();
