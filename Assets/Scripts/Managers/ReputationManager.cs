@@ -149,7 +149,7 @@ public class ReputationManager : MonoBehaviour
 
         Instance = this;
 
-        currentReputation = 50;
+        currentReputation = 0; // THIS DATA NEEDS TO BE PERSISTANT. THIS MAY NOT BE THE BEST PLACE TO SET IT THEN
     }
 
 }
