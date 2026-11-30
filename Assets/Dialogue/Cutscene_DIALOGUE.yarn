@@ -1,4 +1,182 @@
-﻿title: Cutscene_DIALOGUE
+title: Cutscene_DIALOGUE
 ---
-This is an example of a Yarn Spinner script. Write your dialogue here!
+//After selling for a while Remi comes up to you.
+title: Renatto_Sees_A_Friend
+---
+Soldato lies on the floor motionless.
+Renatto: Huh...
+Renatto: Did I really kill him.
+Renatto: Oh fuck thats bad.
+Renatto: Well. He hurt Tommy. He deserves it.
+...
+Renatto: Huh...
+Renatto: What's that..
+Renatto: ...
+Renatto: ...
+Renatto: Tommy..
+Renatto: TOMMY!
+They dissapear behind the buildings.
+Renatto: I'm not leaving you.
+...
+...
+Renatto: Huss
+Renatto: Huss!
+Renatto: Huss!
+...
+...
+Renatto: Woah...
+
+---
+
+title: Renatto_Gets_A_Gift
+---
+Renatto: Morning already.
+Renatto: Time to start my day as a successfull drug dealer.
+Renatto: My mother would be proud of me.
+Renatto: Huh...
+Renatto: Oooh shit francheesqua. Is it my birthday or something.
+Renatto: I hope its not Valentines...Shit I really gotta get a calendar in here.
+Renatto: Wonder what it is?
+...
+...
+Renatto: What is this.....
+Renatto: Tom...
+Tommy has a piercing just like this...
+Renatto: What else is.
+Renatto: How did...How did they get these...
+Renatto: ....
+Renatto: Tommy....Tommy...Tommy...
+Renatto: Oh fuck.
+Renatto: Oh fuck!
+Renatto: OH FUCK!
+Renatto: What have I done.
+Renatto: I have to go.
+---
+
+title: Renatto_Gets_A_LAPDANCE
+---
+
+Renatto: God this better not be some kind of trap.
+Renatto: Huh... what should I do?
+Renatto: ....
+Renatto: Guess I'll sit down.
+Renatto: God I look like a loser down here.
+...
+A noise erupts in the distance
+Renatto: Oh shit she's here.
+Renatto: Okay Tommy...gonna do this for you.
+The informant enters.
+Renatto: Alright listen here you...
+Renatto: You're withholding someone pretty important to me and I dont feel like playing games with you.
+Renatto: You either tell me where he is right now. 
+Renatto: Or I make you tell me.
+Informant: Quite eager, are we?
+Renatto: Gulp...
+Informant: I admire this passion, but we're going to run this my way.
+Renatto: Oh okay.
+Informant: And one more thing. 
+Informant: If you even think about touching me.
+Informant: I'll add another hole into that ear of yours.
+Renatto: Yes Ma'am.
+Renatto: Honestly you don't even have to say it twice.
+Renatto: I pretty much got the gist of it. I'm cool. We cool. It's all cool.
+Informant: I didn't ask twice.
+Renatto: Even better. Sorry about my little outburst I am a profound respector of women. I just didnt expect you to be so...tiny. 
+Renatto: I was kinda expecting 6ft goth dominatrix vibes from your voice. But this is just..
+Informant: What?
+Renatto: I just really have to find someone. Someone important to me. I've been on edge lately.
+Informant: Tommy.
+Renatto: Yes him. So you know him them. Awesome well, I know Tommy too. We go way back.
+Renatto: It's pretty elementary you know.
+Informant: Renatto.
+Renatto: Yes? 
+Informant: I need to come closer so I can tell you what you want to know.
+Renatto: Woah. What are you doing?
+Renatto: This is close enough.
+Renatto: Oh my lord.
+Informant: It's less suspicious that way.
+Renatto: Uhm theres really no need to do all this.
+Renatto: I have a girlfriend back home, and I'm a pretty loyal guy so could you kindly get off of me.
+Informant: Don't get too excited. I haven't even told you any information.
+Informant: The casino is owned by the famous de Meaux cousins. One owns the strip club, the other manages the casino. 
+Informant: At this time of night they'll probably be betting high stakes. Make sure you have enough money to buy in.
+Renatto: Okay...
+Informant: So I need you to take care of them.
+Renatto: What?
+Informant: Take care of them?
+Renatto: What do you mean take care of them.
+Informant: Like you did Soldato.
+Informant: Do it again.
+Renatto: Do it again! I can't just do that again.
+Informant: Once you kill them I'll tell you what I know about Tommy.
+Renatto: Wait a second.. you want me to do what? Soldato was an accident. 
+Renatto: This is.. 
+Renatto: How am I even supposed to get tp them.
+Informant: If you want to save your little boyfriend. You're gonna have to figure it out.
+Informant: They like to bet. Use that.
+Renatto: And how am I sure this will lead me to Tommy? How can I trust you.
+Informant: Look... I don't know your little friend. But you're doing something good here.
+Informant: Something big potentially. So I want to help you.
+Informant: He doesn't have much time you know.
+Informant: The don likes her cheese fresh.
+The informant hops of Renatto's lap. She leaves.
+Renatto: Wait. Wait come back!
+Renatto: Fuck she's gone...
+...
+...
+Renatto: The casino cousins huh...
+Renatto: Alright then.
+
+---
+title: INSERT CASINO COUSINS
+---
+
+they do not exist....
+---
+
+---
+title: Renatto_Takes_A_Voyage
+---
+...
+...
+Renatto: There it is.
+Renatto: Wow she's actually knows her shit.
+Renatto: Gotta get rid of this guard.
+Urgggh.
+...
+Ughh...
+Renatto: Hyah.
+Renatto: Hyah.
+Renatto: Hyahhhh.
+Renatto: On your feet rat.
+Guard: Who do you think you are? Get away from this boat!
+Renatto: That can't happen.
+Guard: Im not going-
+Renatto: You don't have to say it twice.
+...
+...
+Quickdraw....
+The art of drawing a revolver from a holster. Then firing at a target as fast and accurately as possible.
+Rats dont have guns...
+So we gave them knives...
+
+Renatto: I've trained for this day.
+Renatto: Sensei.
+Renatto: Arigatōgozaimashita
+Sensai: Otsukaresame desu Reno.
+...
+...
+...
+
+Renatto: KYAH!
+...
+...
+Renatto: An honorable opponent. 
+Renatto: Maybe just maybe if it were another day... another quest. If I wasn't destined for this.
+Renatto: Maybe things would have turned out differently.
+Renatto: But you should know. If you decide to live by the blade. 
+Renatto: Prepare to die by it.
+...
+...
+
 ===
