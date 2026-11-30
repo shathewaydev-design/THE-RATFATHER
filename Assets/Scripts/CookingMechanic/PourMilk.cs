@@ -99,17 +99,17 @@ public class PourMilkStep : MonoBehaviour
 
         switch (selectedMilk.inventorySlot.itemData.itemID)
         {
-            case "expiredMilk":
+            case "expiredCowMilk":
                 expiredMilkCarton.SetActive(true);
                 
                 break;
 
-            case "freshMilk":
+            case "freshCowMilk":
                 freshMilkCarton.SetActive(true);
                 
                 break;
 
-            case "premiumMilk":
+            case "premiumCowMilk":
                 premiumMilkCarton.SetActive(true);
                 
                 break;

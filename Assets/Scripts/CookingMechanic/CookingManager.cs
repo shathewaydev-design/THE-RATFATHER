@@ -93,6 +93,7 @@ public class CookingManager : MonoBehaviour, IInteractable
     public GameObject ingredientInventoryPanel;
     [SerializeField] private GameObject cookButtonUI;
     [SerializeField] private GameObject exitCookingModeUI;
+    [SerializeField] private CookingQualityUI cookingQualityUI;//Location CookingPot>3DCanvas Total Quality
     [Header("VFX/SFX")]
     [SerializeField] private GameObject cookingPotVFX;
     
@@ -251,13 +252,14 @@ public class CookingManager : MonoBehaviour, IInteractable
     {
         
         SetStep(3);
+        cookingQualityUI.TurnOnTotalQualityPanel();
         thirdPersonController.GetComponent<PlayerInput>().SwitchCurrentActionMap("Cooking");
     }
 
     public void FinishCooking()
     {
         Debug.Log("COOK BUTTON CLICKED");
-
+        cookingQualityUI.TurnOffTotalQualityPanel();
         CheckRecipe();
         
     }
@@ -274,6 +276,7 @@ public class CookingManager : MonoBehaviour, IInteractable
     {
         session.Reset();
         CalculateIngredientQuality();
+        cookingQualityUI.UpdateQuality(session.totalQuality, 0f);
         StartPourMilk();
     }
 
@@ -286,6 +289,11 @@ public class CookingManager : MonoBehaviour, IInteractable
     public void ShowQualityFeedback(float amount)
     {
         //this will be moved to a script that handles UI later
+        if(cookingQualityUI != null)
+        {
+            cookingQualityUI.UpdateQuality(session.totalQuality, amount);
+            
+        }
         Debug.Log($"+{amount} Quality!");
     }
 

@@ -2,10 +2,9 @@ using System;
 using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
+using System.Diagnostics;
 public class NPCInteractionScript : MonoBehaviour, IInteractable
 {
-
-    private bool playerInRange = false;
 
     [SerializeField] private NPCProfile profile;
 
@@ -61,6 +60,7 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
             profile.npcState.hasMetPlayer = true;
 
             // trigger new dialoguemanager (yarnspinner) with profile.introNode
+            UnityEngine.Debug.Log("intro to npc");
             DialogueManager.Instance.StartConversation(profile.introNode);
             return;
         }
@@ -74,7 +74,7 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
 
         // trigger new dialoguemanager (yarnspinner) with profile.customerNode
         DialogueManager.Instance.StartConversation(profile.customerNode);
-
+        UnityEngine.Debug.Log("talk npc");
     }
 
 
@@ -90,10 +90,6 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
     {
         if (other.CompareTag("Player"))
         {
-            playerInRange = true;
-            Debug.Log("playerInRange is " + playerInRange);
-
-
             if (promptAnimator != null)
             {
                 //promptCanvas.transform.position += new Vector3(0, 2f, 0); // making "E" appear obce npc heads
@@ -108,9 +104,6 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
     {
         if (other.CompareTag("Player"))
         {
-            playerInRange = false;
-            //Debug.Log("playerInRange is "+playerInRange);
-
             if (promptAnimator != null)
             {
                 promptAnimator.SetBool("UIappeared", false);

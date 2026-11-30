@@ -66,6 +66,11 @@ public class DialogueManager : MonoBehaviour
         // AND YOU'RE ABLE TO REVIEW WHAT YOU NEED AND CREATE IT
 
     }
+    public void GiveNPCFreeSample()
+    {
+        
+        
+    }
 
 
 
@@ -83,17 +88,7 @@ public class DialogueManager : MonoBehaviour
 
         // ADD EVENTS THAT CAN BE USED IN YARN SCRIPTS!
         dialogueRunner.AddCommandHandler("begin_selling", BeginSelling);
-
-
-
-
-
-
-
-
-
-
-
+        dialogueRunner.AddCommandHandler("free_sample", GiveNPCFreeSample);
     }
 
 

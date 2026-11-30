@@ -125,7 +125,7 @@ public class UseButton : MonoBehaviour
 
                     int newPrice = cheeseSlot.finalResultCheeseRuntime.finalResultCheese.basePrice;
 
-                    newPrice = 75; // FOR PLAYTESTING PLACEHOLDER
+                    //newPrice = 75; // FOR PLAYTESTING PLACEHOLDER
 
                     // if there are selling buffs, can set here w new int!
                     // new func to grab from npc_prof?
