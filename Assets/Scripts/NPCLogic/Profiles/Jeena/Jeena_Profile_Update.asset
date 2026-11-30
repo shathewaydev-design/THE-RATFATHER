@@ -13,14 +13,12 @@ MonoBehaviour:
   m_Name: Jeena_Profile_Update
   m_EditorClassIdentifier: Assembly-CSharp::NPCProfile
   npcName: Jeena
-  npcState:
-    hasMetPlayer: 0
-    isCustomer: 0
-    currDialogueNode: 
   typePreference: 0
   qualityPreference: 0
-  basePrice: 0
-  introNode: Jeena_Dialogue
-  customerNode: Jeena_Met
+  basePrice: 75
+  introNode: Jeena_Introduction
+  sampleAcceptedNode: Jeena_SampleAccepted
+  sampleRejectedNode: Jeena_SampleRejected
+  customerNode: Jeena_Customer
   noRequestNode: 
   noLongerCustomerNode: 

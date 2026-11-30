@@ -12,15 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb0a4103522872c46b4bead59c0583af, type: 3}
   m_Name: Michael_Profile_Update
   m_EditorClassIdentifier: Assembly-CSharp::NPCProfile
-  npcName: Jeena
-  npcState:
-    hasMetPlayer: 0
-    isCustomer: 0
-    currDialogueNode: 
+  npcName: Michael
   typePreference: 0
   qualityPreference: 0
   basePrice: 0
-  introNode: Jeena_Dialogue
-  customerNode: Jeena_Met
+  introNode: Michael_Introduction
+  sampleAcceptedNode: 
+  sampleRejectedNode: 
+  customerNode: Michael_Met
   noRequestNode: 
   noLongerCustomerNode: 

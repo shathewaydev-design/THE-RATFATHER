@@ -3,6 +3,12 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
 using System;
+public enum UseButtonMode
+{
+    Consume,
+    Sell,
+    FreeSample
+}
 
 public class UseButton : MonoBehaviour
 {
@@ -17,9 +23,10 @@ public class UseButton : MonoBehaviour
 
     [SerializeField] private TMP_Text useButtonText; // Reference to the Text component of the button
 
-    [Header("Selling/Consuming")]
+    [Header("Selling/Consuming/Free Sample")]
     public bool isSelling = false;
     public bool isConsuming = true;
+    [SerializeField] private UseButtonMode currentMode = UseButtonMode.Consume;
 
     WithdrawalMechanic withdrawalMechanicScript = WithdrawalMechanic.Instance;
 
@@ -41,38 +48,22 @@ public class UseButton : MonoBehaviour
     
     public void UseButtonInteracted()
     {
+        switch (currentMode)
+        {
+            case UseButtonMode.Consume:
+                ConsumeCheese();
+                break;
 
-        // if (NPCDialogueManager.Instance.IsTalkingToNPC())
-        // {
-        //     SellCheese(selectedCheese);
-        // }
-        // else
-        // {
-        //     ConsumeCheese(selectedCheese);
-        // }
-        
-        if(isSelling)
-        {
-            SellCheese();
+            case UseButtonMode.Sell:
+                SellCheese();
+                break;
+
+            case UseButtonMode.FreeSample:
+                GiveFreeSample();
+                break;
         }
-        else
-        {
-            ConsumeCheese();
-        }
-        
     }
-    // public void IsSellingCheese()
-    // {
-    //     isSelling = true;
-    //     isConsuming = false;
-    //     UpdateButtonText();
-    // }
-    // public void IsConsumingCheese()
-    // {
-    //     isSelling = false;
-    //     isConsuming = true;
-    //     UpdateButtonText();
-    // }
+    
     void ConsumeCheese()
     {
         InventorySystem inventorySystem = InventorySystem.Instance;
@@ -117,7 +108,7 @@ public class UseButton : MonoBehaviour
             {
 
                 // check npc preference by triggering event
-                bool canSell = OnSellAttempt.Invoke(cheeseSlot.finalResultCheeseRuntime);
+                bool canSell = OnSellAttempt != null && OnSellAttempt.Invoke(cheeseSlot.finalResultCheeseRuntime);
 
                 if (canSell)
                 {
@@ -174,15 +165,59 @@ public class UseButton : MonoBehaviour
 
         }
     }
+    private void GiveFreeSample()
+    {
+        if (cheeseButtonRef == null || cheeseButtonRef.cheeseInventorySlot == null)
+            return;
+
+        CheeseInventorySlot cheeseSlot = cheeseButtonRef.cheeseInventorySlot;
+
+        if (cheeseSlot.quantity <= 0)
+            return;
+
+        FinalResultCheese_Runtime cheese = cheeseSlot.finalResultCheeseRuntime;
+
+        if (cheese == null)
+            return;
+
+       
+
+        // A free sample is handed over->consume 1 cheese.
+        // This happens whether the NPC accepts or rejects it.
+        InventorySystem.Instance.RemoveFinalCheese(cheese, 1);
+
+        // Reset the button to its normal behavior.
+        SetUseButtonMode(UseButtonMode.Consume);
+
+        // Close the cheese information UI and inventory.
+        InventoryUIController.Instance.HideCheeseInfo();
+        InventoryUIController.Instance.ToggleInventory();
+        InventoryUIController.Instance.useButton.SetActive(false);
+
+        // Submit the cheese to DialogueManager for evaluation.
+        DialogueManager.Instance.SubmitFreeSample(cheese);
+    }
+    public void SetUseButtonMode(UseButtonMode mode)
+    {
+        currentMode = mode;
+        UpdateButtonText();
+    }
+
     public void UpdateButtonText()
     {
-        if (isSelling)
+        switch (currentMode)
         {
-            useButtonText.text = "Sell";
-        }
-        else if (isConsuming)
-        {
-            useButtonText.text = "Eat";
+            case UseButtonMode.Consume:
+                useButtonText.text = "Eat";
+                break;
+
+            case UseButtonMode.Sell:
+                useButtonText.text = "Sell";
+                break;
+
+            case UseButtonMode.FreeSample:
+                useButtonText.text = "Give Sample";
+                break;
         }
     }
 

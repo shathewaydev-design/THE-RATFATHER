@@ -55,13 +55,12 @@ public class InventoryUIController : MonoBehaviour
         itemInfoPanel.Hide();
 
         inventoryBigPanel.SetActive(isOpen);
-        Debug.Log(
-        $"ToggleInventory CALLED | " +
-        $"Object: {gameObject.name} | " +
-        $"Instance ID: {GetInstanceID()} | " +
-        $"Frame: {Time.frameCount} | " +
-        $"IsOpen: {isOpen}"
-    );
+        // Debug.Log(
+        // $"ToggleInventory CALLED | " +
+        // $"Object: {gameObject.name} | " +
+        // $"Instance ID: {GetInstanceID()} | " +
+        // $"Frame: {Time.frameCount} | " +
+        // $"IsOpen: {isOpen}");
         //ingredientInventoryPanel.SetActive(isOpen);
 
         //play inventory Sounds

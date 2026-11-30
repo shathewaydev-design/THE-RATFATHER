@@ -10,7 +10,7 @@ public class RequestManager : MonoBehaviour
     public static RequestManager Instance;
     private List<CustomerData> customers = new List<CustomerData>();
     private List<RequestData> activeRequests = new List<RequestData>();
-    [SerializeField] private float requestInterval;
+    [SerializeField] private float requestInterval;//time between next request. if reaches 0->generate new request
     [SerializeField] private float requestTimer;
 
     // read only lists for protection
@@ -90,9 +90,9 @@ public class RequestManager : MonoBehaviour
 
     private bool HasActiveRequest(CustomerData customer) // determines whether a customer already has an active request
     { 
-        foreach (RequestData req in activeRequests)
+        foreach (RequestData request in activeRequests)
         {
-            if (req.customer == customer)
+            if (request.customer == customer)
             {
                 return true;
             }

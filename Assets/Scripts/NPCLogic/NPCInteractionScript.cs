@@ -6,8 +6,8 @@ using System.Diagnostics;
 public class NPCInteractionScript : MonoBehaviour, IInteractable
 {
 
-    [SerializeField] private NPCProfile profile;
-    private NPCState npcState;
+    public NPCProfile profile;
+    public NPCState npcState;
 
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI npcName;
@@ -56,21 +56,21 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
         // currDialogueNode, THEN SIMPLY JUST CALL DialogueManager.Instance.StartConversation(profile.introNode); HERE!!!
         // FIGURE IT OUT PLEASE
 
-        /*
-        if (!profile.npcState.hasMetPlayer)
+        if (profile == null || DialogueManager.Instance == null)
+            return;
+        if (!npcState.hasMetPlayer)
         {
-            // ALSO NEED TO CHECK IF THE FREE SAMPLE WAS SUCCESFUL
-            // IF NOT, HAS MET PLAYER NEEDS TO STAY TRUE
-            // FOR NOW, ALL FREE SAMPLE CHECKS CAN BE SUCCESFUL FOR TESTING PURPOSE
-
-            profile.npcState.hasMetPlayer = true;
+            npcState.hasMetPlayer = true;
 
             // trigger new dialoguemanager (yarnspinner) with profile.introNode
-            UnityEngine.Debug.Log("intro to npc");
-            DialogueManager.Instance.StartConversation(profile.introNode);
+            DialogueManager.Instance.StartConversation(profile.introNode, this);
             return;
         }
-
+        else if(npcState.isCustomer)
+        {
+            DialogueManager.Instance.StartConversation(profile.customerNode, this);
+        }
+        /*
         // NEED TO CHECK IF THEY HAVE AN ACTIVE REQUEST. IF NOT, THEN PLAY THE NOREQUESTNODE
         if (!RequestManager.Instance.HasActiveRequest(profile))
         {
@@ -81,16 +81,17 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
         // trigger new dialoguemanager (yarnspinner) with profile.customerNode
         DialogueManager.Instance.StartConversation(profile.customerNode);
         */
-        if (profile == null)
-            return;
+        
 
-        if (DialogueManager.Instance == null)
-        {
-            UnityEngine.Debug.LogError("DialogueManager instance missing!");
-            return;
-        }
-        DialogueManager.Instance.StartConversation(npcState.currDialogueNode);
         UnityEngine.Debug.Log("talk npc");
+    }
+    public void BecomeCustomer()
+    {
+        npcState.hasMetPlayer = true;
+        npcState.isCustomer = true;
+
+        // TODO: Register with RequestManager once its
+        // customer registration flow is finalized.
     }
 
 
@@ -99,9 +100,7 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
 
 
 
-
     // UI PROMPT POPUP & INTERACTION ---------------------------------------->
-
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -115,7 +114,6 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
 
         }
     }
-
     void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))

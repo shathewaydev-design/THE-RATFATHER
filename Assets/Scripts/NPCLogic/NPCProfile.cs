@@ -15,6 +15,8 @@ public class NPCProfile : ScriptableObject
     public int basePrice; // what an npc will offer per cheese before other calculations
 
     public string introNode;
+    public string sampleAcceptedNode;
+    public string sampleRejectedNode;
     public string customerNode;
     public string noRequestNode; // thinking this could be lore building dialogue
     public string noLongerCustomerNode;

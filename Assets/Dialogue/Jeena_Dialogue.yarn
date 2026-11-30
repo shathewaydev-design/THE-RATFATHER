@@ -1,0 +1,33 @@
+title: Jeena_Introduction
+---
+Jeena: What do you want?
+-> I'm new to the area. Any tips?
+    Jeena: There's a rough looking rat looking for any excuse to pat us down. Try and stay away!
+-> Interested in some cheese?
+    Jeena: Hm? You got something worth trying?
+    <<begin_free_sample>>
+    <<stop>>
+===
+
+title: Jeena_SampleAccepted
+---
+Jeena: Ooh, that's actually pretty good!
+Jeena: Alright, I'll buy from you. Don't make me regret it.
+===
+
+title: Jeena_SampleRejected
+---
+Jeena: Nah, that's not what I'm looking for.
+Jeena: Maybe bring me something better next time.
+===
+
+title: Jeena_Customer
+---
+Jeena: What do you want?
+-> I'm new to the area. Any tips?
+    Jeena: There's a rough looking rat looking for any excuse to pat us down. Try and stay away!
+-> Interested in some more cheese?
+    Jeena: Fine, I'll indulge again...
+    <<begin_selling>>
+    <<stop>>
+===
