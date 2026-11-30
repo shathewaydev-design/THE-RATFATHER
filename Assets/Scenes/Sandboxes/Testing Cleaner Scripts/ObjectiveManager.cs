@@ -25,6 +25,13 @@ public class ObjectiveManager : MonoBehaviour
 
     // METHODS ---------------------------------------------->>>
 
+    // CHARLIE'S TO DO:
+    // 1. have a way to check whether or not an objective has been completed. must be removed upon completion. GAME FLOW RELATED!!! you may have to modify ObjectiveData
+    // 2. Create a method that utilizes yarn spinner in order to display phone calls when the player clicks the CALL button when an objective's isCall == true.
+
+
+
+
     public void AddObjective(ObjectiveData obj) // CREATE AN OBJECTIVE DATA INT THE SCRIPT YOU CALL THIS METHOD!!!	
     {
         activeObjectives.Add(obj);

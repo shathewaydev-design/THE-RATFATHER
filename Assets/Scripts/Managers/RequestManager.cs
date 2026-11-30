@@ -40,8 +40,11 @@ public class RequestManager : MonoBehaviour
         if (HasActiveRequest(customer))
             return;
 
+        if (!customer.isActiveCustomer)
+            return;
+
         // also check timer, but for now test previous perameter
-        
+
         // otherwise, add a new request!
         RequestData newRequest = new RequestData();
         newRequest.customer = customer;
@@ -50,7 +53,7 @@ public class RequestManager : MonoBehaviour
         newRequest.requestQuality = customer.npcProfile.qualityPreference;
 
         // calculate the estimated pay!
-        float finalPriceEstimate = customer.npcProfile.basePrice * ReputationManager.Instance.GetReputationMultiplier();
+        float finalPriceEstimate = newRequest.requestQuantity * customer.npcProfile.basePrice * ReputationManager.Instance.GetReputationMultiplier();
         newRequest.estimatedPay = (int)finalPriceEstimate;
 
         // add it to the active requests list!
@@ -115,7 +118,13 @@ public class RequestManager : MonoBehaviour
         // last check quality
 
 
-        // then based on score, give out proper consequence!
+        // then based on score, give out proper consequence and/or reward! includes if the points are low enough
+        // (in this case, should be 0), it will add to the customer's strike count
+        // also check strike count here and change boolean if needed
+
+        // REMEMBER WE NEED A CURRENCY SYSTEM, AND IT DOES NEED TO BE PERSISTENT BETWEEN THE TWO MAIN LEVELS
+
+        // SHOULD ALSO CALL REMOVEREQUEST() 
     } 
 
 
