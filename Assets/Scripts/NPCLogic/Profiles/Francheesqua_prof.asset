@@ -12,13 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb0a4103522872c46b4bead59c0583af, type: 3}
   m_Name: Francheesqua_prof
   m_EditorClassIdentifier: Assembly-CSharp::NPCProfile
-  characterName: Francheesqua
-  trait: 
-  description: My girlfriend
-  pfp: {fileID: 0}
-  trustDifficulty: 0
-  recruited: 0
-  hasMet: 0
-  quests:
-  - {fileID: 11400000, guid: e8384880248cc924fba9bd485a3bf334, type: 2}
-  availability: []
+  npcName: Francheesqua
+  npcState:
+    hasMetPlayer: 0
+    isCustomer: 0
+    currDialogueNode: 
+  typePreference: 0
+  qualityPreference: 0
+  basePrice: 0
+  introNode: Francheesqua_Introduction
+  customerNode: 
+  noRequestNode: 
+  noLongerCustomerNode: 

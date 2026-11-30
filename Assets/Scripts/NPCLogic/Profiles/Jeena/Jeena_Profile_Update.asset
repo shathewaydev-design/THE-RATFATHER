@@ -10,13 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cb0a4103522872c46b4bead59c0583af, type: 3}
-  m_Name: Low_Level_Homeless
+  m_Name: Jeena_Profile_Update
   m_EditorClassIdentifier: Assembly-CSharp::NPCProfile
-  characterName: 
-  trait: 
-  description: 
-  pfp: {fileID: 0}
-  trustDifficulty: 0
-  recruited: 0
-  quests: []
-  availability: []
+  npcName: Jeena
+  npcState:
+    hasMetPlayer: 0
+    isCustomer: 0
+    currDialogueNode: 
+  typePreference: 0
+  qualityPreference: 0
+  basePrice: 0
+  introNode: Jeena_Dialogue
+  customerNode: Jeena_Met
+  noRequestNode: 
+  noLongerCustomerNode: 
