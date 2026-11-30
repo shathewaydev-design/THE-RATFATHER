@@ -1,32 +1,6 @@
 title: Cutscene_DIALOGUE
 ---
 //After selling for a while Remi comes up to you.
-title: Renatto_Sees_A_Friend
----
-Soldato lies on the floor motionless.
-Renatto: Huh...
-Renatto: Did I really kill him.
-Renatto: Oh fuck thats bad.
-Renatto: Well. He hurt Tommy. He deserves it.
-...
-Renatto: Huh...
-Renatto: What's that..
-Renatto: ...
-Renatto: ...
-Renatto: Tommy..
-Renatto: TOMMY!
-They dissapear behind the buildings.
-Renatto: I'm not leaving you.
-...
-...
-Renatto: Huss
-Renatto: Huss!
-Renatto: Huss!
-...
-...
-Renatto: Woah...
-
----
 
 title: Renatto_Gets_A_Gift
 ---
@@ -41,16 +15,51 @@ Renatto: Wonder what it is?
 ...
 Renatto: What is this.....
 Renatto: Tom...
+Renatto: Tommy...
+
 Tommy has a piercing just like this...
-Renatto: What else is.
-Renatto: How did...How did they get these...
+...
+...
+Renatto: How did...How did they get...
 Renatto: ....
 Renatto: Tommy....Tommy...Tommy...
 Renatto: Oh fuck.
 Renatto: Oh fuck!
 Renatto: OH FUCK!
 Renatto: What have I done.
+Renatto: FUCK WHAT HAVE I DONE!
+
+Renatto: What is this?
+...
+...
 Renatto: I have to go.
+---
+title: Renatto_Sees_An_Old_Friend
+---
+Soldato lies on the floor motionless.
+Renatto: Huh...
+Renatto: Did I really kill him.
+Renatto: Oh fuck thats bad.
+Renatto: Well. He hurt Tommy. He deserves it.
+...
+Renatto: Huh...
+Renatto: What's that..
+Renatto: Tommy..
+Renatto: TOMMY!
+
+...
+...
+They dissapear behind the buildings.
+Renatto: I'm not leaving you.
+Renatto: I wont let them take you again.
+...
+Renatto: Huss
+Renatto: Huss!
+Renatto: Huss!
+...
+...
+Renatto: Woah...
+
 ---
 
 title: Renatto_Gets_A_LAPDANCE
@@ -58,22 +67,20 @@ title: Renatto_Gets_A_LAPDANCE
 
 Renatto: God this better not be some kind of trap.
 Renatto: Huh... what should I do?
-Renatto: ....
 Renatto: Guess I'll sit down.
-Renatto: God I look like a loser down here.
-...
+Renatto: Cheezus… I look like a loser down here.
 A noise erupts in the distance
 Renatto: Oh shit she's here.
 Renatto: Okay Tommy...gonna do this for you.
 The informant enters.
 Renatto: Alright listen here you...
-Renatto: You're withholding someone pretty important to me and I dont feel like playing games with you.
+Renatto: I don't know what kind of game you're playing.
+Renatto: But you're withholding someone pretty important to me and I dont feel like playing games with you.
 Renatto: You either tell me where he is right now. 
 Renatto: Or I make you tell me.
 Informant: Quite eager, are we?
 Renatto: Gulp...
-Informant: I admire this passion, but we're going to run this my way.
-Renatto: Oh okay.
+Informant: I admire this passion, but we're going to run things my way.
 Informant: And one more thing. 
 Informant: If you even think about touching me.
 Informant: I'll add another hole into that ear of yours.
@@ -81,8 +88,8 @@ Renatto: Yes Ma'am.
 Renatto: Honestly you don't even have to say it twice.
 Renatto: I pretty much got the gist of it. I'm cool. We cool. It's all cool.
 Informant: I didn't ask twice.
-Renatto: Even better. Sorry about my little outburst I am a profound respector of women. I just didnt expect you to be so...tiny. 
-Renatto: I was kinda expecting 6ft goth dominatrix vibes from your voice. But this is just..
+Renatto: Even better. Sorry about my little outburst I am a profound respector of women. I just didnt got at little antsy thats all.
+Renatto: I was kinda expecting 6ft bad bitch dominatrix vibes from your voice on the phone. But this is just..
 Informant: What?
 Renatto: I just really have to find someone. Someone important to me. I've been on edge lately.
 Informant: Tommy.
@@ -111,21 +118,22 @@ Renatto: Do it again! I can't just do that again.
 Informant: Once you kill them I'll tell you what I know about Tommy.
 Renatto: Wait a second.. you want me to do what? Soldato was an accident. 
 Renatto: This is.. 
-Renatto: How am I even supposed to get tp them.
+Renatto: How am I even supposed to get to them.
 Informant: If you want to save your little boyfriend. You're gonna have to figure it out.
-Informant: They like to bet. Use that.
+Renatto: He's not my-
+Informant: The cousins like to gamble. Use that to your advantage.
 Renatto: And how am I sure this will lead me to Tommy? How can I trust you.
 Informant: Look... I don't know your little friend. But you're doing something good here.
 Informant: Something big potentially. So I want to help you.
 Informant: He doesn't have much time you know.
 Informant: The don likes her cheese fresh.
-The informant hops of Renatto's lap. She leaves.
+The informant hops off Renatto's lap. She leaves.
 Renatto: Wait. Wait come back!
 Renatto: Fuck she's gone...
 ...
 ...
 Renatto: The casino cousins huh...
-Renatto: Alright then.
+Renatto: Lets get moving.
 
 ---
 title: INSERT CASINO COUSINS
@@ -145,34 +153,74 @@ Renatto: Gotta get rid of this guard.
 Urgggh.
 ...
 Ughh...
+Renatto: Perfect landing.
+Renatto: Now the attack.
 Renatto: Hyah.
 Renatto: Hyah.
 Renatto: Hyahhhh.
+Renatto: Hyahhh!!!
 Renatto: On your feet rat.
 Guard: Who do you think you are? Get away from this boat!
 Renatto: That can't happen.
-Guard: Im not going-
+Guard: Don't make me say i-
 Renatto: You don't have to say it twice.
 ...
 ...
 Quickdraw....
 The art of drawing a revolver from a holster. Then firing at a target as fast and accurately as possible.
-Rats dont have guns...
+But rats dont have guns...
 So we gave them knives...
 
-Renatto: I've trained for this day.
+Renatto: I've trained for this day. All of my life.
 Renatto: Sensei.
 Renatto: Arigatōgozaimashita
 Sensai: Otsukaresame desu Reno.
 ...
 ...
 ...
-
+Renatto: Legacy. 
+Renatto: What is my legacy?
+Renatto: Is it Francheesqua...
+Renatto: Is it Tommy...
+Renatto: No..it isnt either of them.
+Renatto: What have I done in this world...to deserve to live anyway.
+Renatto: If I let this knife hit me...will it all have been for nothing?
+Renatto: Who will remember me?
+Renatto: It would be a rather believable story. Drug dealer found dead.
+Renatto: No... it wouldn't even make the RatTab. Just another unknown corspe.
+Renatto: Without no one to claim the body.
+Renatto: And is this how it ends?
+Renatto: Bleeding, on the floor. Defeated. 
+Renatto: Not by the de Meaux, but by my own foolishness. 
+Renatto: My stupidity. To think. To think I could actually change things.
+Renatto: Maybe my mother was right. Maybe I am just a disrespectful, no-good rat, with no purpose, no passion, and no point living in this world.
+...
+...
+...
+And maybe I should just bleed out right here. Maybe this is destiny.
+No that can't be right.
+Renatto: I can't give up...not like this.
+Renatto: I might amount to nothing in this world. 
+Renatto: I may be A lowly rat.
+Renatto: A bastard.
+Renatto: A piece of shit.
+Renatto: A good for nothing son.
+Renatto: Mother. I may have failed to become the person you wanted me to be.
+Renatto: You may my mere existance puts shame upon our family name.
+Renatto: But that's okay. I've made peace with that.
+Renatto: I know I never made you proud.
+Renatto: I know you think I'm worthless.
+Renatto: But I dont care.
+Renatto: Because they never made me feel worthless.
+Renatto: They believed in me when they had no reason to.
+Renatto: And I can't let them down.
+Arise.
 Renatto: KYAH!
 ...
 ...
 Renatto: An honorable opponent. 
-Renatto: Maybe just maybe if it were another day... another quest. If I wasn't destined for this.
+Renatto: Maybe just maybe if it were another day... another purpose. 
+Renatto: If I wasn't destined for this journey.
 Renatto: Maybe things would have turned out differently.
 Renatto: But you should know. If you decide to live by the blade. 
 Renatto: Prepare to die by it.

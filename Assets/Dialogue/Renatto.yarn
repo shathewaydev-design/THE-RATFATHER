@@ -1,6 +1,9 @@
-﻿title: Renatto
+title: Renatto
 ---
+here is the script!
+===
 title: Renatto_Introduction
+---
 Renatto: Ahh rats, this really blows...
 Renatto: How the hell am I supposed to get 50,000 chedz?
 Renatto: These freaking assholes, I was just testing the product to check...
@@ -12,4 +15,55 @@ Renatto: How am I going to tell francheesqua....
 Renatto: I should go see Tommy, he'd know what to do about this.
 ===
 
-//After conversation with Tommy
+//After selling for a while Remi comes up to you.
+title: Rennatto_Meets_Remi
+---
+Rennatto has been selling for a while. Someone has noticed.
+Remi: Hey dude...I heard you were cookin up somethin special.
+Renatto: Where'd you hear that from.
+Remi is the town's addict. In a neighborhood of addicts he is the worst one.
+Remi: A friend of a friend of a friend.
+Renatto: Right... well you're dead wrong.
+Remi: Please man just give me one cheese I'm dying here.
+Renatto: I don't have anything for you.
+Remi: I promise I got the money. I swear.
+Renatto: I don't sell anymore. I dont work for the De Meaux.
+Remi: Ah man... well do you got anything else on you.
+Renatto: No.
+Remi: Ah man pleeaaaaaase. I'm dyin here. You wouldn't let me die would you. I'm too young to die. 
+Remi: I still got a few years left in me. Pleaaaaase. I can pay. I'll take anything. Even if its just a tiny slice.
+Remi: I'll die if I dont take anything. I can feel the life fading. I'll pass out. I'll never see my kids again. Renatto pleaaase.
+Renatto: You don't see your kids anyway.
+Remi: Well... I want too. I just. I just need this fix. I neeeeeeeed it Renatto. Please. Please. I'll never bother you again.
+Remi: Just let me have a taste. Just a hint of some sweet release. I've prayed to the Ratfathers who came before and I'm praying for the Ratfathers who came after us. So please man just this once.
+Remi: I'll leave you alone. I swear
+Remi: I'm dying Renatto.
+Remi: I'm dying
+Remi: I'm dying
+Remi: I'm dying
+Remi: I'm dying
+Remi: I'm dying
+Remi: I'm dying
+Remi: I'm dying
+Remi: I'm dying
+Remi: Please
+Remi: Please
+Remi: Please
+Remi: Please
+Remi: Please
+Remi: Please
+Renatto: ALRIGHT! Enough will you. I got a little something but you gotta keep it on the download
+Remi: You are my savior. My light. My knight in shinin armor. Without you I would be nothing. I'd be reduced to ash.
+Remi: Forgotten in this cruel world. Left to die alone.
+Remi: But you came along and showed me kindness. You bared your soul to me. And for that I'm forever greatful.
+Renatto: Shut up or I'm not giving anything to you.
+Remi: ...
+Renatto: 100 chedz.
+Remi: 100 cheds? Damn what happened to 50? 
+Renatto: This shits better than anything the De Meaux could give you. Thats why its 100 chedz.
+Remi: Better you say? I'll be the judge of that.
+Remi hands over the cheds and Renatto slips the cheese in his pocket.
+Remi: Awesome man, you just made my week.
+Renatto: Whatever. Dont mention it.
+
+===
