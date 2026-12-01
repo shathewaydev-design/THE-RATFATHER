@@ -47,6 +47,7 @@ MonoBehaviour:
   hasDialogue: 1
   dialogueNode: intro_Cutscene
   teleportPlayer: 0
+  teleLocation: {fileID: 0}
   newSceneTeleport: 0
   newSceneName: 
   fadesIn: 0

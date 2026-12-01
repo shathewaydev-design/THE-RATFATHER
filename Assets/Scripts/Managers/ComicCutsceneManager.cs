@@ -232,6 +232,7 @@ public class ComicCutsceneManager : MonoBehaviour
         {
             // teleport player
             // FOR CHARLIE: SEND PLAYER TO THE CORRECT SCENE USING THE newSceneName STRING ON CURRCUTSCENE
+            //ChangeScene();
         }
 
 
@@ -303,6 +304,7 @@ public class ComicCutsceneManager : MonoBehaviour
     public void ChangeScene()
     {
         string sceneName = currCutscene.newSceneName;
+
         // FOR CHARLIE:
         // FILL OUT THIS METHOD 
         // MAKE IT SO IT WILL TELEPORT THE PLAYER TO THE 

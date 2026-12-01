@@ -16,6 +16,7 @@ public class ComicCutsceneData : ScriptableObject
 
     // teleports player? if player needs to be teleported to a location after a cutscene ends
     public bool teleportPlayer; // will be handled via an event
+    public Transform teleLocation; // can be passed through the event trigger
 
     // puts player into a new scene? if player needs to be put into a new scene
     public bool newSceneTeleport; // will be handled via an event
