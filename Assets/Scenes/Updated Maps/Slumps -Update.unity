@@ -192931,10 +192931,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1662731688}
-  - {fileID: 951282943}
-  m_Father: {fileID: 1557436783}
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.02, y: 0.75}
   m_AnchorMax: {x: 0.4, y: 1}
@@ -193146,10 +193144,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 546327385}
-  - {fileID: 343076989}
-  m_Father: {fileID: 290817017}
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -233235,3 +233231,5 @@ SceneRoots:
   - {fileID: 763099255}
   - {fileID: 704897141}
   - {fileID: 2058987491}
+  - {fileID: 1723734249}
+  - {fileID: 1727933484}

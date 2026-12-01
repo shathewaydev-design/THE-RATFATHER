@@ -41,6 +41,8 @@ public class ComicCutsceneManager : MonoBehaviour
     [SerializeField] private GameObject cutscenePanel; // turn on when starting cutscene
     [SerializeField] private Image currComicPanel; // change on-click
 
+    //public GameObject dialoguePanel;
+
     // fade in/out controllers
     [SerializeField] private GameObject fadeIn;
     [SerializeField] private GameObject fadeOut;
@@ -340,14 +342,16 @@ public class ComicCutsceneManager : MonoBehaviour
 
     private void Update()
     {
-        if (inCutscene)
+        if (inCutscene && !currCutscene.hasDialogue && advanceAction.action.WasPressedThisFrame())
         {
 
             if (currCutsceneIndex >= currCutscene.panelList.Count)
             {
-                //EndCustscene();
-                //return;
+                EndCutscene();
+                return;
             }
+
+            ChangeCurrPanel();
 
         }
     }
