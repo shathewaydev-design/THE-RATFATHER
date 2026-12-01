@@ -39,7 +39,7 @@ public class CasinoEntrance : MonoBehaviour
         if (NRYLevelManager.Instance.hasEnteredClubOnce && InventorySystem.Instance.GetCurrency() >= 500)
         {
 
-            StubbedCutsceneManager.Instance.OpenCutscene(1);
+            //StubbedCutsceneManager.Instance.OpenCutscene(1);
 
         }
 

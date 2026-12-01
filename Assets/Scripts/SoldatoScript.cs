@@ -213,7 +213,7 @@ public class SoldatoScript : MonoBehaviour
 
             if (!triggeredCutscene)
             {
-                StubbedCutsceneManager.Instance.OpenCutscene(0);
+               // StubbedCutsceneManager.Instance.OpenCutscene(0);
                 triggeredCutscene = true;
             }
 

@@ -1599,12 +1599,12 @@ public class Poker : MonoBehaviour, IInteractable
 
             if (gameNum == 1)
             {
-                StubbedCutsceneManager.Instance.OpenCutscene(2);
+             //   StubbedCutsceneManager.Instance.OpenCutscene(2);
                 gameNum = 2;
             }
             else if (gameNum == 2) 
             {
-                StubbedCutsceneManager.Instance.OpenCutscene(3);
+               // StubbedCutsceneManager.Instance.OpenCutscene(3);
             }
 
     

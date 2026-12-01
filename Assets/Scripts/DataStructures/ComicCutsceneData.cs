@@ -12,6 +12,7 @@ public class ComicCutsceneData : ScriptableObject
 
     // has dialogue? for things like stubbed cutscenes or cutscenes that don't need dialogue
     public bool hasDialogue;
+    public string dialogueNode;
 
     // teleports player? if player needs to be teleported to a location after a cutscene ends
     public bool teleportPlayer; // will be handled via an event
