@@ -36,6 +36,7 @@ public class SlumsLevelManager : MonoBehaviour
 
 
         ComicCutsceneManager.Instance.SetToPlayCutscene(introCutscene);
+        //ComicCutsceneManager.Instance.SetToPlayCutscene(renattoGetsAGift);
 
 
         //ObjectiveManager.Instance.pages[0].objectives.Add("Talk to francheesqua.");

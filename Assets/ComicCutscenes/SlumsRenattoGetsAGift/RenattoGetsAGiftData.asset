@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feecc672fd643784f85e8387f4733b84, type: 3}
+  m_Name: RenattoGetsAGiftData
+  m_EditorClassIdentifier: Assembly-CSharp::ComicCutsceneData
+  panelList:
+  - {fileID: 11400000, guid: 6bc90f98461f66a4991044c1393a7566, type: 2}
+  - {fileID: 11400000, guid: 1a1110b53361b8b40ac807e5082205ba, type: 2}
+  - {fileID: 11400000, guid: 3f971cd02fc9ac94fb182c853c813798, type: 2}
+  - {fileID: 11400000, guid: d413c10998ef36542971067b6af13a1e, type: 2}
+  - {fileID: 11400000, guid: 65795eb45f347b44ab9b003609aceaf6, type: 2}
+  - {fileID: 11400000, guid: 34eba2c93eba20f4b81f65c87947fa39, type: 2}
+  - {fileID: 11400000, guid: a86598d0e1f6d854aa483957eedaf04b, type: 2}
+  - {fileID: 11400000, guid: 15920da92fb24f74aa3d033938f79383, type: 2}
+  - {fileID: 11400000, guid: 037bb8364c927b541a1a29ba00103869, type: 2}
+  - {fileID: 11400000, guid: 12dc18274e7a3a04292fc59451dfb055, type: 2}
+  - {fileID: 11400000, guid: 4c7fcfc24e5695e49bcfb099b8c6f1d4, type: 2}
+  - {fileID: 11400000, guid: 8fed13c9969a0de40992874009a83b3a, type: 2}
+  - {fileID: 11400000, guid: 1d9d0d2baeddab34f8fc0f3703e2ac5a, type: 2}
+  - {fileID: 11400000, guid: 0470f13fbe793ad439834fff90d7a80b, type: 2}
+  - {fileID: 11400000, guid: 91fa89582f753aa42af51aa778af1e5c, type: 2}
+  - {fileID: 11400000, guid: df7eab2198fa6f847a3f0c15a35a10aa, type: 2}
+  - {fileID: 11400000, guid: 556461ecfbbad7f4aac210805d56ac70, type: 2}
+  - {fileID: 11400000, guid: 337e525c9583c4942a18bbc4af1e95ed, type: 2}
+  - {fileID: 11400000, guid: 6bcdf6abecf1e854a8f46edd8f17df26, type: 2}
+  - {fileID: 11400000, guid: aa7cbfa9a84ca2949b1d2a44f1d48054, type: 2}
+  - {fileID: 11400000, guid: aab8df3cdec37ef4db9414ffc2995814, type: 2}
+  - {fileID: 11400000, guid: d74313cfb88152d488b10bd67d000639, type: 2}
+  - {fileID: 11400000, guid: f29a930162f2c014ca2049e1d262a340, type: 2}
+  - {fileID: 11400000, guid: 4fc76c2e856a8c1408d21ba6e1c25138, type: 2}
+  - {fileID: 11400000, guid: 5c2d86a7254a47240b55f68d2ec5dd5a, type: 2}
+  - {fileID: 11400000, guid: 1ffa631d6129db64eb25f8a2b7b50429, type: 2}
+  - {fileID: 11400000, guid: 97118fc5bdd1cc04fb33ad389c41f8b0, type: 2}
+  bkg: {fileID: 0}
+  hasDialogue: 1
+  dialogueNode: Renatto_Gets_A_Gift
+  teleportPlayer: 0
+  teleLocation: {fileID: 0}
+  newSceneTeleport: 1
+  newSceneName: SoldatoBoss - Update
+  fadesIn: 0
+  fadesOut: 0
