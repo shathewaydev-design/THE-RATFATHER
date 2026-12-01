@@ -5,34 +5,62 @@ After selling for a while Remi comes up to you.
 title: Renatto_Gets_A_Gift
 ---
 Renatto: Morning already.
+<<change_panel>>
 Renatto: Time to start my day as a successfull drug dealer.
+<<change_panel>>
 Renatto: My mother would be proud of me.
+<<change_panel>>
 Renatto: Huh...
+<<change_panel>>
 Renatto: Oooh shit francheesqua. Is it my birthday or something.
+<<change_panel>>
 Renatto: I hope its not Valentines...Shit I really gotta get a calendar in here.
+<<change_panel>>
 Renatto: Wonder what it is?
+<<change_panel>>
 ...
+<<change_panel>>
 ...
+<<change_panel>>
 Renatto: What is this.....
+<<change_panel>>
 Renatto: Tom...
+<<change_panel>>
 Renatto: Tommy...
+<<change_panel>>
 
 Tommy has a piercing just like this...
+<<change_panel>>
 ...
+<<change_panel>>
 ...
+<<change_panel>>
 Renatto: How did...How did they get...
+<<change_panel>>
 Renatto: ....
+<<change_panel>>
 Renatto: Tommy....Tommy...Tommy...
+<<change_panel>>
 Renatto: Oh fuck.
+<<change_panel>>
 Renatto: Oh fuck!
+<<change_panel>>
 Renatto: OH FUCK!
+<<change_panel>>
 Renatto: What have I done.
+<<change_panel>>
 Renatto: FUCK WHAT HAVE I DONE!
+<<change_panel>>
 
 Renatto: What is this?
+<<change_panel>>
 ...
+<<change_panel>>
 ...
+<<change_panel>>
 Renatto: I have to go.
+<<end_cutscene>>
+
 ===
 
 title: Renatto_Sees_An_Old_Friend
@@ -226,6 +254,7 @@ Renatto: But you should know. If you decide to live by the blade.
 Renatto: Prepare to die by it.
 ...
 ...
+
 
 ===
 
