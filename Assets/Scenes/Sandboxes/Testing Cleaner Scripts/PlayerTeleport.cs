@@ -11,7 +11,7 @@ public class PlayerTeleport : MonoBehaviour
         Enforcer.OnConsequenceComplete += TeleportPlayer;
         CasinoEntrance.OnEnteredCasino += TeleportPlayer;
         CasinoEntrance.OnExitedCasino += TeleportPlayer;
-        StubbedCutsceneManager.OnPlayerTeleport += TeleportPlayer;
+       // StubbedCutsceneManager.OnPlayerTeleport += TeleportPlayer;
         CookingHomebaseEntrance.OnEnteredCookingHomeBase += TeleportPlayer;
         CookingHomebaseEntrance.OnExitedCookingHomeBase += TeleportPlayer;
 

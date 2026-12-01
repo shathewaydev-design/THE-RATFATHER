@@ -12,14 +12,19 @@ public class SlumsLevelManager : MonoBehaviour
 
     [SerializeField] private List<ComicCutscene> InGameScenes;
 
-
+    // FOR CHARLIE: COULD STORE ALL COMICCUTSCENEDATA FOR THIS SCENE HERE, AND EVEN TRIGGER THEM HERE TOO
+    public ComicCutsceneData introCutscene;
+    public ComicCutsceneData renattoGetsAGift;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        CutsceneManager.Instance.currCutscene = InGameScenes[0];
-        CutsceneManager.Instance.StartCutscene();
+        //CutsceneManager.Instance.currCutscene = InGameScenes[0];
+        //CutsceneManager.Instance.StartCutscene();
+
+
+        ComicCutsceneManager.Instance.SetToPlayCutscene(introCutscene);
 
 
         //ObjectiveManager.Instance.pages[0].objectives.Add("Talk to francheesqua.");
@@ -107,7 +112,7 @@ public class SlumsLevelManager : MonoBehaviour
         // scene management after stubbed cutscene!
         // add stubbed cutscene manager to level!
 
-        StubbedCutsceneManager.Instance.OpenCutscene(0);
+        //StubbedCutsceneManager.Instance.OpenCutscene(0);
 
 
 

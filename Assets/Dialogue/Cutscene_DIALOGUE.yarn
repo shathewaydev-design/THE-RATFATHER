@@ -1,7 +1,7 @@
 title: Cutscene_DIALOGUE
 ---
-//After selling for a while Remi comes up to you.
-
+After selling for a while Remi comes up to you.
+===
 title: Renatto_Gets_A_Gift
 ---
 Renatto: Morning already.
@@ -33,7 +33,8 @@ Renatto: What is this?
 ...
 ...
 Renatto: I have to go.
----
+===
+
 title: Renatto_Sees_An_Old_Friend
 ---
 Soldato lies on the floor motionless.
@@ -60,7 +61,7 @@ Renatto: Huss!
 ...
 Renatto: Woah...
 
----
+===
 
 title: Renatto_Gets_A_LAPDANCE
 ---
@@ -135,14 +136,13 @@ Renatto: Fuck she's gone...
 Renatto: The casino cousins huh...
 Renatto: Lets get moving.
 
----
-title: INSERT CASINO COUSINS
+===
+title: INSERT_CASINO_COUSINS
 ---
 
 they do not exist....
----
+===
 
----
 title: Renatto_Takes_A_Voyage
 ---
 ...
@@ -259,5 +259,75 @@ Renatto: Why would he say that when Tommy is the one in danger?
 Renatto: Whatever... I need to get on the boat.
 ...
 ...
+
+===
+
+title: intro_Cutscene
+---
+
+Renatto: .......
+<<change_panel>>
+
+Renatto: ...!
+<<change_panel>>
+Renatto: What are you doing!?
+<<change_panel>>
+???: We know what you've done Renatto. You've been a very, very bad rat.
+<<change_panel>>
+Renatto: Whatever you're talking about, you've got the wrong guy!
+<<change_panel>>
+???: ...
+<<change_panel>>
+???: This cheese tastes good. Where'd you get it?
+<<change_panel>>
+Renatto: I bought it from another enforcer of yours... *Gulp*
+<<change_panel>>
+???: If I had it my way, you'd be dead where you stand. You're lucky the higher-ups are so nice...
+<<change_panel>>
+???: Is it that I forgot to teach you, or is it that your brains went away with all the cheese you snorted?
+<<change_panel>>
+???: Shut it kid. You know you can't buy from one of our other sellers.
+<<change_panel>>
+???: Cheezus, back in my day, sellers had some depth to them. You new age freaks can't spend a minute away from cheese. You're fucking pathetic.
+<<change_panel>>
+Renatto: I promise I'm going to pay it all back. I just need some time!
+<<change_panel>>
+???: *Huffs* Yeah, how much time?
+<<change_panel>>
+Renatto: Just a couple months, that's all. Maybe around two months, I can definitely get it all back. Just need some more product, and I'll be good to go!
+<<change_panel>>
+???: That's the thing renatto... You won't be selling for us anymore.
+<<change_panel>>
+Renatto: ...! (N-No...! I can't afford to lose this job! I won't be able to afford cheese anymore!)
+<<change_panel>>
+Renatto: A-Actually, that's perfectly fine. I'm sure with the time I can find a way...
+<<change_panel>>
+???: Yes I'm sure in two weeks you'll be able to...
+<<change_panel>>
+Renatto: ...? I said two mo-
+<<change_panel>>
+???: Yes, two weeks...
+<<change_panel>>
+Renatto: Boss, that's impossible. That much money... in two weeks. Please, I've been working woth you guys for years! Gimme some leniency!
+<<change_panel>>
+???: Perhaps you could be a man and figure it out. Or be a woman and use that pretty mouth of yours.
+<<change_panel>>
+Renatto: I won't do-
+<<change_panel>>
+???: You will. And if you don't... Listen, you got two weeks buddy.
+<<change_panel>>
+???: I think this is a little bit of an incentive...
+<<change_panel>>
+Renatto: ...!
+<<change_panel>>
+Renatto: !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+<<change_panel>>
+Renatto: ...
+<<change_panel>>
+Renatto: Two weeks... That's impossible. I'm never going to get enough in time...
+//<<fadein_into_game>>
+<<end_cutscene>>
+
+
 
 ===

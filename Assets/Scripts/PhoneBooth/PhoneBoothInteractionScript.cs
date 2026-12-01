@@ -30,7 +30,7 @@ public class PhoneBoothInteractionScript : MonoBehaviour, IInteractable
 
         // need to open phone booth UI panel via event
         OnPhoneBoothInteract?.Invoke();
-
+        
 
 
     }

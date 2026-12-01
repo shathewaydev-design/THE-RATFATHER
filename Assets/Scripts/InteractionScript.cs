@@ -31,60 +31,51 @@ public class InteractionScript : MonoBehaviour
 
     void Update()
     {
-        if(interact.WasPressedThisFrame())
+        // Remove destroyed objects from the interaction list.
+        for (int i = interactablesInRange.Count - 1; i >= 0; i--)
         {
-            if (interactablesInRange.Count > 0)
+            MonoBehaviour interactable =
+                interactablesInRange[i] as MonoBehaviour;
+
+            if (interactable == null)
             {
-                int closestInteractableIndex = 0;
-                float closestDistance = Mathf.Infinity;
-
-                for (int i = 0; i < interactablesInRange.Count; i++)
-                {
-                    // Cast to MonoBehaviour to access transform
-                    MonoBehaviour interactableMonoBehaviourScript = (MonoBehaviour)interactablesInRange[i];
-
-                    float objDistance = Vector3.Distance(
-                        transform.position,
-                        interactableMonoBehaviourScript.transform.position
-                    );
-
-                    if (objDistance < closestDistance)
-                    {
-                        closestDistance = objDistance;
-                        closestInteractableIndex = i;
-                    }
-                }
-
-                interactablesInRange[closestInteractableIndex].Interact();
-                //interactablesInRange.RemoveAt(closestInteractableIndex);//remove from list to avoid bug
-
-                // IInteractable closest = null;
-                // float closestDistance = Mathf.Infinity;
-
-                // foreach (var interactable in interactablesInRange)
-                // {
-                //     MonoBehaviour mono = (MonoBehaviour)interactable;
-
-                //     float distance = Vector3.Distance(
-                //         transform.position,
-                //         mono.transform.position
-                //     );
-
-                //     if (distance < closestDistance)
-                //     {
-                //         closestDistance = distance;
-                //         closest = interactable;
-                //     }
-                // }
-
-                // if (closest != null)
-                // {
-                //     closest.Interact();
-                    
-                // }
+                interactablesInRange.RemoveAt(i);
             }
         }
 
+        if (interact == null || !interact.WasPressedThisFrame())
+            return;
+
+        if (interactablesInRange.Count == 0)
+            return;
+
+        int closestInteractableIndex = -1;
+        float closestDistance = Mathf.Infinity;
+
+        for (int i = 0; i < interactablesInRange.Count; i++)
+        {
+            MonoBehaviour interactable =
+                interactablesInRange[i] as MonoBehaviour;
+
+            if (interactable == null)
+                continue;
+
+            float distance = Vector3.Distance(
+                transform.position,
+                interactable.transform.position
+            );
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestInteractableIndex = i;
+            }
+        }
+
+        if (closestInteractableIndex >= 0)
+        {
+            interactablesInRange[closestInteractableIndex].Interact();
+        }
     }
     void OnTriggerEnter(Collider other)
     {

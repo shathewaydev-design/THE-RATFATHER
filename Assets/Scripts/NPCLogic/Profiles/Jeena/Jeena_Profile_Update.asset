@@ -20,5 +20,6 @@ MonoBehaviour:
   sampleAcceptedNode: Jeena_SampleAccepted
   sampleRejectedNode: Jeena_SampleRejected
   customerNode: Jeena_Customer
-  noRequestNode: 
-  noLongerCustomerNode: 
+  noRequestNode: Jeena_NoRequest
+  checkPhoneboothNode: Jeena_CheckPhoneBooth
+  noLongerCustomerNode: Jeena_NoLongerCustomer

@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class NRYLevelManager : MonoBehaviour
 {
+    // FOR CHARLIE: COULD STORE ALL COMICCUTSCENEDATA FOR THIS SCENE HERE, AND EVEN TRIGGER THEM HERE TOO
 
     public static NRYLevelManager Instance;
     // handle checks:

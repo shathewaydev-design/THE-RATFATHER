@@ -28,12 +28,27 @@ public class NotificationUIController : MonoBehaviour
 
         //panel.anchoredPosition = hiddenPos;
     }
+    private void OnEnable()
+    {
+        RequestManager.Instance.OnRequestCreated += ShowRequestNotification;
+    }
+
+    private void OnDisable()
+    {
+        if (RequestManager.Instance != null)
+            RequestManager.Instance.OnRequestCreated -= ShowRequestNotification;
+    }
+
+
     void Start()
     {
         notificationController = GetComponent<Animator>();
         
     }
-
+    private void ShowRequestNotification(RequestData request)
+    {
+        ShowNotification("A new request has been created");
+    }
     public void ShowNotification(string message)
     {
         StopAllCoroutines();

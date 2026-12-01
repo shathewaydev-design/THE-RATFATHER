@@ -19,16 +19,18 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
 
     private void Awake()
     {
+        if (profile == null)
+        {
+            UnityEngine.Debug.LogError(
+                $"NPC Profile missing on {gameObject.name}"
+            );
+            return;
+        }
+
         npcState = new NPCState();
         npcState.hasMetPlayer = false;
         npcState.isCustomer = false;
         npcState.currDialogueNode = profile.introNode;
-        if (profile == null)
-        {
-            UnityEngine.Debug.LogError($"NPC Profile missing on {gameObject.name}");
-            return;
-        }
-        //profile.npcState = npcState;
 
         if (npcName != null)
             npcName.text = profile.npcName;
@@ -66,24 +68,37 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
             DialogueManager.Instance.StartConversation(profile.introNode, this);
             return;
         }
-        else if(npcState.isCustomer)
+        // else if(npcState.isCustomer)
+        // {
+        //     DialogueManager.Instance.StartConversation(profile.customerNode, this);
+        // }
+
+        CustomerData customer = RequestManager.Instance.GetCustomer(profile);
+
+        if (customer == null || !customer.isActiveCustomer)
         {
-            DialogueManager.Instance.StartConversation(profile.customerNode, this);
+            // No longer a customer.
+            //play noLongerCustomerNode
+            return;
         }
-        /*
+        RequestData request = RequestManager.Instance.GetActiveRequest(profile);
         // NEED TO CHECK IF THEY HAVE AN ACTIVE REQUEST. IF NOT, THEN PLAY THE NOREQUESTNODE
-        if (!RequestManager.Instance.HasActiveRequest(profile))
+        if (request == null)
         {
-            DialogueManager.Instance.StartConversation(profile.noRequestNode);
+            // Customer is waiting for a new request.
+            DialogueManager.Instance.StartConversation(profile.noRequestNode, this);
             return;
         }
 
-        // trigger new dialoguemanager (yarnspinner) with profile.customerNode
-        DialogueManager.Instance.StartConversation(profile.customerNode);
-        */
-        
+        if (!request.hasBeenViewed)
+        {
+            // Player needs to check the phone booth first.
+            DialogueManager.Instance.StartConversation(profile.checkPhoneboothNode, this);
+            return;
+        }
 
-        UnityEngine.Debug.Log("talk npc");
+        // Start delivery dialogue.
+        DialogueManager.Instance.StartConversation(profile.customerNode, this);
     }
     public void BecomeCustomer()
     {
@@ -92,6 +107,7 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
 
         // TODO: Register with RequestManager once its
         // customer registration flow is finalized.
+        RequestManager.Instance.RegisterCustomer(profile);
     }
 
 

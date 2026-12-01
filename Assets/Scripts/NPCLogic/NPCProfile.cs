@@ -19,6 +19,7 @@ public class NPCProfile : ScriptableObject
     public string sampleRejectedNode;
     public string customerNode;
     public string noRequestNode; // thinking this could be lore building dialogue
+    public string checkPhoneboothNode; //tell player to check phonebooth for request
     public string noLongerCustomerNode;
 
 }

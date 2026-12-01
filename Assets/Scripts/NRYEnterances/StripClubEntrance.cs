@@ -35,7 +35,7 @@ public class StripClubEntrance : MonoBehaviour
         if (!hasEnteredBefore)
         {
 
-            StubbedCutsceneManager.Instance.OpenCutscene(0);
+            //StubbedCutsceneManager.Instance.OpenCutscene(0);
 
             OnSCCutsceneTriggered?.Invoke();
 

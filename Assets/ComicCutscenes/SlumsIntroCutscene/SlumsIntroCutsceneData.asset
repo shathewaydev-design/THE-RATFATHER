@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feecc672fd643784f85e8387f4733b84, type: 3}
+  m_Name: SlumsIntroCutsceneData
+  m_EditorClassIdentifier: Assembly-CSharp::ComicCutsceneData
+  panelList:
+  - {fileID: 11400000, guid: 094c70aa46295534896a85ea304cf126, type: 2}
+  - {fileID: 11400000, guid: 6267e1356aab2624a982f83e6dec5736, type: 2}
+  - {fileID: 11400000, guid: 3b1be589f3521c447b03a77e9efc722d, type: 2}
+  - {fileID: 11400000, guid: 72630067e8644ed47b23e360b4fd7aab, type: 2}
+  - {fileID: 11400000, guid: 083de1db0543149448686e144bfe5d89, type: 2}
+  - {fileID: 11400000, guid: 9ccbcff70de51bc45a6b15dadeddf7ec, type: 2}
+  - {fileID: 11400000, guid: 834af43dbc2b708489d156b40178fe9b, type: 2}
+  - {fileID: 11400000, guid: da8f7c43a54f7ab489547e08fab135a7, type: 2}
+  - {fileID: 11400000, guid: dd856d7cb394d174683d82cf13602f00, type: 2}
+  - {fileID: 11400000, guid: 989e9372ef6a1914ca4a046a35c2e21f, type: 2}
+  - {fileID: 11400000, guid: 512e49e256899cc4ea1051d836def404, type: 2}
+  - {fileID: 11400000, guid: e59ce437ba3d74641b94bb6eaa311df7, type: 2}
+  - {fileID: 11400000, guid: 6690f4c8875c6264ebc23a221f53521e, type: 2}
+  - {fileID: 11400000, guid: 4f28a0b9119b78c4784f6e49f028b698, type: 2}
+  - {fileID: 11400000, guid: 82adf654334ad7b44a78a0a61338dbda, type: 2}
+  - {fileID: 11400000, guid: 01cb5a733ec1836489f0336fba904b75, type: 2}
+  - {fileID: 11400000, guid: 54851c829b4c52d42838f487e11cdde0, type: 2}
+  - {fileID: 11400000, guid: 258df007f5afed349bc9a36ac02e39b3, type: 2}
+  - {fileID: 11400000, guid: e3615668d73b13040a9116a799b833b4, type: 2}
+  - {fileID: 11400000, guid: 5fc4398a776908f4185e69b403e4d553, type: 2}
+  - {fileID: 11400000, guid: 09c03cd601cb95b4a940177f0c91984e, type: 2}
+  - {fileID: 11400000, guid: 56a5d03d3407ea247b57932ab2c97af9, type: 2}
+  - {fileID: 11400000, guid: f7e01e5ffe2d73b488c61f3d075ee5e0, type: 2}
+  - {fileID: 11400000, guid: 52d1316e31b1bf649a26b886f0782065, type: 2}
+  - {fileID: 11400000, guid: a478a6ee1aa208b488e672cd7ae328b7, type: 2}
+  - {fileID: 11400000, guid: 303af3b7fd96d834e8a9572ce4d8d00b, type: 2}
+  - {fileID: 11400000, guid: 4c6c5fbadc20db3498d05aa94f1d359a, type: 2}
+  - {fileID: 11400000, guid: 8dcba03e485f7da4f9371510179d689d, type: 2}
+  - {fileID: 11400000, guid: b8c215822ef197b499fd7f0ab4f1a17e, type: 2}
+  - {fileID: 11400000, guid: bc39cfd487410374fbba79d4f6f7c810, type: 2}
+  bkg: {fileID: 8300000, guid: 45293171507454085a022cb1140722d6, type: 3}
+  hasDialogue: 1
+  dialogueNode: intro_Cutscene
+  teleportPlayer: 0
+  teleLocation: {fileID: 0}
+  newSceneTeleport: 0
+  newSceneName: 
+  fadesIn: 0
+  fadesOut: 0
