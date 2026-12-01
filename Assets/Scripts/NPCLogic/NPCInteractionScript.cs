@@ -19,16 +19,18 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
 
     private void Awake()
     {
+        if (profile == null)
+        {
+            UnityEngine.Debug.LogError(
+                $"NPC Profile missing on {gameObject.name}"
+            );
+            return;
+        }
+
         npcState = new NPCState();
         npcState.hasMetPlayer = false;
         npcState.isCustomer = false;
         npcState.currDialogueNode = profile.introNode;
-        if (profile == null)
-        {
-            UnityEngine.Debug.LogError($"NPC Profile missing on {gameObject.name}");
-            return;
-        }
-        //profile.npcState = npcState;
 
         if (npcName != null)
             npcName.text = profile.npcName;
@@ -66,10 +68,10 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
             DialogueManager.Instance.StartConversation(profile.introNode, this);
             return;
         }
-        else if(npcState.isCustomer)
-        {
-            DialogueManager.Instance.StartConversation(profile.customerNode, this);
-        }
+        // else if(npcState.isCustomer)
+        // {
+        //     DialogueManager.Instance.StartConversation(profile.customerNode, this);
+        // }
 
         CustomerData customer = RequestManager.Instance.GetCustomer(profile);
 

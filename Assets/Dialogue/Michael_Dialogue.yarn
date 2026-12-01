@@ -1,76 +1,93 @@
 title: Michael_Introduction
 ---
-<<met_player>>
-Michael: ...Need something?
- -> I'm new to the area. Any tips?
-        Michael: There's a rough looking rat looking for any excuse to pat us down. Try and stay away!
-    -> Interested in some cheese?
-        Michael: Hey! Careful saying that stuff like that aloud! There could be people listening, y'know!
-        You: S-Sorry. Just trying to start my business.
-        Michael: Crazy times to be getting into that business my friend. Is there anything else I can do for you?
-            -> You sure you don't at least wanna try?
-                Michael: Jeez you're persistant. Maybe I'll try a little of your supply.
-                Michael: But I need you to do something for me first, okay?
-                You: Alright, what do you need...?
-                <<jump Michael_Favor_1_Intro>>
-            -> Nah, nevermind...
-            <<set_node Micheal_Met_1>>
-        
+Michael: What do you want?
+-> I'm new to the area. Any tips?
+    Michael: Keep your head down, don't ask too many questions, and definitely don't get involved with the wrong crowd.
+    Michael: Trust me on that one.
+    <<jump Michael_Introduction>>
+-> Interested in some cheese?
+    <<jump Michael_CheesePreference>>
+-> Never mind.
+    Michael: No worries, bro. Take your time.
+    <<stop>>
 ===
 
-title: Michael_Met_1
+title: Michael_CheesePreference
 ---
+Michael: ...You selling cheese?
 
-Michael: ...
-    -> Think I want to try again.
-        You: Got some good cheese, and I'll do anything to sell it.
-        Michael: ...Anything? Ugh, alright. Maybe I'll try a little of your supply.
-        Michael: But I need you to do something for me first, okay?
-        You: Alright, what do you need...?
-    -> See ya.
-    
+-> What kind of cheese do you usually like?
+    Michael: Downer, mostly. Helps me keep my head straight. There's enough things out there trying to make me lose it.
+    <<jump Michael_CheesePreference>>
+-> Are you particular about quality?
+    Michael: Eh, not really. Long as it doesn't taste like something scraped off the pavement, we're good.
+    <<jump Michael_CheesePreference>>
+-> I'll see what I can do.
+    Michael: Alright, alright. Don't go making a big fuss about it.
+    <<begin_free_sample>>
+    <<stop>>
+-> Never mind.
+    Michael: No worries, bro. Take your time.
+    <<stop>>
 ===
 
-
-title: Michael_Favor_1_Intro
+title: Michael_SampleAccepted
 ---
-
-Michael: I lost my precious swiss army knife round here somewhere. Don't know if someone took it.
-Michael: But if you found that, I'd owe ya. And possibly take a look at your supply.
-    -> Sure, I got you!
-        <<activate_favor>>
-        <<set_node Michael_Favor_1_Mid>>
-        Michael: Thanks bro!
-    -> No way...
-        <<set_node Micheal_Met_1>>
-    
+Michael: Ooh, that's actually pretty good!
+Michael: Alright, I'll buy from you. Don't make me regret it.
 ===
 
-title: Michael_Favor_1_Mid
+title: Michael_SampleRejected
 ---
-
-Michael: Find that knife, and we'll talk business.
-    
+Michael: Nah, that's not what I'm looking for.
+Michael: Maybe bring me something better next time.
 ===
 
-title: Michael_Favor_1_Done
+title: Michael_Customer
 ---
+Michael: Oh, hey. Back again?
 
-Michael: Found it? Heck yeah! 
-<<update_trust>>
-<<activate_selling>>
-Michael: Let's see what you've got...
-<<set_node Michael_Favors_Comp>>
-    
+-> I'm new to the area. Any tips?
+    Michael: Keep your head down, don't ask too many questions, and definitely don't get involved with the wrong crowd.
+    Michael: Trust me on that one.
+-> Interested in some more cheese?
+    Michael: You know me too well. Let's see what you've got.
+    <<begin_selling>>
+    <<stop>>
+-> Just checking in.
+    Michael: That's nice of you, bro. Not many people do that around here.
+    <<stop>>
 ===
 
-title: Michael_Favors_Comp
+title: Michael_NoRequest
 ---
-Michael: ...Need something?
- -> I'm new to the area. Any tips?
-        Michael: There's a rough looking rat looking for any excuse to pat us down. Try and stay away!
-    -> Interested in some cheese?
-        <<activate_selling>>
-        Michael: Alright, I'll take another look...
+Michael: Hey, good to see you. What brings you around?
+-> Got an order for me?
+    Michael: Not right now. I'm still working through the last batch.
+    Michael: I'll let you know when I'm running low.
+-> Just wanted to chat.
+    Michael: Sure, what's on your mind?
+-> See ya.
+    Michael: Take it easy, bro.
+===
 
+title: Michael_CheckPhoneBooth
+---
+Michael: Oh, hey! Was just thinking about putting in another order.
+Michael: Left the details at the phone booth. Go check it out when you get a chance.
+-> Alright, I'll check it.
+    Michael: Appreciate it, man.
+-> Can't you just tell me now?
+    Michael: Haha, you really want me to remember all those details? Nah, it's written down. Go take a look.
+===
+
+title: Michael_NoLongerCustomer
+---
+Michael: ...Oh. It's you.
+-> Got another order for me?
+    Michael: Nah, man. I think we're done here.
+-> Can we work something out?
+    Michael: I don't think so. Nothing personal, but I can't keep taking chances.
+-> Alright, see ya.
+    Michael: Yeah... take care.
 ===

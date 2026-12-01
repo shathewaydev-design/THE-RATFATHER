@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: Michael_Profile_Update
   m_EditorClassIdentifier: Assembly-CSharp::NPCProfile
   npcName: Michael
-  typePreference: 0
+  typePreference: 1
   qualityPreference: 0
-  basePrice: 0
+  basePrice: 75
   introNode: Michael_Introduction
-  sampleAcceptedNode: 
-  sampleRejectedNode: 
-  customerNode: Michael_Met
-  noRequestNode: 
-  noLongerCustomerNode: 
+  sampleAcceptedNode: Michael_SampleAccepted
+  sampleRejectedNode: Michael_SampleRejected
+  customerNode: Michael_Customer
+  noRequestNode: Michael_NoRequest
+  checkPhoneboothNode: Michael_CheckPhoneBooth
+  noLongerCustomerNode: Michael_NoLongerCustomer
