@@ -29474,6 +29474,7 @@ MonoBehaviour:
   useButtonText: {fileID: 2037547171}
   isSelling: 0
   isConsuming: 1
+  currentMode: 0
 --- !u!114 &168393974
 MonoBehaviour:
   m_ObjectHideFlags: 0
