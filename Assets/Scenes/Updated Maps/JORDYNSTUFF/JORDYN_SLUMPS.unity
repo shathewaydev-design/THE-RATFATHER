@@ -118410,6 +118410,7 @@ MonoBehaviour:
   itemInfoPanel: {fileID: 725374405}
   isSelling: 0
   isConsuming: 1
+  isDeliveryMode: 0
 --- !u!1001 &1060839289
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -140694,6 +140695,8 @@ MonoBehaviour:
   - {fileID: 265135921}
   InGameScenes:
   - {fileID: 11400000, guid: b3501a8ca4af7954a9fb135281f4ebca, type: 2}
+  introCutscene: {fileID: 0}
+  renattoGetsAGift: {fileID: 0}
 --- !u!114 &1294648351
 MonoBehaviour:
   m_ObjectHideFlags: 0
