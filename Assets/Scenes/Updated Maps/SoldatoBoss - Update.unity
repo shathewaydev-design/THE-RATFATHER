@@ -10990,6 +10990,7 @@ MonoBehaviour:
   useButtonText: {fileID: 1797089739}
   isSelling: 0
   isConsuming: 1
+  currentMode: 0
 --- !u!114 &223080800
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36768,6 +36769,7 @@ MonoBehaviour:
   itemInfoPanel: {fileID: 1288080513}
   isSelling: 0
   isConsuming: 1
+  isDeliveryMode: 0
 --- !u!1 &825962320
 GameObject:
   m_ObjectHideFlags: 0

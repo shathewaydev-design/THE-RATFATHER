@@ -30,13 +30,19 @@ public class NotificationUIController : MonoBehaviour
     }
     private void OnEnable()
     {
-        RequestManager.Instance.OnRequestCreated += ShowRequestNotification;
+        if(RequestManager.Instance != null)
+        {
+            RequestManager.Instance.OnRequestCreated += ShowRequestNotification;    
+        }
+        
     }
 
     private void OnDisable()
     {
         if (RequestManager.Instance != null)
+        {
             RequestManager.Instance.OnRequestCreated -= ShowRequestNotification;
+        }
     }
 
 

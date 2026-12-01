@@ -190,14 +190,12 @@ public class RequestManager : MonoBehaviour
             if (submittedType != request.requestType)
             {
                 correctType = false;
-                points--;
             }
 
             // This assumes higher enum values mean better quality.
             if ((int)submittedQuality < (int)request.requestQuality)
             {
                 correctQuality = false;
-                points--;
             }
         }
             if (correctType)

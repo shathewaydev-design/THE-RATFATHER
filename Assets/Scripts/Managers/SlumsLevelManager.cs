@@ -15,7 +15,18 @@ public class SlumsLevelManager : MonoBehaviour
     // FOR CHARLIE: COULD STORE ALL COMICCUTSCENEDATA FOR THIS SCENE HERE, AND EVEN TRIGGER THEM HERE TOO
     public ComicCutsceneData introCutscene;
     public ComicCutsceneData renattoGetsAGift;
+    [SerializeField] private int moneyToTriggerCutscene = 1000;
 
+    private void OnEnable()
+    {
+        
+        InventorySystem.OnCurrencyChange += LevelCompCheck;
+    }
+    private void OnDisable()
+    {
+        
+        InventorySystem.OnCurrencyChange -= LevelCompCheck;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -69,10 +80,7 @@ public class SlumsLevelManager : MonoBehaviour
 
         EnableNPCs();
 
-        LevelCompCheck();
-
-
-
+        // LevelCompCheck();
     }
 
     private void EnableNPCs()
@@ -93,7 +101,7 @@ public class SlumsLevelManager : MonoBehaviour
     {
         if (!transitionTriggered)
         {
-            if (InventorySystem.Instance.GetCurrency() >= 200 && !DialogueManager_New.Instance.isDialogueActive)
+            if (InventorySystem.Instance.GetCurrency() >= moneyToTriggerCutscene)
             {
 
                 TransitionToSoldato();
@@ -113,7 +121,8 @@ public class SlumsLevelManager : MonoBehaviour
         // add stubbed cutscene manager to level!
 
         //StubbedCutsceneManager.Instance.OpenCutscene(0);
-
+        ComicCutsceneManager.Instance.SetToPlayCutscene(renattoGetsAGift);
+        UnityEngine.Debug.Log("Play Rennato get a gift cutscene and Transitioning to Soldato!");
 
 
     }
