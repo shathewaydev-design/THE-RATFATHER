@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
 
+using UnityEngine.SceneManagement;
+
 
 public class SoldatoScript : MonoBehaviour
 {
@@ -206,7 +208,7 @@ public class SoldatoScript : MonoBehaviour
             //GameManager.Instance.blackScreenPanel.SetActive(true);
             //GameManager.Instance.cutsceneText.text = "Thank you for playing the vertical slice of THE RAT FATHER. ALT+F4 to quit.";
             // triggered in game manager
-
+            SceneManager.LoadScene("New Rat York - Update");
 
 
             Debug.Log("Boss is dead!!!");
