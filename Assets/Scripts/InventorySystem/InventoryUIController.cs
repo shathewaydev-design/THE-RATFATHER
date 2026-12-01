@@ -21,6 +21,8 @@ public class InventoryUIController : MonoBehaviour
     [Header("Selling/Consuming")]
     public bool isSelling = false;
     public bool isConsuming = true;
+    [Header("Cheese Delivery")]
+    public bool isDeliveryMode = false;
 
     void Awake()
     {
@@ -150,10 +152,40 @@ public class InventoryUIController : MonoBehaviour
         UseButton useButtonScript = useButton.GetComponent<UseButton>();
         useButtonScript.UpdateButtonText();
     }
+    public void OpenInventoryForDelivery()
+    {
+        isDeliveryMode = true;
+
+        if (!isOpen)
+            ToggleInventory();
+
+        OpenCheeseInventory();
+
+        // Hide the normal Eat/free sample button.
+        useButton.SetActive(false);
+    }
+
+
+    public void EndDeliverySelection()
+    {
+        isDeliveryMode = false;
+
+        if (isOpen)
+            ToggleInventory();
+
+        ClearCheeseSelection();
+
+        IsConsumingCheese();
+    }
     public void UpdateUseButton()
     //initialize the use button with the selected cheese; 
     // this is called in CheeseButton when player selects a cheese
     {
+        if (isDeliveryMode)
+        {
+            useButton.SetActive(false);
+            return;
+        }
         useButton.SetActive(selectedCheeses.Count > 0);
         //only show use button when there is a selected cheese
         //or there is a cheese to use

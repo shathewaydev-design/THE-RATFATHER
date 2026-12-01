@@ -91,6 +91,15 @@ public class DialogueManager : MonoBehaviour
         // I SHOULD BE ABLE TO TRUST THAT I CAN ASK YOU FOR A SIMPLE SYSTEM LIKE THIS
         // AND YOU'RE ABLE TO REVIEW WHAT YOU NEED AND CREATE IT
         UnityEngine.Debug.Log("Begin selling");
+        if (currentNPC == null)
+            return;
+
+        RequestData request = RequestManager.Instance.GetActiveRequest(currentNPC.profile);
+
+        if (request == null)
+            return;
+
+        DeliveryUIController.Instance.OpenDelivery(request);
         // TODO:
         // 1. Set UseButton mode to Selling.
         // 2. Open inventory.
@@ -110,6 +119,7 @@ public class DialogueManager : MonoBehaviour
         // not a normal sale or something the player consumes.
         InventoryUIController.Instance.useButton.GetComponent<UseButton>().SetUseButtonMode(UseButtonMode.FreeSample);
         InventoryUIController.Instance.ToggleInventory();
+        CursorManager.Instance.UnlockCursor();
     }
     public void SubmitFreeSample(FinalResultCheese_Runtime cheese)
     {

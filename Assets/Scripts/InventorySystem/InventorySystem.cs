@@ -227,6 +227,7 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
                 if (remaining <= 0)
                 {
                     RefreshCheeseUI();
+                    OnInventoryChange?.Invoke(null, cheese.finalResultCheese);
                     return;
                 }
             }
@@ -297,6 +298,29 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
         RefreshCheeseUI();
         OnInventoryChange?.Invoke(null, cheese.finalResultCheese); // soph added
 
+    }
+    public bool RemoveCheeseFromSlot(CheeseInventorySlot slot, int amount)
+    {
+        if (slot == null || amount <= 0)
+            return false;
+
+        // Make sure this exact slot still exists in the inventory.
+        if (!cheeseInventory.Contains(slot))
+            return false;
+
+        if (slot.quantity < amount)
+            return false;
+
+        slot.quantity -= amount;
+
+        if (slot.quantity <= 0)
+            cheeseInventory.Remove(slot);
+
+        RefreshCheeseUI();
+
+        OnInventoryChange?.Invoke(null, slot.finalResultCheeseRuntime.finalResultCheese);
+
+        return true;
     }
 
     private void RefreshIngredientUI()

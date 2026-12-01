@@ -1,17 +1,32 @@
+using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using UnityEngine;
+
+
+[System.Serializable]
+public class DeliveryItem
+{
+    //this is used to collect what cheese the player selects
+    //evaluates it as 1 submission
+    public CheeseInventorySlot inventorySlot;
+    public FinalResultCheese_Runtime cheese;
+    public int quantity;
+}
+
 
 public class RequestManager : MonoBehaviour
 {
     // EVENTS ---------------------------------------------------->>
-
+    public event Action<RequestData> OnRequestCreated;
 
     // VARIABLES ---------------------------------------------------->>
     public static RequestManager Instance;
     private List<CustomerData> customers = new List<CustomerData>();
     private List<RequestData> activeRequests = new List<RequestData>();
-    [SerializeField] private float requestInterval;//time between next request. if reaches 0->generate new request
+    [SerializeField] private float requestInterval=120f;//time between next request. if reaches 0->generate new request
     [SerializeField] private float requestTimer;
+    private bool hasStartedRequestTimer;
 
     // read only lists for protection
     public IReadOnlyList<CustomerData> Customers => customers;
@@ -24,14 +39,31 @@ public class RequestManager : MonoBehaviour
 
     public void RegisterCustomer(NPCProfile npc) // called after a succesful free sample
     {
-        CustomerData customer = new CustomerData();
+        // Prevent registering the same NPC twice.
+        foreach (CustomerData customer in customers)
+        {
+            if (customer.npcProfile == npc)
+                return;
+        }
 
-        customer.npcProfile = npc;
-        customer.strikeCount = 0;
-        customer.isActiveCustomer = true;
+        CustomerData newCustomer = new CustomerData
+        {
+            npcProfile = npc,
+            strikeCount = 0,
+            isActiveCustomer = true
+        };
 
-        customers.Add(customer);
-    
+        customers.Add(newCustomer);
+
+        // First request is generated immediately.
+        GenerateRequest(newCustomer);
+
+        // Start the global timer after the first customer registers.
+        if (!hasStartedRequestTimer)
+        {
+            hasStartedRequestTimer = true;
+            requestTimer = requestInterval;
+        }
     }
 
     private void GenerateRequest(CustomerData customer) 
@@ -48,7 +80,7 @@ public class RequestManager : MonoBehaviour
         // otherwise, add a new request!
         RequestData newRequest = new RequestData();
         newRequest.customer = customer;
-        newRequest.requestQuantity = Random.Range(1, 6); // random number between 1 and 5
+        newRequest.requestQuantity = UnityEngine.Random.Range(1, 6); // random number between 1 and 5
         newRequest.requestType = customer.npcProfile.typePreference;
         newRequest.requestQuality = customer.npcProfile.qualityPreference;
 
@@ -58,7 +90,10 @@ public class RequestManager : MonoBehaviour
 
         // add it to the active requests list!
         activeRequests.Add(newRequest);
+        // Notify UI that a new request has been created.
+        OnRequestCreated?.Invoke(newRequest);
 
+        UnityEngine.Debug.Log("New request created for " + customer.npcProfile.npcName);
 
     }
 
@@ -71,7 +106,6 @@ public class RequestManager : MonoBehaviour
         //}
 
     } 
-
 
     public bool HasActiveRequest(NPCProfile npc)
     {
@@ -102,31 +136,164 @@ public class RequestManager : MonoBehaviour
         return false;
 
     }
-
-    public void CompleteRequest(RequestData request) // evaluates an attempted request completion >> CAN BE TRIGGERED VIA AN EVENT
+    public RequestData GetActiveRequest(NPCProfile npc)
     {
+        foreach (RequestData request in activeRequests)
+        {
+            if (request.customer.npcProfile == npc)
+                return request;
+        }
+
+        return null;
+    }
+
+    public RequestResult CompleteRequest(RequestData request, List<DeliveryItem> deliveryItems) 
+    // evaluates an attempted request completion >> CAN BE TRIGGERED VIA AN EVENT
+    {
+        if (request == null || deliveryItems == null || deliveryItems.Count == 0)
+        {
+            UnityEngine.Debug.LogWarning("Invalid delivery submission.");
+            return null;
+        }
+
+        // Make sure this request is still active.
+        if (!activeRequests.Contains(request))
+        {
+            UnityEngine.Debug.LogWarning("This request is no longer active.");
+            return null;
+        }
+
+        int totalQuantity = 0;
+
+        bool correctType = true;
+        bool correctQuality = true;
+        bool correctQuantity = true;
+        // Calculate points.
         int points = 3;
 
-        // via loops, check what's listed below. if even one cheese is wrong, dock a point. 
-        // the amount of points left will determine the result, which will also effect the  
-        // possible change in price and reputation
+        foreach (DeliveryItem deliveryItem in deliveryItems)
+        {
+            if (deliveryItem == null || deliveryItem.cheese == null || deliveryItem.quantity <= 0)
+            {
+                UnityEngine.Debug.LogWarning("Invalid delivery item.");
+                return null;
+            }
 
-        // first check type 
+            totalQuantity += deliveryItem.quantity;
+            
+            //if player gives 4 low qualit cheese, this would return 4
 
-        // second check quantity
+            CheeseType submittedType = deliveryItem.cheese.finalResultCheese.cheeseType;
 
-        // last check quality
+            Quality submittedQuality = deliveryItem.cheese.quality;
 
+            if (submittedType != request.requestType)
+            {
+                correctType = false;
+                points--;
+            }
 
-        // then based on score, give out proper consequence and/or reward! includes if the points are low enough
-        // (in this case, should be 0), it will add to the customer's strike count
-        // also check strike count here and change boolean if needed
+            // This assumes higher enum values mean better quality.
+            if ((int)submittedQuality < (int)request.requestQuality)
+            {
+                correctQuality = false;
+                points--;
+            }
+        }
+            if (correctType)
+            {
+                points--;
+            }
+            if (correctQuality)
+            {
+                points--;
+            }
 
-        // REMEMBER WE NEED A CURRENCY SYSTEM, AND IT DOES NEED TO BE PERSISTENT BETWEEN THE TWO MAIN LEVELS
+            if(totalQuantity != request.requestQuantity)
+            {
+                correctQuantity = false;
+                points--;
+            }
 
-        // SHOULD ALSO CALL REMOVEREQUEST() 
+            RequestResult result = new RequestResult();
+
+            result.correctType = correctType;
+            result.correctQuantity = correctQuantity;
+            result.correctQuality = correctQuality;
+            result.correctRequirements = points;
+
+            // Determine outcome and payment.
+            float quantityRatio = Mathf.Clamp01((float)totalQuantity / request.requestQuantity);
+
+            UnityEngine.Debug.Log("reputation: " + ReputationManager.Instance.GetReputationMultiplier());
+            UnityEngine.Debug.Log("estimated pay: " + request.estimatedPay);
+            UnityEngine.Debug.Log("total quantity: " + totalQuantity);
+            UnityEngine.Debug.Log("request quantity " + request.requestQuantity);
+            UnityEngine.Debug.Log("quantity ratio: " + quantityRatio);
+
+            //make sure it scales with the submitted quantity of cheese
+            switch (points)
+            {
+                case 3:
+                    result.outcome = RequestOutcome.Perfect;
+                    result.paymentEarned = request.estimatedPay;
+                    break;
+
+                case 2:
+                    result.outcome = RequestOutcome.Partial;
+                    result.paymentEarned = Mathf.RoundToInt(request.estimatedPay * quantityRatio * 0.8f);
+                    break;
+
+                case 1:
+                    result.outcome = RequestOutcome.Partial;
+                    result.paymentEarned = Mathf.RoundToInt(request.estimatedPay * quantityRatio * 0.5f);
+                    break;
+
+                case 0:
+                    result.outcome = RequestOutcome.Failed;
+                    result.paymentEarned = 0;
+                    result.strikeAdded = true;
+                    break;
+            }
+
+            // Apply consequences.
+            ApplyDeliveryResult(request, result);
+
+            return result;
     } 
+    private void ApplyDeliveryResult(RequestData request, RequestResult result)
+    {
+        CustomerData customer = request.customer;
 
+        // Payment
+        if (result.paymentEarned > 0)
+        {
+            InventorySystem.Instance.AddToCurrency(result.paymentEarned);
+        }
+
+        // Reputation
+        // TODO: Apply reputation changes based on result.
+        // Example: Perfect +2, Partial +1, Failed -2.
+
+        // Strike
+        if (result.strikeAdded)
+        {
+            customer.strikeCount++;
+
+            UnityEngine.Debug.Log(customer.npcProfile.npcName +" received a strike. Total strikes: " +customer.strikeCount);
+
+            if (customer.strikeCount >= 3)
+            {
+                customer.isActiveCustomer = false;
+                // Remove any other active requests belonging to this customer.
+                activeRequests.RemoveAll(request => request.customer == customer);
+                UnityEngine.Debug.Log(customer.npcProfile.npcName +" is no longer a customer!");
+            }
+        }
+
+        // This delivery attempt is finished, regardless of outcome.
+        RemoveRequest(request);
+    }
 
     public void RemoveRequest(RequestData request) 
     {
@@ -140,8 +307,29 @@ public class RequestManager : MonoBehaviour
     { 
         return ActiveRequests.Count; 
     }
+    public CustomerData GetCustomer(NPCProfile npc)
+    {
+        foreach (CustomerData customer in customers)
+        {
+            if (customer.npcProfile == npc)
+                return customer;
+        }
 
+        return null;
+    }
 
+    public void MarkRequestAsViewed()
+    {
+        foreach(RequestData activeRequest in activeRequests)
+        {
+            if(activeRequest == null)
+                break;
+            activeRequest.hasBeenViewed = true;    
+        }
+        
+    }
+    //player needs to check phone booth first 
+    //before being able to sell during active request
 
 
 
@@ -155,6 +343,16 @@ public class RequestManager : MonoBehaviour
         }
 
         Instance = this;
+    }
+    private void OnEnable()
+    {
+        
+        PhoneBoothInteractionScript.OnPhoneBoothInteract += MarkRequestAsViewed;
+    }
+    private void OnDisable()
+    {
+        
+        PhoneBoothInteractionScript.OnPhoneBoothInteract -= MarkRequestAsViewed;
     }
 
     private void Start() // for testing for now!!!
@@ -184,12 +382,29 @@ public class RequestManager : MonoBehaviour
 
     private void Update()
     {
-        // GENERATE REQUESTS HERE!!!
+        if (!hasStartedRequestTimer)
+            return;
 
-        //foreach (CustomerData customer in customers)
-        //{
-        //    GenerateRequest(customer);
-        //}
+        if (requestTimer > 0f)
+        {
+            requestTimer -= Time.deltaTime;
+        }
+
+        if (requestTimer <= 0f)
+        {
+            //check every interval
+            //if there are active customer with non active request-> generate request
+            foreach (CustomerData customer in customers)
+            {
+                if (customer.isActiveCustomer && !HasActiveRequest(customer))
+                {
+                    GenerateRequest(customer);
+                }
+            }
+            
+            requestTimer = requestInterval;
+            
+        }
     }
 
 
@@ -211,5 +426,9 @@ public class RequestResult
     public int paymentEarned;
     public int reputationChange;
     public bool strikeAdded;
+
+    public bool correctType;
+    public bool correctQuantity;
+    public bool correctQuality;
 
 }

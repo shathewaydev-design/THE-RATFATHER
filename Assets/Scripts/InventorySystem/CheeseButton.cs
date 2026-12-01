@@ -20,6 +20,11 @@ public class CheeseButton : MonoBehaviour
     
     public void OnClick()
     {
+        if (InventoryUIController.Instance.isDeliveryMode)
+        {
+            DeliveryUIController.Instance.ToggleCheeseSelection(this);
+            return;
+        }
         if (isSelected)//deselect
         {
             isSelected = false;
@@ -29,11 +34,20 @@ public class CheeseButton : MonoBehaviour
         }
         else//select
         {
-            isSelected = true;
             // SHOW INFO PANEL
+            // Deselect previously selected cheese buttons.
+            foreach (CheeseButton button in InventoryUIController.Instance.selectedCheeses)
+            {
+                button.SetSelected(false);
+            }
+
+            InventoryUIController.Instance.selectedCheeses.Clear();
+
+            isSelected = true;
+
             InventoryUIController.Instance.ShowCheeseInfo(cheeseInventorySlot.finalResultCheeseRuntime);
-            ClearSelectedCheese();//if the player already has a selected cheese, 
-            CacheSelectedCheese();//replace it with the new one
+
+            CacheSelectedCheese();
         }
         // if (CheeseAbilitySystem.Instance.selectedCheese.Contains(this))
         // {
@@ -93,5 +107,12 @@ public class CheeseButton : MonoBehaviour
     {
         highlight.enabled = isSelected;
     }
-    
+    public void SetSelected(bool selected)
+    {
+        isSelected = selected;
+
+        if (highlight != null)
+            highlight.enabled = selected;
+    }
+        
 }

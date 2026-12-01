@@ -31,3 +31,39 @@ Jeena: What do you want?
     <<begin_selling>>
     <<stop>>
 ===
+title: Jeena_NoRequest
+//this is when player has no active request
+---
+Jeena: What do you want?
+-> I'm new to the area. Any tips?
+    Jeena: There's a rough looking rat looking for any excuse to pat us down. Try and stay away!
+    <<stop>>
+
+===
+title: Jeena_CheckPhoneBooth
+//this is when player has active request but need to check request at phone booth
+---
+Jeena: Oh, you're here. I was just thinking about putting in another order.
+
+Jeena: I left the details at the phone booth. Go take a look before we get started. I don't want to repeat myself twice.
+
+-> Right, I'll check it.
+Jeena: Good. I'll be around.
+
+-> Can't you just tell me now?
+Jeena: It's written down there for a reason, isn't it? Go have a look.
+
+===
+title: Jeena_NoLongerCustomer
+//player cant sell to this NPC anymore
+---
+Jeena: What do you want?
+
+-> Got another order for me?
+Jeena: An order? From me? I think you've mistaken me for someone else.
+
+Jeena: I've given you enough chances already. I'm done doing business with you.
+
+-> Can we work something out?
+Jeena: No. I've made up my mind. Find yourself another customer.
+===

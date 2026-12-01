@@ -70,20 +70,33 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
         {
             DialogueManager.Instance.StartConversation(profile.customerNode, this);
         }
-        /*
-        // NEED TO CHECK IF THEY HAVE AN ACTIVE REQUEST. IF NOT, THEN PLAY THE NOREQUESTNODE
-        if (!RequestManager.Instance.HasActiveRequest(profile))
+
+        CustomerData customer = RequestManager.Instance.GetCustomer(profile);
+
+        if (customer == null || !customer.isActiveCustomer)
         {
-            DialogueManager.Instance.StartConversation(profile.noRequestNode);
+            // No longer a customer.
+            //play noLongerCustomerNode
+            return;
+        }
+        RequestData request = RequestManager.Instance.GetActiveRequest(profile);
+        // NEED TO CHECK IF THEY HAVE AN ACTIVE REQUEST. IF NOT, THEN PLAY THE NOREQUESTNODE
+        if (request == null)
+        {
+            // Customer is waiting for a new request.
+            DialogueManager.Instance.StartConversation(profile.noRequestNode, this);
             return;
         }
 
-        // trigger new dialoguemanager (yarnspinner) with profile.customerNode
-        DialogueManager.Instance.StartConversation(profile.customerNode);
-        */
-        
+        if (!request.hasBeenViewed)
+        {
+            // Player needs to check the phone booth first.
+            DialogueManager.Instance.StartConversation(profile.checkPhoneboothNode, this);
+            return;
+        }
 
-        UnityEngine.Debug.Log("talk npc");
+        // Start delivery dialogue.
+        DialogueManager.Instance.StartConversation(profile.customerNode, this);
     }
     public void BecomeCustomer()
     {
@@ -92,6 +105,7 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
 
         // TODO: Register with RequestManager once its
         // customer registration flow is finalized.
+        RequestManager.Instance.RegisterCustomer(profile);
     }
 
 
