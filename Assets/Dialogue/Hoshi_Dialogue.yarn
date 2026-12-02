@@ -1,17 +1,114 @@
-title: Hoshi_Dialogue
+title: Hoshi_Introduction
 ---
-<<met_player>>
-Hoshi: What do you want?
-    -> I'm looking for a rat.
-        You: Looking for a friend Name's Tommy. He was... taken by a couple of shady looking rats.
-        Hoshi: Hm... Can't say I've seen anything. But I'll keep an eye out.
-    -> I'm new to the area. Any tips?
-        Hoshi: Heh, well, good luck out here. But if I had to say anything...
-        Hoshi: If you're looking for a quick way to earn money, try the casino.
-        Hoshi: High risk, but high reward.
-    -> Interested in some cheese?
-        // update trust 
-        <<update_trust>>
-        <<activate_selling>>
-        Hoshi: Ooh, let's see what you've got!
+<<dialogue_active>>
+Hoshi: Oh? A new face.
+
+-> Interested in some cheese?
+    Hoshi: Perhaps. Tell me what you're selling.
+    <<jump Hoshi_CheesePreference>>
+-> Do you have any advice for me?
+    Hoshi: Be careful who you make promises to.
+    <<jump Hoshi_Introduction>>
+-> I'm looking for someone who might know where Tommy is.
+    Hoshi: There are people who know things.
+    Hoshi: But information is a kind of currency around here.
+    Hoshi: And some people don't accept money.
+    Hoshi: If you want answers, you'll have to offer something they actually want.
+    <<Tommy_hint_hoshi>>
+    -> Do you know where I could find someone like that?
+        Hoshi: I've heard whispers of a place called Velvet Tail.
+        Hoshi: Maybe you'll find someone there who knows more than they should.
+        <<end_conversation>>
+
+-> Never mind.
+    Hoshi: Have a good day, then.
+    <<end_conversation>>
+===
+
+title: Hoshi_CheesePreference
+---
+<<dialogue_active>>
+-> What kind of cheese do you usually like?
+    Hoshi: Upper cheese, preferably medium quality.
+    Hoshi: I like a little energy, but nothing too overwhelming.
+    <<jump Hoshi_CheesePreference>>
+-> Are you particular about quality?
+    Hoshi: Yes. Medium quality is just right for me.
+    <<jump Hoshi_CheesePreference>>
+-> I'll see what I can find.
+    Hoshi: I'll be waiting.
+    <<begin_free_sample>>
+    <<end_conversation>>
+-> Never mind.
+    Hoshi: No worries.
+    <<end_conversation>>
+===
+
+title: Hoshi_SampleAccepted
+---
+<<dialogue_active>>
+Hoshi: Oh, this is lovely.
+Hoshi: Medium quality upper cheese. Just what I wanted.
+Hoshi: I think we could do business.
+<<end_conversation>>
+===
+
+title: Hoshi_SampleRejected
+---
+<<dialogue_active>>
+Hoshi: Hmm. This isn't quite what I had in mind.
+Hoshi: I'm looking for medium quality upper cheese.
+<<end_conversation>>
+===
+
+title: Hoshi_Customer
+---
+<<dialogue_active>>
+Hoshi: Hello again.
+
+-> Would you like to order more cheese?
+    Hoshi: Yes, please. Something like last time.
+    <<begin_selling>>
+    <<end_conversation>>
+-> Any advice for me?
+    Hoshi: Don't let desperation make your decisions for you.
+    <<end_conversation>>
+-> Never mind.
+    Hoshi: Until next time.
+    <<end_conversation>>
+===
+title: Hoshi_NoRequest
+//this is when player has no active request
+---
+<<dialogue_active>>
+Alex: What do you want?
+-> I'm new to the area. Any tips?
+    Alex: Don't trust every rat who offers you a deal.
+    <<end_conversation>>
+
+===
+title: Hoshi_CheckPhoneBooth
+//this is when player has active request but need to check request at phone booth
+---
+<<dialogue_active>>
+Alex: Oh, you're here. I was just thinking about putting in another order.
+Alex: I left the details at the phone booth. Go take a look before we get started. I don't want to repeat myself twice.
+-> Right, I'll check it.
+Alex: Good. I'll be around.
+-> Can't you just tell me now?
+Alex: It's written down there for a reason, isn't it? Go have a look.
+<<end_conversation>>
+===
+title: Hoshi_NoLongerCustomer
+//player cant sell to this NPC anymore
+---
+<<dialogue_active>>
+Alex: What do you want?
+
+-> Got another order for me?
+Alex: An order? From me? I think you've mistaken me for someone else.
+Alex: I've given you enough chances already. I'm done doing business with you.
+-> Can we work something out?
+Alex: No. I've made up my mind. Find yourself another customer.
+<<end_conversation>>
 ===

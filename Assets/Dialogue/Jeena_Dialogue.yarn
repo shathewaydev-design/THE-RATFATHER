@@ -1,5 +1,6 @@
 title: Jeena_Introduction
 ---
+<<dialogue_active>>
 Jeena: What do you want?
 -> I'm new to the area. Any tips?
     Jeena: There's a rough looking rat looking for any excuse to pat us down. Try and stay away!
@@ -9,11 +10,12 @@ Jeena: What do you want?
     <<jump Jeena_CheesePreference>>
 -> Never mind.
     Jeena: Then why are you wasting my time?
-    <<stop>>
+    <<end_conversation>>
     
 ===
 title: Jeena_CheesePreference
 ---
+<<dialogue_active>>
 ->What kind of cheese do you usually like?
     Jeena: I like cheese that gives me a little energy. Something that gets me moving.
     <<jump Jeena_CheesePreference>>
@@ -25,42 +27,49 @@ title: Jeena_CheesePreference
     <<stop>>
 -> Never mind.
     Jeena: Hmph. Suit yourself.
-    <<stop>>
+    <<end_conversation>>
 ===
 title: Jeena_SampleAccepted
 ---
+<<dialogue_active>>
 Jeena: Ooh, that's actually pretty good!
 Jeena: Alright, I'll buy from you. Don't make me regret it.
+<<end_conversation>>
 ===
 
 title: Jeena_SampleRejected
 ---
+<<dialogue_active>>
 Jeena: Nah, that's not what I'm looking for.
 Jeena: Maybe bring me something better next time.
+<<end_conversation>>
 ===
 
 title: Jeena_Customer
 ---
+<<dialogue_active>>
 Jeena: What do you want?
 -> I'm new to the area. Any tips?
     Jeena: There's a rough looking rat looking for any excuse to pat us down. Try and stay away!
 -> Interested in some more cheese?
     Jeena: Fine, I'll indulge again...
     <<begin_selling>>
-    <<stop>>
+    <<end_conversation>>
 ===
 title: Jeena_NoRequest
 //this is when player has no active request
 ---
+<<dialogue_active>>
 Jeena: What do you want?
 -> I'm new to the area. Any tips?
     Jeena: There's a rough looking rat looking for any excuse to pat us down. Try and stay away!
-    <<stop>>
+    <<end_conversation>>
 
 ===
 title: Jeena_CheckPhoneBooth
 //this is when player has active request but need to check request at phone booth
 ---
+<<dialogue_active>>
 Jeena: Oh, you're here. I was just thinking about putting in another order.
 
 Jeena: I left the details at the phone booth. Go take a look before we get started. I don't want to repeat myself twice.
@@ -70,11 +79,12 @@ Jeena: Good. I'll be around.
 
 -> Can't you just tell me now?
 Jeena: It's written down there for a reason, isn't it? Go have a look.
-
+<<end_conversation>>
 ===
 title: Jeena_NoLongerCustomer
 //player cant sell to this NPC anymore
 ---
+<<dialogue_active>>
 Jeena: What do you want?
 
 -> Got another order for me?
@@ -84,4 +94,5 @@ Jeena: I've given you enough chances already. I'm done doing business with you.
 
 -> Can we work something out?
 Jeena: No. I've made up my mind. Find yourself another customer.
+<<end_conversation>>
 ===

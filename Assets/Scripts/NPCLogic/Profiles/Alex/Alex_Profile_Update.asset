@@ -16,10 +16,11 @@ MonoBehaviour:
   typePreference: 0
   qualityPreference: 0
   basePrice: 75
+  overrideNode: 
   introNode: Alex_Introduction
-  sampleAcceptedNode: Jeena_SampleAccepted
-  sampleRejectedNode: Jeena_SampleRejected
-  customerNode: Jeena_Customer
-  noRequestNode: Jeena_NoRequest
-  checkPhoneboothNode: Jeena_CheckPhoneBooth
-  noLongerCustomerNode: Jeena_NoLongerCustomer
+  sampleAcceptedNode: Alex_SampleAccepted
+  sampleRejectedNode: Alex_SampleRejected
+  customerNode: Alex_Customer
+  noRequestNode: Alex_NoRequest
+  checkPhoneboothNode: Alex_CheckPhoneBooth
+  noLongerCustomerNode: Alex_NoLongerCustomer

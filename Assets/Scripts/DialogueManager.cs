@@ -15,7 +15,7 @@ public class DialogueManager : MonoBehaviour
     // EVENTS ------------------------------------------------------->>>
 
     // VARIABLES ----------------------------------------------------->>>
-
+    private bool isDialogueActive = false;
     // yarnspinner refs
     [SerializeField] private DialogueRunner dialogueRunner;
     [SerializeField] private CustomLineAdvancer customLineAdvancer;
@@ -45,7 +45,7 @@ public class DialogueManager : MonoBehaviour
         // TELL YARNSPINNER DIALOGUE SYSTEM TO PLAY DIALOGUE
         customLineAdvancer.OnDialogueStarted();
         dialogueRunner.StartDialogue(dialogueNode);
-        
+        isDialogueActive = true;
         //Dialogue UI
         UIManager_New.Instance.ShowDialoguePanel();
         currentNPC = npc;
@@ -70,7 +70,7 @@ public class DialogueManager : MonoBehaviour
         // TELL YARNSPINNER DIALOGUE SYSTEM TO PLAY DIALOGUE
         customLineAdvancer.OnDialogueStarted();
         dialogueRunner.StartDialogue(dialogueNode);
-        
+        isDialogueActive = true;
         //Dialogue UI
         UIManager_New.Instance.ShowDialoguePanel();
         currentNPC = npc;
@@ -78,6 +78,7 @@ public class DialogueManager : MonoBehaviour
 
     public void EndConversation() // CALLED VIA DIALOGUE RUNNER
     {
+        isDialogueActive = false;
         // SWITCH INPUT MAP
         ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Player");
         CursorManager.Instance.LockCursor();
@@ -85,6 +86,14 @@ public class DialogueManager : MonoBehaviour
         // DISABLE FURTHER INPUT
         customLineAdvancer.OnDialogueComplete();
 
+    }
+    public bool GetIsDialogueActive()
+    {
+        return isDialogueActive;
+    }
+    public void DialogueActive()
+    {
+        isDialogueActive = true;
     }
     // Unity Methods --->
 
@@ -101,6 +110,8 @@ public class DialogueManager : MonoBehaviour
         // ADD EVENTS THAT CAN BE USED IN YARN SCRIPTS!
         dialogueRunner.AddCommandHandler("begin_free_sample", BeginFreeSample);
         dialogueRunner.AddCommandHandler("begin_selling", BeginSelling);
+        dialogueRunner.AddCommandHandler("end_conversation", EndConversation);
+        dialogueRunner.AddCommandHandler("dialogue_active", DialogueActive);
         
     }
 

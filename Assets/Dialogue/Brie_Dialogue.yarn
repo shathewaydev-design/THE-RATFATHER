@@ -1,0 +1,110 @@
+title: Brie_Introduction
+---
+<<dialogue_active>>
+Brie: Oh, hello. Are you selling something?
+
+-> Interested in some cheese?
+    Brie: I might be. What kind do you have?
+    <<jump Brie_CheesePreference>>
+
+-> I'm new around here. Any advice?
+    Brie: Try to make a few friends. It helps to know people.
+    <<jump Brie_Introduction>>
+
+-> Never mind.
+    Brie: No problem.
+    <<end_conversation>>
+===
+
+title: Brie_CheesePreference
+---
+<<dialogue_active>>
+-> What kind of cheese do you like?
+    Brie: Upper cheese. Low quality is perfectly fine for me.
+    Brie: I'm not too demanding.
+    <<jump Brie_CheesePreference>>
+
+-> Are you particular about quality?
+    Brie: Not really. Low quality upper cheese is enough.
+    <<jump Brie_CheesePreference>>
+
+-> I'll see what I can find.
+    Brie: Sounds good!
+    <<begin_free_sample>>
+    <<end_conversation>>
+
+-> Never mind.
+    Brie: Maybe another time.
+    <<end_conversation>>
+===
+
+title: Brie_SampleAccepted
+---
+<<dialogue_active>>
+Brie: Oh, that's pretty good!
+Brie: Low quality upper cheese. Just what I wanted.
+Brie: I'd be happy to buy from you.
+<<end_conversation>>
+===
+
+title: Brie_SampleRejected
+---
+<<dialogue_active>>
+Brie: Hmm, this isn't quite right.
+Brie: I was hoping for low quality upper cheese.
+<<end_conversation>>
+===
+
+title: Brie_Customer
+---
+<<dialogue_active>>
+Brie: Hey! Good to see you.
+
+-> Would you like to order some more cheese?
+    Brie: Sure! I'd love some more.
+    <<begin_selling>>
+    <<end_conversation>>
+
+-> Any advice for me?
+    Brie: Don't be afraid to ask around. You never know who might help.
+    <<end_conversation>>
+
+-> Never mind.
+    Brie: See you around!
+    <<end_conversation>>
+===
+title: Brie_NoRequest
+//this is when player has no active request
+---
+<<dialogue_active>>
+Brie: What do you want?
+-> I'm new to the area. Any tips?
+   Brie: Don't trust every rat who offers you a deal.
+   <<end_conversation>>
+
+===
+title: Brie_CheckPhoneBooth
+//this is when player has active request but need to check request at phone booth
+---
+<<dialogue_active>>
+Brie: Oh, you're here. I was just thinking about putting in another order.
+Brie: I left the details at the phone booth. Go take a look before we get started. I don't want to repeat myself twice.
+-> Right, I'll check it.
+CeciBrielia: Good. I'll be around.
+-> Can't you just tell me now?
+Brie: It's written down there for a reason, isn't it? Go have a look.
+<<end_conversation>>
+===
+title: Brie_NoLongerCustomer
+//player cant sell to this NPC anymore
+---
+<<dialogue_active>>
+Brie: What do you want?
+
+-> Got another order for me?
+Brie: An order? From me? I think you've mistaken me for someone else.
+Brie: I've given you enough chances already. I'm done doing business with you.
+-> Can we work something out?
+Brie: No. I've made up my mind. Find yourself another customer.
+<<end_conversation>>
+===

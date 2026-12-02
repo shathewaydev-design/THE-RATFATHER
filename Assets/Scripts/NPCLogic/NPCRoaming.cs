@@ -32,12 +32,12 @@ public class NPCRoaming : MonoBehaviour
     {
         // Don't choose another destination until the NPC
         // has finished walking to its current destination.
-        /*
-        if (DialogueManager_New.Instance.isDialogueActive)
+        
+        if (DialogueManager.Instance.GetIsDialogueActive() == true)
         {
             agent.isStopped = true;
             return;
-        }*/
+        }
 
         agent.isStopped = false;
         if (!agent.pathPending && agent.remainingDistance

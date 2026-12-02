@@ -9,7 +9,7 @@ public class FinalResultCheese : ScriptableObject
     public string cheeseName;
     public CheeseRarity cheeseRarity;
     public CheeseType cheeseType;
-    public Quality quality;
+    public Quality quality;//will be removed after ETBD EXPO
 
     public Sprite icon;
 

@@ -1,130 +1,109 @@
-﻿///title: Alex_Dialogue///
-title: Alex_Introduction
+﻿title: Alex_Introduction
 ---
+<<dialogue_active>>
+Alex: What do you want?
 
-Alex: ...? What do you want? It's rude to stare y'know.
- -> You look like you could use a little pick me up. Interested in some cheese?
-    Alex: Hey, hey! Who do you think you're talkin' to like that? You're either stupid or... just stupid 
-    Alex: sayin' something like that out in the open!
- -> Dang, who pissed in your cornflakes?
-    Alex: Oh shut up... So can I help you or...?
-    -> I'm looking for a rat named Tommy. 
-      You: I last saw him getting dragged around by a couple of rats.
-      Alex: Can't say that I have. I remember there being some reports of a few kidnappings.
-      Alex: Apparently some witnesses say they could see two almost identical rats as the perps.
-      Alex: All I know though. Haven't seen anything personally, sorry.
-      <<jump Alex_Anything_Else_1>>
-    -> I'm new to the city. Any tips?
-      Alex: No.
-    -> Would you have any interest in some cheese?
-      Alex: Bold of you to ask something like that so casually. But my answer is no.
-      -> What? Why not?
-         Alex: Word travels fast around here. It's like the damn walls have ears. Besides, got my own dealer already...
-         -> You sure there's nothing I can do to convince you? Discounted price...?
-            Alex: ...Listen, you seem really adamant, I see that. But you have to understand my apprehension.
-            Alex: Maybe if you do me a favor? Then I might be able to help you out...
-               -> Really? Alright, as long as it's not a ridiculous task...
-                  <<jump Alex_Favor_1_Intro>>
-               -> Sorry man, not worth it...
-                  <<set_node Alex_Favor1_Change_Mind>>
-
+-> Interested in some cheese?
+   Alex: Maybe. What kind have you got?
+   <<jump Alex_CheesePreference>>
+-> I'm new around here. Any advice?
+   Alex: Don't trust every rat who offers you a deal.
+   <<jump Alex_Introduction>>
+-> I'm looking for Tommy. Have you heard anything?
+   Alex: Tommy? Haven't seen anyone named Tommy around.
+   Alex: But if you're looking for answers, there's someone who might know.
+   Alex: Name's The Informant. They hear things most rats don't.
+   Alex: Though I wouldn't expect them to talk for free.
+   <<Tommy_hint_alex>>
+   <<jump Alex_Introduction>>
+-> Never mind.
+   Alex: Then keep moving.
+   <<end_conversation>>
 ===
 
-title: Alex_Favor1_Change_Mind
+title: Alex_CheesePreference
 ---
-Alex: ...Come back to help me?
--> Sure, what do you want me to do?
-   <<jump Alex_Favor_1_Intro>>
--> Any updates on seeing Tommy?
-   Alex: No, sorry...
--> No, nevermind...
-
+-> What kind of cheese do you like?
+   Alex: Upper cheese. I like the stuff that gives me a little kick.
+   Alex: Doesn't need to be fancy, though. Low quality is fine.
+   <<jump Alex_CheesePreference>>
+-> Are you particular about quality?
+   Alex: Not really. Low quality upper cheese does the job.
+   <<jump Alex_CheesePreference>>
+-> I'll see what I can find.
+   Alex: Bring me something worth trying.
+   <<begin_free_sample>>
+   <<end_conversation>>
+-> Never mind.
+   Alex: Suit yourself.
+   <<end_conversation>>
 ===
 
-title: Alex_Anything_Else_1
+title: Alex_SampleAccepted
 ---
-Alex: Anything else?
-   -> I'm new to the city, any tips?
-      Alex: Hm... I'd say watch out for any officers or mafia enforcers.
-      Alex: There's been an increase of them being sent here to patrol. They'll search you, 
-      Alex: and literally find any reason to take what you have. Money, precious items, you name it.
-   -> Would you have any interest in some cheese?
-      <<jump Alex_Atempt_Sell_1>>
-   -> No, thanks for your time.
-      Alex: See you around.
+<<dialogue_active>>
+Alex: Huh. That's not bad.
+Alex: Low quality, but it gets the job done.
+Alex: Alright. I'll buy from you.
+<<end_conversation>>
 ===
 
-title: Alex_Atempt_Sell_1
+title: Alex_SampleRejected
 ---
-Alex: Bold of you to ask something like that so casually. But my answer is no.
-   -> What? Why not?
-      Alex: Word travels fast around here. It's like the damn walls have ears. Besides, got my own dealer already...
-         -> You sure there's nothing I can do to convince you? Discounted price...?
-            Alex: ...Listen, you seem really adamant, I see that. But you have to understand my apprehension.
-            Alex: Maybe if you do me a favor? Then I might be able to help you out...
-               -> Really? Alright, as long as it's not a ridiculous task...
-                  <<jump Alex_Favor_1_Intro>>
-               -> Sorry man, not worth it...
-                  <<set_node "Alex_Favor1_Change_Mind">>
-
+<<dialogue_active>>
+Alex: This isn't what I asked for.
+Alex: Try again with some upper cheese.
+<<end_conversation>>
 ===
 
-title: Alex_1st_Full_Convo_Over
+title: Alex_Customer
 ---
+<<dialogue_active>>
+Alex: You again? What do you want?
 
-Alex: You actually seem pretty chill.
-   -> Interested in any more cheese?
-      Alex: Woah, slow your roll there, pal. 
-      Alex: Check back tomorrow. Then maybe we can talk.
-   
+-> Interested in some more cheese?
+   Alex: Sure. Bring me something decent.
+   <<begin_selling>>
+   <<end_conversation>>
+-> Any advice for someone new?
+   Alex: Keep your eyes open. That's all I'll say.
+   <<end_conversation>>
+-> Never mind.
+   Alex: Don't waste my time.
+   <<end_conversation>>
+===
+title: Alex_NoRequest
+//this is when player has no active request
+---
+<<dialogue_active>>
+Alex: What do you want?
+-> I'm new to the area. Any tips?
+   Alex: Don't trust every rat who offers you a deal.
+   <<end_conversation>>
 
 ===
-
-// FIRST FAVOR DIALOGUE
-title: Alex_Favor_1_Intro
+title: Alex_CheckPhoneBooth
+//this is when player has active request but need to check request at phone booth
 ---
-Alex: Alright, thanks in advance man!
-Alex: Okay, so listen. I have this... Delivery I gotta make. Crate full of precious stuff.
-Alex: Now don't go opening it, alright? It's not your business, and we gotta keep this discreet.
-Alex: Now, there's this area near the casino... a hangout of sorts. Need ya to talk to talk to one of the rats there.
-Alex: You can give them the crate. I kinda owe them quite a lot, so I'd rather save my face from getting punched and have a
-Alex: delivery boy do it for me.
-Alex: Oh! And I here there's someone patroling near there. Just try not to get caught with this crate, okay? Trust me, just don't.
-   -> Yeesh, to scared to deliver this yourself? Alright, I'll do it. Just don't forget our agreement.
-      Alex: Yeah, yeah, I won't. I'm counting on you!
-      <<activate_favor>>
-      <<set_node "Alex_Favor_1_Mid">>
-
+<<dialogue_active>>
+Alex: Oh, you're here. I was just thinking about putting in another order.
+Alex: I left the details at the phone booth. Go take a look before we get started. I don't want to repeat myself twice.
+-> Right, I'll check it.
+Alex: Good. I'll be around.
+-> Can't you just tell me now?
+Alex: It's written down there for a reason, isn't it? Go have a look.
+<<end_conversation>>
 ===
-
-title: Alex_Favor_1_Mid
+title: Alex_NoLongerCustomer
+//player cant sell to this NPC anymore
 ---
-Alex: Remember, look for some rats near the casino, okay?
+<<dialogue_active>>
+Alex: What do you want?
 
+-> Got another order for me?
+Alex: An order? From me? I think you've mistaken me for someone else.
+Alex: I've given you enough chances already. I'm done doing business with you.
+-> Can we work something out?
+Alex: No. I've made up my mind. Find yourself another customer.
+<<end_conversation>>
 ===
-
-title: Alex_Favor_1_Comp
----
-Alex: You did it? Hell yeah! You have no idea how much trouble you saved me, heh!
-<<update_trust>>
-   -> Yeah, yeah, whatever. Remember our deal?
-      <<activate_selling>>
-      Alex: Oh sure, pal! Lemme see what you got. I like the strong stuff, y'know?
-      Alex: Ooh, not bad, not bad... And you really don't get you're supply from the mafia? Impressive, man.
-      Alex: Maybe I'll let you come by more often...
-      <<set_node "Alex_1st_Full_Convo_Over">>
-
-===
-
-title: Alex_Favor_1_Other_Rat
----
-???: Who are you? State your business.
-   -> I mean you guys no harm...! I just have a delivery here for you. It's from an "Alex".
-      ???: Ah, so the bastard finally came through, huh? But was to shy to come deliver it himself, huh?
-      ???: Well, not like it matters now. Thanks.
-      <<set_node "Alex_Favor_1_Comp">>
-===
-
-// SECOND FAVOR DIALOGUE
-
-// THIRD FAVOR DIALOGUE
