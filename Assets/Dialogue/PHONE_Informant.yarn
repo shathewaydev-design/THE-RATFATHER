@@ -1,6 +1,7 @@
-﻿title: PHONE_Informant
----
+﻿//title: PHONE_Informant
+//---
 title: Informant_First_Call
+---
 Renatto: Look I told you I'll get it to you. I can't move any faster.
 ...
 ...
@@ -48,6 +49,7 @@ Renatto: How can I trust you. What if I walk in there and theres an army of you 
 Informant: It's a leap of faith I guess. Lets just say you aren't the only one who wants the De Meaux to suffer.
 Renatto: What? Did they do something to you.
 Phone clicks. 
+<<end_conversation>>
 ===
 title: Informant_Second_Call
 ---
@@ -106,4 +108,5 @@ Informant: After what they've done... to soo many different people. They deserve
 R: Thanks I think so too. I mean To-
 The phone clicks.... conversation ends...
 R: Well.. I guess I better get on the yacht.
+<<end_conversation>>
 ===

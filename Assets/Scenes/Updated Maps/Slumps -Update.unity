@@ -15797,7 +15797,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enforcer
   waitTimeOnWayPoint: 5
   path: {fileID: 2083482740}
-  enforcerDialogueNode: Enforcer_1_Dialogue
+  enforcerDialogueNode: Enforcer_Dialogue
   animator: {fileID: 684274675}
   resetTeleport: {fileID: 0}
 --- !u!1 &153649922
@@ -115899,7 +115899,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   dialogueRunner: {fileID: 501820399}
   customLineAdvancer: {fileID: 1048987226}
-  inDialogue: 0
 --- !u!1001 &1049057769
 PrefabInstance:
   m_ObjectHideFlags: 0

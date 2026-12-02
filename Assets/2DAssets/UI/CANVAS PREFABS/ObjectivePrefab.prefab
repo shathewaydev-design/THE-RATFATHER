@@ -940,6 +940,7 @@ GameObject:
   - component: {fileID: 2657543685089201418}
   - component: {fileID: 3798522303128804004}
   - component: {fileID: 7693627708082399916}
+  - component: {fileID: 657854742096140778}
   m_Layer: 5
   m_Name: Call_ifNeeded
   m_TagString: Untagged
@@ -1048,7 +1049,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3798522303128804004}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 657854742096140778}
+        m_TargetAssemblyTypeName: ObjectiveCallButton, Assembly-CSharp
+        m_MethodName: PhoneCall
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &657854742096140778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6915345147464760894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92a2ab4a46ddc430c8a1be0be6a2537e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectiveCallButton
 --- !u!1 &6976206595167602056
 GameObject:
   m_ObjectHideFlags: 0

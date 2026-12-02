@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using Yarn.Unity;
 public class NRYLevelManager : MonoBehaviour
 {
@@ -33,10 +34,19 @@ public class NRYLevelManager : MonoBehaviour
     [SerializeField] private bool tommyHintedAlex = false;
     [SerializeField] private bool tommyHintedHoshi = false;
     [SerializeField] private bool tommyHintedCecilia = false;
-    [SerializeField] private bool completedFrancheesquaPhoneCall = false;
+    public bool startFrancheesquaPhoneCall = false;
+    public bool startInformant_First_PhoneCall = false;
+    [SerializeField] private bool addFrancheesquaPhoneCallObjective = false;
+    [SerializeField] private bool addFirstInformantPhoneCallObjective = false;
+    [SerializeField] private bool firstTimeEnterCasino = true;
+    [SerializeField] private bool stripclubBasement = false;
+    private bool hasEnoughMoney = true;
+
     [Header("Objectives")]
     [SerializeField] private int completedSales = 0;
     [SerializeField] private List<ObjectiveData> nryObjectives = new List<ObjectiveData>();
+    [Header("Scenes")]
+    [SerializeField] private string casinoBossScene;
 
     private void Awake()
     {
@@ -45,6 +55,8 @@ public class NRYLevelManager : MonoBehaviour
         dialogueRunner.AddCommandHandler("Tommy_hint_alex", TommyHintAlex);
         dialogueRunner.AddCommandHandler("Tommy_hint_hoshi", TommyHintHoshi);
         dialogueRunner.AddCommandHandler("Tommy_hint_cecilia", TommyHintCecilia);
+        dialogueRunner.AddCommandHandler("Rocco_check_money", RoccoCheckMoney);
+        dialogueRunner.AddCommandHandler("Rocco_start_challenge",StartRoccoChallenge);
     }
 
 
@@ -55,7 +67,7 @@ public class NRYLevelManager : MonoBehaviour
         //ObjectiveManager.Instance.pages[0].objectives.Add("Ask around for Tommy.");
         //ObjectiveManager.Instance.pages[0].objectives.Add("Continue your 'business'.");
 
-        //InventorySystem.Instance.AddToCurrency(500);
+        InventorySystem.Instance.AddToCurrency(10000);
         Debug.Log("Currency: " + InventorySystem.Instance.GetCurrency() );
         SubscribeToEvents();
     }
@@ -66,6 +78,8 @@ public class NRYLevelManager : MonoBehaviour
         {
             RequestManager.Instance.OnRequestCompleted += CompletedRequest;
         }
+        //CasinoEntrance.OnEnteredCasino += FirstTimeEnterCasinoCutscene;
+        StripClubBasement.OnEnteredBasementStripClub += LapdanceStripclubCutscene;
 
     }
 
@@ -81,24 +95,29 @@ public class NRYLevelManager : MonoBehaviour
         {
             RequestManager.Instance.OnRequestCompleted -= CompletedRequest;
         }
+        //CasinoEntrance.OnEnteredCasino -= FirstTimeEnterCasinoCutscene;
+        StripClubBasement.OnEnteredBasementStripClub -= LapdanceStripclubCutscene;
     }
 
 
     private void TommyHintAlex()
     {
         tommyHintedAlex = true;
+        InformantFirstPhoneCallCheck();
         //ObjectiveManager.Instance.pages[0].objectives.Add("Ask around for Tommy.");
         //ObjectiveManager.Instance.pages[0].objectives.Add("Continue your 'business'.");
     }
     private void TommyHintHoshi()
     {
         tommyHintedHoshi = true;
+        InformantFirstPhoneCallCheck();
         //ObjectiveManager.Instance.pages[0].objectives.Add("Ask around for Tommy.");
         //ObjectiveManager.Instance.pages[0].objectives.Add("Continue your 'business'.");
     }
     private void TommyHintCecilia()
     {
         tommyHintedCecilia = true;
+        InformantFirstPhoneCallCheck();
         //ObjectiveManager.Instance.pages[0].objectives.Add("Ask around for Tommy.");
         //ObjectiveManager.Instance.pages[0].objectives.Add("Continue your 'business'.");
     }
@@ -112,27 +131,75 @@ public class NRYLevelManager : MonoBehaviour
     {
         if (completedSales >= 3)
         {
-            if(completedFrancheesquaPhoneCall == false)
+            if(addFrancheesquaPhoneCallObjective == false && !startFrancheesquaPhoneCall)
             {
-                completedFrancheesquaPhoneCall = true;
+                addFrancheesquaPhoneCallObjective = true;
                 ObjectiveManager.Instance.AddObjective(nryObjectives[0]);
             }
             
         }
     }
-    private void InformantPhoneCallCheck()
+    private void InformantFirstPhoneCallCheck()
     {
         if (tommyHintedAlex && tommyHintedHoshi && tommyHintedCecilia && completedSales >= 5)
         {
-            ObjectiveManager.Instance.AddObjective(nryObjectives[1]);
+            if(addFirstInformantPhoneCallObjective == false && !startInformant_First_PhoneCall)
+            {
+                addFirstInformantPhoneCallObjective = true;
+                ObjectiveManager.Instance.AddObjective(nryObjectives[1]);
+            }
             //ObjectiveManager.Instance.pages[0].objectives.Add("Ask around for Tommy.");
             //ObjectiveManager.Instance.pages[0].objectives.Add("Continue your 'business'.");
         }
     }
+    // private void FirstTimeEnterCasinoCutscene(Transform transform)
+    // {
+    //     if(firstTimeEnterCasino)
+    //     {
+    //         firstTimeEnterCasino = false;
+    //         //Casino first Introduction Cutscene
+    //     }
+    // }
+    private void LapdanceStripclubCutscene()
+    {
+        if(!stripclubBasement && startInformant_First_PhoneCall)
+        {
+            //Stripclub first Introduction Cutscene
+            ComicCutsceneManager.Instance.SetToPlayCutscene(renattoGetsALapDance);
+            stripclubBasement = true;
+        }
+    }
+    public void RemoveFrancheesquaObjective()
+    {
+        
+        ObjectiveManager.Instance.RemoveObjective(nryObjectives[0]);
+        
+    }
+    public void RemoveInformant_First_Objective()
+    {
+        ObjectiveManager.Instance.RemoveObjective(nryObjectives[1]);
+    }
+    private void RoccoCheckMoney()
+    {
+        if(InventorySystem.Instance.GetCurrency() >= 10000)
+        {
+            dialogueRunner.VariableStorage.SetValue("$rocco_has_money",hasEnoughMoney);
+            
+        }
+    }
+    private void StartRoccoChallenge()
+    {
+        if (InventorySystem.Instance.GetCurrency() < 10000)
+            return;
+
+        InventorySystem.Instance.AddToCurrency(-10000);
+
+        SceneManager.LoadScene(casinoBossScene);
+    }
     public void PrepareForCasinoFight()
     {
         //ObjectiveManager.Instance.pages[0].objectives.Add("Make at least 500 chedz to confront the cassino boss.");
-
+        SceneManager.LoadScene(casinoBossScene);
 
 
     }

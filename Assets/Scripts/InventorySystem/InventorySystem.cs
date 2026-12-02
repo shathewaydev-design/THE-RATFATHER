@@ -299,6 +299,57 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
         OnInventoryChange?.Invoke(null, cheese.finalResultCheese); // soph added
 
     }
+    public void ApplyCheesePenalty()
+    {
+        bool removedUpper = RemoveOneCheeseOfType(CheeseType.Upper);
+        bool removedDowner = RemoveOneCheeseOfType(CheeseType.Downer);
+
+        // Only refresh UI and invoke events if something was removed.
+        if (removedUpper || removedDowner)
+        {
+            RefreshCheeseUI();
+
+            if (removedUpper)
+                OnInventoryChange?.Invoke(null, null);
+
+            if (removedDowner)
+                OnInventoryChange?.Invoke(null, null);
+        }
+    }
+
+    private bool RemoveOneCheeseOfType(CheeseType type)
+    {
+        // Search backwards through inventory slots.
+        for (int i = cheeseInventory.Count - 1; i >= 0; i--)
+        {
+            CheeseInventorySlot slot = cheeseInventory[i];
+
+            if (slot == null ||
+                slot.finalResultCheeseRuntime == null ||
+                slot.finalResultCheeseRuntime.finalResultCheese == null)
+            {
+                continue;
+            }
+
+            // Check whether this slot contains the requested cheese type.
+            if (slot.finalResultCheeseRuntime.finalResultCheese.cheeseType != type)
+                continue;
+
+            // Remove exactly one cheese from this stack.
+            slot.quantity--;
+
+            // Remove the slot if its quantity reaches zero.
+            if (slot.quantity <= 0)
+            {
+                cheeseInventory.RemoveAt(i);
+            }
+
+            return true;
+        }
+
+        // No cheese of this type was found.
+        return false;
+    }
     public bool RemoveCheeseFromSlot(CheeseInventorySlot slot, int amount)
     {
         if (slot == null || amount <= 0)

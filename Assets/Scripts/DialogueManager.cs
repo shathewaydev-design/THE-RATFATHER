@@ -112,6 +112,8 @@ public class DialogueManager : MonoBehaviour
         dialogueRunner.AddCommandHandler("begin_selling", BeginSelling);
         dialogueRunner.AddCommandHandler("end_conversation", EndConversation);
         dialogueRunner.AddCommandHandler("dialogue_active", DialogueActive);
+        dialogueRunner.AddCommandHandler("activate_inventory_consequence", ActivateInventoryConsequence);
+        dialogueRunner.AddCommandHandler("activate_currency_consequence", ActivateCurrencyConsequence);
         
     }
 
@@ -190,6 +192,14 @@ public class DialogueManager : MonoBehaviour
 
             StartConversation(currentNPC.profile.sampleRejectedNode, currentNPC);
         }
+    }
+    private void ActivateInventoryConsequence()
+    {
+        InventorySystem.Instance.SubtractFromCurrency(-200);
+    }
+    private void ActivateCurrencyConsequence()
+    {
+        InventorySystem.Instance.ApplyCheesePenalty();
     }
     private bool EvaluateFreeSample(FinalResultCheese_Runtime cheese)
     {

@@ -408,7 +408,7 @@ public class PhoneBoothUIController : MonoBehaviour
 
     }
 
-    private void ExitPhoneBooth()
+    public void ExitPhoneBooth()
     {
         ClearCustomers();
         ClearObjectives();
