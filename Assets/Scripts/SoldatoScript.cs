@@ -19,6 +19,7 @@ public class SoldatoScript : MonoBehaviour
     public NavMeshAgent agent;
 
     public int health = 16;
+    private bool isDead = false;
 
     public float stompRange = 2f;
     public float stompCooldown = 2f;
@@ -97,6 +98,9 @@ public class SoldatoScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (isDead)
+            return;
+        
         stompTimer += Time.deltaTime;
         //chargeTimer += Time.deltaTime;
         //Debug.Log("Charge Timer: " + chargeTimer);
@@ -105,7 +109,8 @@ public class SoldatoScript : MonoBehaviour
         // movement test
         // agent.SetDestination(player.position);
 
-
+        if (isDead)
+            return;
         switch (currentState)
         {
             case State.Chase:
@@ -134,6 +139,8 @@ public class SoldatoScript : MonoBehaviour
 
     public void TakeDamage()
     {
+        if (isDead || health <= 0)
+            return;
         if (Time.time < lastDamageTime + damageCooldown)
         {
             return;
@@ -154,6 +161,8 @@ public class SoldatoScript : MonoBehaviour
 
     void EnterStun()
     {
+        if (isDead)
+            return;
         currentState = State.Stunned;
 
         //animator.SetBool("IsStunned", true);
@@ -162,8 +171,11 @@ public class SoldatoScript : MonoBehaviour
         stunTimer = 0f;
 
         // stop everything immediately
-        agent.isStopped = true;
-        agent.ResetPath();
+        if (agent.isActiveAndEnabled && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.ResetPath();
+        }
 
         //rb.linearVelocity = Vector3.zero;
 
@@ -175,7 +187,9 @@ public class SoldatoScript : MonoBehaviour
 
     void Stunned()
     {
-
+        if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
+            return;
+        //safety checks
 
         animator.SetBool("IsStunned", true);
 
@@ -204,8 +218,9 @@ public class SoldatoScript : MonoBehaviour
     bool bossIsDeadInitial = true;
     void CheckHealth()
     {
-        if (health <= 0)
+        if (health <= 0 && !isDead)
         {
+            isDead = true;
             // trigger ending (for now comic ending + demo ending)
             //GameManager.Instance.blackScreenPanel.SetActive(true);
             //GameManager.Instance.cutsceneText.text = "Thank you for playing the vertical slice of THE RAT FATHER. ALT+F4 to quit.";

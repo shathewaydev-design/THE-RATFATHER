@@ -1,6 +1,7 @@
 using UnityEngine;
+using System;
 using Yarn.Unity;
-
+using UnityEngine.SceneManagement;
 public class JunkYardLevelManager : MonoBehaviour
 {
     // EVENTS ------------------------------------------------------->>>
@@ -37,7 +38,10 @@ public class JunkYardLevelManager : MonoBehaviour
     {
         
     }
-
+    public void RestartSoldatoLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
     private void OnEnable()
     {
         SoldatoScript.bossDeath += OnSoldatoDefeat;

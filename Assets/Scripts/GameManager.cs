@@ -56,8 +56,8 @@ public class GameManager : MonoBehaviour
     private bool waitingForClick = false;
 
     [SerializeField] private DialogueRunner dialogueRunner;
-   public static event Action EnforcerSequenceComplete;
-
+    public static event Action EnforcerSequenceComplete;
+    public static event Action PlayerDeath;
 
 
     private void Awake()
@@ -252,10 +252,11 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("You Died!");
         // start whole scene over
-        
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        PlayerDeath?.Invoke();
+        //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 
     }
+    
 
 
 
