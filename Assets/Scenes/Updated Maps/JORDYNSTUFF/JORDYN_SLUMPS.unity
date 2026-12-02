@@ -140689,14 +140689,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f810de38d72df644b186c8ce78b3fb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlumsLevelManager
-  franProf: {fileID: 11400000, guid: 35287d8eb6ad2f948ad7cb73574de821, type: 2}
+  francheesquaProf: {fileID: 0}
+  tutorialDoor: {fileID: 0}
+  dialogueRunner: {fileID: 0}
+  slumpObjectives: []
+  tutorialStage: 0
+  tommyNPC: {fileID: 0}
+  francheesquaNPC: {fileID: 0}
   levelNPCS:
   - {fileID: 1498769197}
   - {fileID: 265135921}
-  InGameScenes:
-  - {fileID: 11400000, guid: b3501a8ca4af7954a9fb135281f4ebca, type: 2}
+  remiNPC: {fileID: 0}
+  inGameScenes: []
   introCutscene: {fileID: 0}
   renattoGetsAGift: {fileID: 0}
+  renattoSeesAnOldFriend: {fileID: 0}
+  talkedToRemi: 0
+  moneyToTriggerCutscene: 1000
+  moneyToPayOffDebt: 50000
+  requiredDayForLevelComplete: 7
 --- !u!114 &1294648351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142745,7 +142756,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Klak.Spout.Runtime::Klak.Spout.SpoutSender
   _spoutName: Spout Sender
   _keepAlpha: 0
-  _captureMethod: 1
+  _captureMethod: 0
   _sourceCamera: {fileID: 1323358902}
   _sourceTexture: {fileID: 0}
   _resources: {fileID: 11400000, guid: f449ebbe2051c2e4d993eaa773a410de, type: 2}
