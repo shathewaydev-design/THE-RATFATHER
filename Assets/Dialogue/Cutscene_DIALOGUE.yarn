@@ -66,28 +66,50 @@ Renatto: I have to go.
 title: Renatto_Sees_An_Old_Friend
 ---
 Soldato lies on the floor motionless.
+<<change_panel>>
 Renatto: Huh...
+<<change_panel>>
 Renatto: Did I really kill him.
+<<change_panel>>
 Renatto: Oh fuck thats bad.
+<<change_panel>>
 Renatto: Well. He hurt Tommy. He deserves it.
+<<change_panel>>
 ...
+<<change_panel>>
 Renatto: Huh...
+<<change_panel>>
 Renatto: What's that..
+<<change_panel>>
 Renatto: Tommy..
+<<change_panel>>
 Renatto: TOMMY!
+<<change_panel>>
 
 ...
+<<change_panel>>
 ...
+<<change_panel>>
 They dissapear behind the buildings.
+<<change_panel>>
 Renatto: I'm not leaving you.
+<<change_panel>>
 Renatto: I wont let them take you again.
+<<change_panel>>
 ...
-Renatto: Huss
+<<change_panel>>
 Renatto: Huss!
+<<change_panel>>
 Renatto: Huss!
+<<change_panel>>
+Renatto: Huss!
+<<change_panel>>
 ...
+<<change_panel>>
 ...
+<<change_panel>>
 Renatto: Woah...
+<<end_cutscene>>
 
 ===
 
