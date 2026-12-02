@@ -17,6 +17,7 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
     // [SerializeField] private GameObject TrustIndicator;
 
 
+
     private void Awake()
     {
         if (profile == null)
@@ -60,6 +61,13 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
 
         if (profile == null || DialogueManager.Instance == null)
             return;
+        if (!string.IsNullOrEmpty(profile.overrideNode))
+        {
+            npcState.hasMetPlayer = true;
+            DialogueManager.Instance.StartConversation(profile.overrideNode, this);
+            return;
+        }
+        
         if (!npcState.hasMetPlayer)
         {
             npcState.hasMetPlayer = true;
@@ -97,7 +105,7 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
             return;
         }
 
-        // Start delivery dialogue.
+        // Start cheese delivery dialogue.
         DialogueManager.Instance.StartConversation(profile.customerNode, this);
     }
     public void BecomeCustomer()
@@ -110,10 +118,7 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
         RequestManager.Instance.RegisterCustomer(profile);
     }
 
-
-
-
-
+    
 
 
     // UI PROMPT POPUP & INTERACTION ---------------------------------------->

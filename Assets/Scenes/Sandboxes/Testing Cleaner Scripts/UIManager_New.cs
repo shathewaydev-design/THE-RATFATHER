@@ -50,7 +50,7 @@ public class UIManager_New : MonoBehaviour
     public void UpdateCurrency()
     {
 
-        //Debug.Log("Display: " + playerCurrencyDisplay);
+        Debug.Log("Display: " + playerCurrencyDisplay);
         //Debug.Log("Inventory: " + InventorySystem.Instance);
         float currencyUpdate = InventorySystem.Instance.GetCurrency();
 

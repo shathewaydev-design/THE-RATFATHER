@@ -12,8 +12,8 @@ public enum ObjectiveStatus
     Incomplete,
     Complete
 }
-
-public class ObjectiveData
+[CreateAssetMenu(fileName = "ObjectiveData", menuName = "Scriptable Objects/ObjectiveData")]
+public class ObjectiveData : ScriptableObject
 {
     public ObjectiveType objectiveType;
 

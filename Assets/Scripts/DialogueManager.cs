@@ -24,7 +24,32 @@ public class DialogueManager : MonoBehaviour
 
     // METHODS ----------------------------------------------------->>>
 
+    public void StartDialogue(string dialogueNode, NPCInteractionScript npc = null)
+    {
+        //for monologue
+        if (dialogueRunner == null)
+        {
+            UnityEngine.Debug.LogError("Cannot start dialogue: DialogueRunner is null.");
+            return;
+        }
+        if (string.IsNullOrEmpty(dialogueNode))
+        {
+            UnityEngine.Debug.LogError("Tried to start dialogue with NULL or empty node!");
+            return;
+        }
 
+        // SWITCH INPUT MAP
+        ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Mouse");
+        CursorManager.Instance.UnlockCursor();
+
+        // TELL YARNSPINNER DIALOGUE SYSTEM TO PLAY DIALOGUE
+        customLineAdvancer.OnDialogueStarted();
+        dialogueRunner.StartDialogue(dialogueNode);
+        
+        //Dialogue UI
+        UIManager_New.Instance.ShowDialoguePanel();
+        currentNPC = npc;
+    }
     public void StartConversation(string dialogueNode, NPCInteractionScript npc)
     {
         if (npc == null)
@@ -37,7 +62,7 @@ public class DialogueManager : MonoBehaviour
             UnityEngine.Debug.LogError("Tried to start dialogue with NULL or empty node!");
             return;
         }
-
+    
         // SWITCH INPUT MAP
         ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Mouse");
         CursorManager.Instance.UnlockCursor();

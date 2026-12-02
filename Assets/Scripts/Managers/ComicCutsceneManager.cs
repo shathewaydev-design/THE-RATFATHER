@@ -1,4 +1,5 @@
 using StarterAssets;
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -58,6 +59,7 @@ public class ComicCutsceneManager : MonoBehaviour
     // for cutscene audio
     [SerializeField] private AudioSource cutsceneAudioSource;
 
+    public event Action OnCutsceneFinished;
 
     //public ComicCutsceneData currCutscene;
     //public GameObject cutscenePanel;
@@ -254,7 +256,7 @@ public class ComicCutsceneManager : MonoBehaviour
         // SWITCH INPUT MAP
         ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Player");
         CursorManager.Instance.LockCursor();
-
+        OnCutsceneFinished?.Invoke();
     }
 
     public void ChangeCurrPanel() // called via yarn spinner!!!

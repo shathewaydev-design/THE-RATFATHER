@@ -29,62 +29,73 @@ public class InteractionScript : MonoBehaviour
         interact = InputSystem.actions.FindAction("Interact");
     }
 
-    void Update()
+    private void Update()
     {
-        // Remove destroyed objects from the interaction list.
+        RemoveDestroyedInteractables();
+
+        if (interact == null || !interact.WasPressedThisFrame())
+            return;
+
+        IInteractable closestInteractable = FindClosestAllowedInteractable();
+
+        if (closestInteractable != null)
+        {
+            closestInteractable.Interact();
+        }
+    }
+
+    private IInteractable FindClosestAllowedInteractable()
+    {
+        IInteractable closestInteractable = null;
+        float closestDistance = Mathf.Infinity;
+
+        foreach (IInteractable interactable in interactablesInRange)
+        {
+            MonoBehaviour interactableBehaviour = interactable as MonoBehaviour;
+
+            if (interactableBehaviour == null)
+                continue;
+
+            // Check whether the tutorial currently allows this interaction.
+            if (SlumsLevelManager.Instance != null && !SlumsLevelManager.Instance.CanInteract(interactableBehaviour.gameObject))
+            {
+                continue;
+            }
+
+            float distance = Vector3.Distance(transform.position, interactableBehaviour.transform.position);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestInteractable = interactable;
+            }
+        }
+
+        return closestInteractable;
+    }
+
+    private void RemoveDestroyedInteractables()
+    {
         for (int i = interactablesInRange.Count - 1; i >= 0; i--)
         {
-            MonoBehaviour interactable =
-                interactablesInRange[i] as MonoBehaviour;
+            MonoBehaviour interactable = interactablesInRange[i] as MonoBehaviour;
 
             if (interactable == null)
             {
                 interactablesInRange.RemoveAt(i);
             }
         }
-
-        if (interact == null || !interact.WasPressedThisFrame())
-            return;
-
-        if (interactablesInRange.Count == 0)
-            return;
-
-        int closestInteractableIndex = -1;
-        float closestDistance = Mathf.Infinity;
-
-        for (int i = 0; i < interactablesInRange.Count; i++)
-        {
-            MonoBehaviour interactable =
-                interactablesInRange[i] as MonoBehaviour;
-
-            if (interactable == null)
-                continue;
-
-            float distance = Vector3.Distance(
-                transform.position,
-                interactable.transform.position
-            );
-
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestInteractableIndex = i;
-            }
-        }
-
-        if (closestInteractableIndex >= 0)
-        {
-            interactablesInRange[closestInteractableIndex].Interact();
-        }
     }
+
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("InteractableObj"))
         {            
-            if(other.TryGetComponent(out IInteractable interactObj))//TryGetComponent is like GetComponent but checked for null
+            IInteractable interactable = other.GetComponentInParent<IInteractable>();
+
+            if (interactable != null && !interactablesInRange.Contains(interactable))
             {
-                //Debug.Log("Entity Detected"); // soph added
-                interactablesInRange.Add(interactObj);//add this to the list so when press E, it runs interact function
+                interactablesInRange.Add(interactable);
             }
 
         }
@@ -93,9 +104,11 @@ public class InteractionScript : MonoBehaviour
     {
         if (other.CompareTag("InteractableObj"))
         {
-            if (other.TryGetComponent(out IInteractable interactObj))
+            IInteractable interactable = other.GetComponentInParent<IInteractable>();
+
+            if (interactable != null)
             {
-                interactablesInRange.Remove(interactObj);
+                interactablesInRange.Remove(interactable);
             }
         }
     }

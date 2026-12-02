@@ -96,6 +96,8 @@ public class CookingManager : MonoBehaviour, IInteractable
     [SerializeField] private CookingQualityUI cookingQualityUI;//Location CookingPot>3DCanvas Total Quality
     [Header("VFX/SFX")]
     [SerializeField] private GameObject cookingPotVFX;
+
+    public static event Action<FinalResultCheese_Runtime> OnCheeseCrafted;
     
     private void Awake()//this is necessary to avoid bugs
     {
@@ -399,6 +401,7 @@ public class CookingManager : MonoBehaviour, IInteractable
     public void GivePlayerCheese(FinalResultCheese_Runtime cheese)
     {
         InventorySystem.Instance.AddFinalCheese(cheese);
+        OnCheeseCrafted?.Invoke(cheese);//notify slumps level manager->for tutorial
     }
 
 

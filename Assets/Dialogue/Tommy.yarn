@@ -1,7 +1,8 @@
-﻿title: Tommy
----
+﻿//title: Tommy
+//---
 //Going to Tommy's House.
 title: Tommy_Introduction
+---
 Tommy: Yoooo Big Cheese! What up my Fetta.
 Renatto: Hey Tommy, I'm alright.
 Tommy: Something wrong? You dont look so hot.
@@ -43,4 +44,5 @@ Tommy: Okay if you're sure.
 Renatto: I'll see you later Tommy.
 Tommy: You better...
 Tommy: And be safe out there.
+<<Tommy_finished>>
 ===

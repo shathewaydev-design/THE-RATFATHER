@@ -13,7 +13,7 @@ public class NPCProfile : ScriptableObject
     public CheeseType typePreference;
     public Quality qualityPreference;
     public int basePrice; // what an npc will offer per cheese before other calculations
-
+    public string overrideNode;
     public string introNode;
     public string sampleAcceptedNode;
     public string sampleRejectedNode;
