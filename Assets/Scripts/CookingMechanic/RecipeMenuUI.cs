@@ -56,7 +56,7 @@ public class RecipeMenuUI : MonoBehaviour
     {
         
         bool ready = selectedMilk != null && selectedFlavor != null && selectedActiveIngredient != null;
-        cookButton.interactable = ready;
+        //cookButton.interactable = ready;
 
     }
 
@@ -73,14 +73,14 @@ public class RecipeMenuUI : MonoBehaviour
         }
         // Valid recipe
         CookingManager.Instance.StartNewCookingSession();
-        cookButton.interactable = false;
+        //cookButton.interactable = false;
 
         ResetSelections();
     }
 
     void Start ()
     {
-        cookButton.interactable = false;
+        //cookButton.interactable = false;
     }
     public void ResetSelections()//reset all buttons
 {
@@ -102,6 +102,6 @@ public class RecipeMenuUI : MonoBehaviour
         selectedActiveIngredient = null;
     }
 
-    cookButton.interactable = false;
+    //cookButton.interactable = false;
 }
 }
