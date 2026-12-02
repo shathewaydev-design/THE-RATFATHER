@@ -72963,7 +72963,7 @@ MonoBehaviour:
   fadeOut: {fileID: 1666923376}
   fadeOutAnimator: {fileID: 1666923379}
   fadeInAnimator: {fileID: 197501191}
-  dialogueRunner: {fileID: 0}
+  dialogueRunner: {fileID: 603695980}
   customLineAdvancer: {fileID: 1688824209}
   cutsceneAudioSource: {fileID: 1688824208}
 --- !u!1 &1693234267

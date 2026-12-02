@@ -15,7 +15,7 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
     public static event Action<CheeseIngredientData, FinalResultCheese> OnInventoryChange; // soph added
     public static event Action OnCurrencyChange; // soph added
 
-    private float currencyInInventory;
+    private float currencyInInventory = 0f;
     public IReadOnlyDictionary<CheeseIngredientData, int> Inventory => inventory; // so inventory can be read for quest requirements, etc.
     //this is like creating new definition in a dictionary, then put them in pages
 
