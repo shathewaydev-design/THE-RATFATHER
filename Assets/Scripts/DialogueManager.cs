@@ -20,6 +20,8 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private DialogueRunner dialogueRunner;
     [SerializeField] private CustomLineAdvancer customLineAdvancer;
 
+    public bool inDialogue;
+
 
 
     // METHODS ----------------------------------------------------->>>
@@ -37,6 +39,8 @@ public class DialogueManager : MonoBehaviour
             UnityEngine.Debug.LogError("Tried to start dialogue with NULL or empty node!");
             return;
         }
+
+        inDialogue = true;
 
         // SWITCH INPUT MAP
         ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Mouse");
@@ -78,6 +82,8 @@ public class DialogueManager : MonoBehaviour
 
     public void EndConversation() // CALLED VIA DIALOGUE RUNNER
     {
+        inDialogue = false;
+
         // SWITCH INPUT MAP
         ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Player");
         CursorManager.Instance.LockCursor();

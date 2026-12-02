@@ -14,6 +14,8 @@ public class NPCRoaming : MonoBehaviour
 
     private Vector3 startingPosition;
 
+    private bool canMove;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,9 +24,15 @@ public class NPCRoaming : MonoBehaviour
         {
             agent = GetComponent<NavMeshAgent>();
         }
+
         startingPosition = transform.position;
+
+        canMove = true;
+
         // Wait a little before choosing the first destination.
         ChooseRandomDestination();
+
+        
     }
 
     // Update is called once per frame
@@ -39,6 +47,15 @@ public class NPCRoaming : MonoBehaviour
             return;
         }*/
 
+        CanNPCMove();
+
+        // don't continue roaming if movement is disabled.
+        if (!canMove)
+        {
+            return;
+        }
+
+        // now move npc
         agent.isStopped = false;
         if (!agent.pathPending && agent.remainingDistance
             <= agent.stoppingDistance)
@@ -52,6 +69,27 @@ public class NPCRoaming : MonoBehaviour
             }
         }
     }
+
+
+    private void CanNPCMove()
+    {
+
+        if (DialogueManager.Instance.inDialogue)
+            canMove = false;
+
+        if (!DialogueManager.Instance.inDialogue)
+            canMove = true;
+
+        Debug.Log(DialogueManager.Instance.inDialogue);
+
+        //return false;
+        // check whether dialogue is active.
+        //canMove = !DialogueManager.Instance.inDialogue;
+
+        // stop the NavMeshAgent if movement isn't allowed.
+        //agent.isStopped = !canMove;
+    }
+
 
     private void ChooseRandomDestination()
     {
@@ -87,26 +125,6 @@ public class NPCRoaming : MonoBehaviour
         }
 
 
-
-        //waitTimer = 0f;
-
-        //// Pick a random point near the NPC.
-        //Vector3 randomDirection =
-        //    Random.insideUnitSphere * roamRadius;
-
-        //randomDirection += transform.position;
-
-        //// Find the closest valid point on the NavMesh.
-        //if (NavMesh.SamplePosition(
-        //    randomDirection,
-        //    out NavMeshHit hit,
-        //    roamRadius,
-        //    NavMesh.AllAreas))
-        //{
-        //    agent.SetDestination(hit.position);
-        //}
     }
-
-
 
 }
