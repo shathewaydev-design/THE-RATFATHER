@@ -1,7 +1,7 @@
 ﻿///title: Francheesqua///
 title: Francheesqua_Introduction
 ---
-
+<<dialogue_active>>
 Francheesqua: Hey baby how you doi- damn you dont look so hot.
 Renatto: No no, I'm fine really.
 Francheesqua: God Renatto..... I fuckin' told you to stop using so much. You look terrible.
@@ -37,11 +37,13 @@ Renatto: It's time to get cookin'.
 ===
 title: Francheesqua_Tell_You_To_Make_Cheese
 ---
+<<dialogue_active>>
 Francheesqua: Still standing around? Go find some ingredients and make yourself some cheese.
 Francheesqua: I can't teach you everything by just talking.
 ===
 title: Francheesqua_Slums_Done
 ---
+<<dialogue_active>>
 Francheesqua: Hm? What's that you've got there?
 Francheesqua: Let me have a look...
 

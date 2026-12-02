@@ -358,16 +358,14 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
         foreach (CheeseSaveData savedItem in data.playerCheese)
         {
             // Retrieve the shared ScriptableObject definition
-            FinalResultCheese cheeseData =
-                cheeseDatabase.GetCheeseByID(savedItem.itemID);
+            FinalResultCheese cheeseData = cheeseDatabase.GetCheeseByID(savedItem.itemID);
 
             if (cheeseData == null)
             {
                 Debug.LogWarning("Could not find cheese: " + savedItem.itemID);
                 continue;
             }
-            FinalResultCheese_Runtime runtimeCheese =
-                new FinalResultCheese_Runtime(cheeseData, savedItem.quality);
+            FinalResultCheese_Runtime runtimeCheese = new FinalResultCheese_Runtime(cheeseData, savedItem.quality);
 
             CheeseInventorySlot newSlot = new CheeseInventorySlot(runtimeCheese, savedItem.quantity);
 
@@ -404,13 +402,14 @@ public class InventorySystem : MonoBehaviour, IDataPersistence
 
         foreach (CheeseInventorySlot slot in cheeseInventory)
         {
-            if (slot.finalResultCheeseRuntime.finalResultCheese == null || slot.finalResultCheeseRuntime.finalResultCheese == null)
+            FinalResultCheese_Runtime runtimeCheese = slot.finalResultCheeseRuntime;
+            if (runtimeCheese == null || runtimeCheese.finalResultCheese == null)
                 continue;
 
             CheeseSaveData savedItem = new CheeseSaveData(
-                slot.finalResultCheeseRuntime.finalResultCheese.itemID,
+                runtimeCheese.finalResultCheese.itemID,
                 slot.quantity,
-                slot.finalResultCheeseRuntime.quality
+                runtimeCheese.quality
             );
 
             data.playerCheese.Add(savedItem);

@@ -115899,6 +115899,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   dialogueRunner: {fileID: 501820399}
   customLineAdvancer: {fileID: 1048987226}
+  inDialogue: 0
 --- !u!1001 &1049057769
 PrefabInstance:
   m_ObjectHideFlags: 0

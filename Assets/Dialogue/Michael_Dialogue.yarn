@@ -1,5 +1,6 @@
 title: Michael_Introduction
 ---
+<<dialogue_active>>
 Michael: What do you want?
 -> I'm new to the area. Any tips?
     Michael: Keep your head down, don't ask too many questions, and definitely don't get involved with the wrong crowd.
@@ -9,11 +10,12 @@ Michael: What do you want?
     <<jump Michael_CheesePreference>>
 -> Never mind.
     Michael: No worries, bro. Take your time.
-    <<stop>>
+    <<end_conversation>>
 ===
 
 title: Michael_CheesePreference
 ---
+<<dialogue_active>>
 Michael: ...You selling cheese?
 
 -> What kind of cheese do you usually like?
@@ -25,26 +27,31 @@ Michael: ...You selling cheese?
 -> I'll see what I can do.
     Michael: Alright, alright. Don't go making a big fuss about it.
     <<begin_free_sample>>
-    <<stop>>
+    <<end_conversation>>
 -> Never mind.
     Michael: No worries, bro. Take your time.
-    <<stop>>
+    <<end_conversation>>
 ===
 
 title: Michael_SampleAccepted
 ---
+<<dialogue_active>>
 Michael: Ooh, that's actually pretty good!
 Michael: Alright, I'll buy from you. Don't make me regret it.
+<<end_conversation>>
 ===
 
 title: Michael_SampleRejected
 ---
+<<dialogue_active>>
 Michael: Nah, that's not what I'm looking for.
 Michael: Maybe bring me something better next time.
+<<end_conversation>>
 ===
 
 title: Michael_Customer
 ---
+<<dialogue_active>>
 Michael: Oh, hey. Back again?
 
 -> I'm new to the area. Any tips?
@@ -53,36 +60,43 @@ Michael: Oh, hey. Back again?
 -> Interested in some more cheese?
     Michael: You know me too well. Let's see what you've got.
     <<begin_selling>>
-    <<stop>>
+    <<end_conversation>>
 -> Just checking in.
     Michael: That's nice of you, bro. Not many people do that around here.
-    <<stop>>
+    <<end_conversation>>
 ===
 
 title: Michael_NoRequest
 ---
+<<dialogue_active>>
 Michael: Hey, good to see you. What brings you around?
 -> Got an order for me?
     Michael: Not right now. I'm still working through the last batch.
     Michael: I'll let you know when I'm running low.
+    <<end_conversation>>
 -> Just wanted to chat.
     Michael: Sure, what's on your mind?
+    <<end_conversation>>
 -> See ya.
     Michael: Take it easy, bro.
+    <<end_conversation>>
 ===
 
 title: Michael_CheckPhoneBooth
 ---
+<<dialogue_active>>
 Michael: Oh, hey! Was just thinking about putting in another order.
 Michael: Left the details at the phone booth. Go check it out when you get a chance.
 -> Alright, I'll check it.
     Michael: Appreciate it, man.
 -> Can't you just tell me now?
     Michael: Haha, you really want me to remember all those details? Nah, it's written down. Go take a look.
+    <<end_conversation>>
 ===
 
 title: Michael_NoLongerCustomer
 ---
+<<dialogue_active>>
 Michael: ...Oh. It's you.
 -> Got another order for me?
     Michael: Nah, man. I think we're done here.
@@ -90,4 +104,5 @@ Michael: ...Oh. It's you.
     Michael: I don't think so. Nothing personal, but I can't keep taking chances.
 -> Alright, see ya.
     Michael: Yeah... take care.
+    <<end_conversation>>
 ===

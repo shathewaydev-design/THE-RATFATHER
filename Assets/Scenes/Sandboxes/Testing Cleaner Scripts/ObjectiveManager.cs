@@ -35,6 +35,10 @@ public class ObjectiveManager : MonoBehaviour
     public void AddObjective(ObjectiveData obj) // CREATE AN OBJECTIVE DATA INT THE SCRIPT YOU CALL THIS METHOD!!!	
     {
         activeObjectives.Add(obj);
+        if(NotificationUIController.Instance != null)
+        {
+            NotificationUIController.Instance.ShowNotification($"New Objective: {obj.objectiveName}");
+        }
     }
 
     public void RemoveObjective(ObjectiveData obj)

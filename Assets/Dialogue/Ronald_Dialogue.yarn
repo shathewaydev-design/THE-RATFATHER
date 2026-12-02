@@ -1,0 +1,111 @@
+title: Ronald_Introduction
+---
+<<dialogue_active>>
+Ronald: What's your business?
+
+-> Interested in some cheese?
+    Ronald: Depends on what you're offering.
+    <<jump Ronald_CheesePreference>>
+
+-> I'm new around here. Any advice?
+    Ronald: Don't get involved in other people's problems.
+    <<jump Ronald_Introduction>>
+
+-> Never mind.
+    Ronald: Then move along.
+    <<end_conversation>>
+===
+
+title: Ronald_CheesePreference
+---
+<<dialogue_active>>
+-> What kind of cheese do you like?
+    Ronald: Downer cheese. Low quality is good enough for me.
+    Ronald: I don't need anything special.
+    <<jump Ronald_CheesePreference>>
+
+-> Are you particular about quality?
+    Ronald: Not at all. Low quality downer cheese is fine.
+    <<jump Ronald_CheesePreference>>
+
+-> I'll see what I can find.
+    Ronald: Don't keep me waiting.
+    <<begin_free_sample>>
+    <<end_conversation>>
+
+-> Never mind.
+    Ronald: Your choice.
+    <<end_conversation>>
+===
+
+title: Ronald_SampleAccepted
+---
+<<dialogue_active>>
+Ronald: Yeah, that'll do.
+Ronald: Low quality downer cheese. Just what I asked for.
+Ronald: Bring me more if you've got it.
+<<end_conversation>>
+===
+
+title: Ronald_SampleRejected
+---
+<<dialogue_active>>
+Ronald: This isn't what I asked for.
+Ronald: I want low quality downer cheese.
+<<end_conversation>>
+===
+
+title: Ronald_Customer
+---
+<<dialogue_active>>
+Ronald: What now?
+
+-> Need some more cheese?
+    Ronald: Fine. Let's see what you've got.
+    <<begin_selling>>
+    <<end_conversation>>
+
+-> Any advice for me?
+    Ronald: Keep your head down.
+    <<end_conversation>>
+
+-> Never mind.
+    Ronald: Good.
+    <<end_conversation>>
+===
+
+title: Ronald_NoRequest
+//this is when player has no active request
+---
+<<dialogue_active>>
+Ronald: What do you want?
+-> I'm new to the area. Any tips?
+   Ronald: Don't trust every rat who offers you a deal.
+   <<end_conversation>>
+
+===
+title: Ronald_CheckPhoneBooth
+//this is when player has active request but need to check request at phone booth
+---
+<<dialogue_active>>
+Ronald: Oh, you're here. I was just thinking about putting in another order.
+Ronald: I left the details at the phone booth. Go take a look before we get started. I don't want to repeat myself twice.
+-> Right, I'll check it.
+Ronald: Good. I'll be around.
+-> Can't you just tell me now?
+Ronald: It's written down there for a reason, isn't it? Go have a look.
+<<end_conversation>>
+===
+title: Ronald_NoLongerCustomer
+//player cant sell to this NPC anymore
+---
+<<dialogue_active>>
+Ronald: What do you want?
+
+-> Got another order for me?
+Ronald: An order? From me? I think you've mistaken me for someone else.
+Ronald: I've given you enough chances already. I'm done doing business with you.
+-> Can we work something out?
+Ronald: No. I've made up my mind. Find yourself another customer.
+<<end_conversation>>
+===
