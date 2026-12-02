@@ -16,6 +16,8 @@ public class SlumsLevelManager : MonoBehaviour
     public ComicCutsceneData introCutscene;
     public ComicCutsceneData renattoGetsAGift;
     public ComicCutsceneData renattoSeesAnOldFriend;
+    public ComicCutsceneData renattoGetsALapdance;
+    public ComicCutsceneData renattoTakesAVoyage;
 
     [SerializeField] private int moneyToTriggerCutscene = 1000;
 
@@ -33,16 +35,14 @@ public class SlumsLevelManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //CutsceneManager.Instance.currCutscene = InGameScenes[0];
-        //CutsceneManager.Instance.StartCutscene();
-
 
         ComicCutsceneManager.Instance.SetToPlayCutscene(introCutscene); // Intro!!!!!
+
+        //ComicCutsceneManager.Instance.SetToPlayCutscene(renattoTakesAVoyage);
+        //ComicCutsceneManager.Instance.SetToPlayCutscene(renattoGetsALapdance); // FOR TESTING!!!
         //ComicCutsceneManager.Instance.SetToPlayCutscene(renattoGetsAGift); // FOR TESTING
         //ComicCutsceneManager.Instance.SetToPlayCutscene(renattoSeesAnOldFriend); // FOR TESTING
 
-
-        //ObjectiveManager.Instance.pages[0].objectives.Add("Talk to francheesqua.");
     }
 
     // Update is called once per frame

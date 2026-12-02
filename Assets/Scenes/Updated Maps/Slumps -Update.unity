@@ -89446,6 +89446,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 766932654}
+  - {fileID: 1294648348}
   - {fileID: 542066626}
   - {fileID: 1639858073}
   - {fileID: 1970615613}
@@ -89458,7 +89459,6 @@ Transform:
   - {fileID: 924073152}
   - {fileID: 1012762250}
   - {fileID: 1059691454}
-  - {fileID: 1294648348}
   - {fileID: 1055407272}
   - {fileID: 2106908884}
   - {fileID: 126648683}
@@ -141917,6 +141917,8 @@ MonoBehaviour:
   introCutscene: {fileID: 11400000, guid: 24b606e4e084fcc41bb21bab5e6fe392, type: 2}
   renattoGetsAGift: {fileID: 11400000, guid: 24b606e4e084fcc41bb21bab5e6fe392, type: 2}
   renattoSeesAnOldFriend: {fileID: 11400000, guid: e4f2973073f77e7408b0e17b4637bdec, type: 2}
+  renattoGetsALapdance: {fileID: 11400000, guid: 7b8617e28c989ab41939da3b1c65bbdd, type: 2}
+  renattoTakesAVoyage: {fileID: 11400000, guid: cb9a0d7bbba66594f8f8a627d3047be2, type: 2}
   moneyToTriggerCutscene: 300
 --- !u!114 &1294648351
 MonoBehaviour:
@@ -202597,10 +202599,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa17a6f17c48c4c4685a09aefa047b81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicCutsceneManager
-  testIntro: {fileID: 11400000, guid: 24b606e4e084fcc41bb21bab5e6fe392, type: 2}
   advanceAction: {fileID: 6855829365645724083, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   cutscenePanel: {fileID: 2090428961}
   currComicPanel: {fileID: 1977024580}
+  dialoguePanel: {fileID: 1380955453}
   fadeIn: {fileID: 637803017}
   fadeOut: {fileID: 1592416113}
   fadeOutAnimator: {fileID: 1592416116}

@@ -19,6 +19,12 @@ public class NRYLevelManager : MonoBehaviour
 
     // boss fight? (rigged poker?)
 
+    [Header("Comic Cutscenes")]
+    public ComicCutsceneData renattoGetsALapDance;
+    public ComicCutsceneData renattoTakesAVoyage;
+
+
+    [Header("Bools")]
     public bool hasEnteredClubOnce = false;
 
     private void Awake()
