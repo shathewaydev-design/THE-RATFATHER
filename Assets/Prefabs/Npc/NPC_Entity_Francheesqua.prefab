@@ -542,6 +542,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractionScript
   profile: {fileID: 11400000, guid: cfb194994a17ecd40a6902f62e2c1baa, type: 2}
+  npcState:
+    hasMetPlayer: 0
+    isCustomer: 0
+    currDialogueNode: 
   npcName: {fileID: 1406320789132635000}
   promptAnimator: {fileID: 6184082357414566165}
   promptCanvas: {fileID: 2027364594829022304}

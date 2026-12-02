@@ -151,5 +151,12 @@ public class ReputationManager : MonoBehaviour
 
         currentReputation = 0; // THIS DATA NEEDS TO BE PERSISTANT. THIS MAY NOT BE THE BEST PLACE TO SET IT THEN
     }
-
+    public void LoadData(GameData data)
+    {
+        currentReputation = data.playerReputation;
+    }
+    public void SaveData(ref GameData data)
+    {
+        data.playerReputation = currentReputation;
+    }
 }

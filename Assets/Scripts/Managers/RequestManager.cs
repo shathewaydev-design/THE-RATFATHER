@@ -19,6 +19,7 @@ public class RequestManager : MonoBehaviour
 {
     // EVENTS ---------------------------------------------------->>
     public event Action<RequestData> OnRequestCreated;
+    public event Action OnRequestCompleted;//player completed a transaction
 
     // VARIABLES ---------------------------------------------------->>
     public static RequestManager Instance;
@@ -235,21 +236,25 @@ public class RequestManager : MonoBehaviour
                 case 3:
                     result.outcome = RequestOutcome.Perfect;
                     result.paymentEarned = request.estimatedPay;
+                    ReputationManager.Instance.AddReputation(2);
                     break;
 
                 case 2:
                     result.outcome = RequestOutcome.Partial;
                     result.paymentEarned = Mathf.RoundToInt(request.estimatedPay * quantityRatio * 0.8f);
+                    ReputationManager.Instance.AddReputation(1);
                     break;
 
                 case 1:
                     result.outcome = RequestOutcome.Partial;
                     result.paymentEarned = Mathf.RoundToInt(request.estimatedPay * quantityRatio * 0.5f);
+                    ReputationManager.Instance.AddReputation(1);
                     break;
 
                 case 0:
                     result.outcome = RequestOutcome.Failed;
                     result.paymentEarned = 0;
+                    ReputationManager.Instance.AddReputation(-2);
                     result.strikeAdded = true;
                     break;
             }
@@ -269,10 +274,6 @@ public class RequestManager : MonoBehaviour
             InventorySystem.Instance.AddToCurrency(result.paymentEarned);
         }
 
-        // Reputation
-        // TODO: Apply reputation changes based on result.
-        // Example: Perfect +2, Partial +1, Failed -2.
-
         // Strike
         if (result.strikeAdded)
         {
@@ -288,7 +289,7 @@ public class RequestManager : MonoBehaviour
                 UnityEngine.Debug.Log(customer.npcProfile.npcName +" is no longer a customer!");
             }
         }
-
+        OnRequestCompleted?.Invoke();
         // This delivery attempt is finished, regardless of outcome.
         RemoveRequest(request);
     }

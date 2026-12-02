@@ -6,6 +6,7 @@ using System.Diagnostics.Tracing;
 [System.Serializable]
 public class GameData
 {
+    public int playerReputation;
     public int currentDay;
     public float timeLeft;//dont need initializing because DayManager will do it instead
 
@@ -47,6 +48,7 @@ public class GameData
     {
         this.currentDay = 1;
         this.currencyInInventory = 0f;
+        this.playerReputation = 1;
         this.currentGameLevel = Level.Slumps;
         this.playerIngredients = new List<IngredientSaveData>();
         this.playerCheese = new List<CheeseSaveData>();

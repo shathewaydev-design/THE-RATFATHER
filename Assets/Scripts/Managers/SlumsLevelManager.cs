@@ -29,6 +29,7 @@ public class SlumsLevelManager : MonoBehaviour
 
     [Header("Level NPCs")]
     [SerializeField] private List<GameObject> levelNPCS = new List<GameObject>();
+    [SerializeField] private GameObject remiNPC;
 
     [Header("Cutscenes")]
     [SerializeField] private List<ComicCutscene> inGameScenes = new List<ComicCutscene>();
@@ -38,14 +39,22 @@ public class SlumsLevelManager : MonoBehaviour
     public ComicCutsceneData renattoSeesAnOldFriend;
 
     [Header("Level Progression")]
-    [SerializeField] private int moneyToTriggerCutscene = 1000;
+    private int salesCompleted = 0;
+    [SerializeField] private bool talkedToRemi = false;
+    [SerializeField] private int moneyToTriggerCutscene = 1000;//actual in game is 25000?
+    [SerializeField] private int moneyToPayOffDebt = 50000;
+    [SerializeField] private int requiredDayForLevelComplete = 7;
 
     private bool transitionTriggered = false;
     private bool isSubscribedToCutsceneEvent = false;
+
+    public event Action GameOver1;
+    public event Action GameEnding1;
     private void OnEnable()
     {
         CookingManager.OnCheeseCrafted += OnCheeseCrafted;
-        InventorySystem.OnCurrencyChange += LevelCompCheck;
+        // InventorySystem.OnCurrencyChange += LevelCompCheck;
+
     }
 
     private void OnDisable()
@@ -58,6 +67,14 @@ public class SlumsLevelManager : MonoBehaviour
         }
         InventorySystem.OnCurrencyChange -= LevelCompCheck;
         isSubscribedToCutsceneEvent = false;
+        if(RequestManager.Instance != null)
+        {
+            RequestManager.Instance.OnRequestCompleted -= RemiCheck;
+        }
+        if(DayManager.Instance != null)
+        {
+            DayManager.Instance.OnWeekEnd -= LevelCompCheck;
+        }
     }
 
     private void Awake()
@@ -77,6 +94,7 @@ public class SlumsLevelManager : MonoBehaviour
         dialogueRunner.AddCommandHandler("slums_tutorial_final_finished", OnTutorialFinalFinished);
         dialogueRunner.AddCommandHandler("Tommy_finished", OnTommyDialogueFinished);
         dialogueRunner.AddCommandHandler("Renatto_monologue", OnRenattoMonologueFinished);
+        dialogueRunner.AddCommandHandler("Talked_to_Remi", TalkedToRemi);
     }
 
     private void Start()
@@ -101,6 +119,8 @@ public class SlumsLevelManager : MonoBehaviour
         }
 
         SetTutorialStage(SlumsTutorialStage.WaitingForIntroCutscene);
+
+        //remiNPC.SetActive(false); 
     }
     private void OnCutsceneFinished()
     {
@@ -283,6 +303,29 @@ public class SlumsLevelManager : MonoBehaviour
                 return false;
         }
     }
+    //Remi Checks
+    private void RemiCheck()
+    {
+        if (remiNPC == null)
+        {
+            Debug.LogError("SlumsLevelManager: Remi NPC reference is missing.", this);
+            return;
+        }
+        salesCompleted++;
+        if (salesCompleted >= 5)
+        {
+            remiNPC.SetActive(true);
+            //spawn Remi so player can talk to him and trigger soldato cutscene later
+        }
+       
+    }
+    private void TalkedToRemi()
+    {
+        talkedToRemi = true;
+        InventorySystem.Instance.AddToCurrency(100); // Add 100 chedz to the player's inventory
+        //player needs to talk to Remi to trigger cutscene and transition to Soldato
+    }
+    //
     private void LevelCompCheck()
     {
         if (transitionTriggered)
@@ -291,12 +334,33 @@ public class SlumsLevelManager : MonoBehaviour
         if (InventorySystem.Instance == null)
             return;
 
-        if (InventorySystem.Instance.GetCurrency() >= moneyToTriggerCutscene)
+        if (InventorySystem.Instance.GetCurrency() >= moneyToTriggerCutscene )
         {
-            // Set this first so the transition cannot trigger more than once.
-            transitionTriggered = true;
+            if(DayManager.Instance != null)
+            {
+                if(DayManager.Instance.currentDay > requiredDayForLevelComplete && talkedToRemi)
+                {
+                    //player get enough chedz, talked to Remi, end of week
+                    // Set this first so the transition cannot trigger more than once.
+                    transitionTriggered = true;
+                    salesCompleted = 0; // Reset the sales counter
+                    TransitionToSoldato();
+                }
+                else if(DayManager.Instance.currentDay > requiredDayForLevelComplete && !talkedToRemi)
+                {
+                    //player DIDNT talk to Remi, end of week
+                    //game over? player was not able to pay off debt
+                    GameOver1?.Invoke();
+                }
+            }
+        }
+        else if(InventorySystem.Instance.GetCurrency() >= moneyToPayOffDebt && !talkedToRemi)
+        {
+            //TODO: does !talkedToRemi is needed?
+            GameEnding1?.Invoke();
+            //ending 1? player payed off debt but never able to defeat the rat mafia
+            //they will come back for you later, but you are safe for now
 
-            TransitionToSoldato();
         }
     }
 
@@ -340,6 +404,22 @@ public class SlumsLevelManager : MonoBehaviour
         else
         {
             Debug.LogError("SlumsLevelManager: ComicCutsceneManager instance is missing.", this);
+        }
+        if(RequestManager.Instance != null)
+        {
+            RequestManager.Instance.OnRequestCompleted += RemiCheck;
+        }
+        else
+        {
+            Debug.LogError("SlumsLevelManager: RequestManager instance is missing.", this);
+        }
+        if(DayManager.Instance != null)
+        {
+            DayManager.Instance.OnWeekEnd += LevelCompCheck;
+        }
+        else
+        {
+            Debug.LogError("SlumsLevelManager: DayManager instance is missing.", this);
         }
     }
 }

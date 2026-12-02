@@ -25,6 +25,7 @@ public class DayManager : MonoBehaviour, IDataPersistence
     public int currentDay = 1;
 
     private bool hasLoadedData = false;
+    
 
     public enum Level
     {
@@ -38,7 +39,7 @@ public class DayManager : MonoBehaviour, IDataPersistence
 
     [Header("Day Count")]
     [SerializeField] private int maxDays;
-    [SerializeField] private int maxDaysAtSlumps = 3;
+    [SerializeField] private int maxDaysAtSlumps = 7;
     [SerializeField] private int maxDaysAtNRY = 7;
 
     [Header("End Game - Soldato Boss")]
@@ -52,6 +53,7 @@ public class DayManager : MonoBehaviour, IDataPersistence
     public event Action<int> OnTimeChanged;
     public event Action<float> OnTimeProgressChanged;
     public event Action<int> OnDayChanged;
+    public event Action OnWeekEnd;
 
     //for spawning ingredients.
     public event Action OnNewDay;
@@ -279,6 +281,7 @@ public class DayManager : MonoBehaviour, IDataPersistence
 
     private void EndWeek()
     {
+        
         if (allSlumpsQuestsAreCompleted)
         {
             FightSlumpsBoss();
@@ -291,6 +294,7 @@ public class DayManager : MonoBehaviour, IDataPersistence
         {
             GameOver();
         }
+        OnWeekEnd?.Invoke();
     }
 
     private void FightSlumpsBoss()
