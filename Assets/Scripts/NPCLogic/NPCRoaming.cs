@@ -74,13 +74,13 @@ public class NPCRoaming : MonoBehaviour
     private void CanNPCMove()
     {
 
-        if (DialogueManager.Instance.inDialogue)
-            canMove = false;
+        //if (DialogueManager.Instance.inDialogue)
+        //    canMove = false;
 
-        if (!DialogueManager.Instance.inDialogue)
-            canMove = true;
+        //if (!DialogueManager.Instance.inDialogue)
+        //    canMove = true;
 
-        Debug.Log(DialogueManager.Instance.inDialogue);
+        //Debug.Log(DialogueManager.Instance.inDialogue);
 
         //return false;
         // check whether dialogue is active.
