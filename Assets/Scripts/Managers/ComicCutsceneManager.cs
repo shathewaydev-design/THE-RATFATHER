@@ -30,7 +30,7 @@ public class ComicCutsceneManager : MonoBehaviour
 
 
     // VARIABLES --------------------------------------->>>
-    [SerializeField] ComicCutsceneData testIntro;
+    //[SerializeField] ComicCutsceneData testIntro;
     private ComicCutsceneData currCutscene;
 
     [SerializeField] private InputActionReference advanceAction;
@@ -42,7 +42,7 @@ public class ComicCutsceneManager : MonoBehaviour
     [SerializeField] private GameObject cutscenePanel; // turn on when starting cutscene
     [SerializeField] private Image currComicPanel; // change on-click
 
-    //public GameObject dialoguePanel;
+    public GameObject dialoguePanel; // testing -- dialogue panel may have to be set on manually for cutscenes
 
     // fade in/out controllers
     [SerializeField] private GameObject fadeIn;
@@ -82,13 +82,14 @@ public class ComicCutsceneManager : MonoBehaviour
     {
 
         cutscenePanel.SetActive(true);
+        dialoguePanel.SetActive(true);
 
         // SWITCH INPUT MAP
         ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Mouse");
         CursorManager.Instance.UnlockCursor();
 
         inCutscene = true;
-        //currCutsceneIndex = 0;
+        currCutsceneIndex = 0;
 
         if (currCutscene.bkg != null)
         {

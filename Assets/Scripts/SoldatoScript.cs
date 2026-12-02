@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -5,6 +6,8 @@ using UnityEngine.UI;
 
 public class SoldatoScript : MonoBehaviour
 {
+
+    public static event Action bossDeath;
 
     // core stages (4):
     // 1. Chase
@@ -198,6 +201,7 @@ public class SoldatoScript : MonoBehaviour
     }
 
     bool triggeredCutscene = false;
+    bool bossIsDeadInitial = true;
     void CheckHealth()
     {
         if (health <= 0)
@@ -206,20 +210,24 @@ public class SoldatoScript : MonoBehaviour
             //GameManager.Instance.blackScreenPanel.SetActive(true);
             //GameManager.Instance.cutsceneText.text = "Thank you for playing the vertical slice of THE RAT FATHER. ALT+F4 to quit.";
             // triggered in game manager
-
-
-
-            Debug.Log("Boss is dead!!!");
-
-            if (!triggeredCutscene)
+            if (bossIsDeadInitial)
             {
-               // StubbedCutsceneManager.Instance.OpenCutscene(0);
-                triggeredCutscene = true;
+                bossDeath?.Invoke();
+                bossIsDeadInitial = false;
+                EndMovement();
             }
+
+            //Debug.Log("Boss is dead!!!");
+
+            //if (!triggeredCutscene)
+            //{
+            //   // StubbedCutsceneManager.Instance.OpenCutscene(0);
+            //    triggeredCutscene = true;
+            //}
 
             //StubbedCutsceneManager.Instance.OpenCutscene(0);
 
-            agent.isStopped = true;
+            //agent.isStopped = true;
 
         }
     }
@@ -482,6 +490,11 @@ public class SoldatoScript : MonoBehaviour
         bossHealthImg.texture = bossHealth[currBossHealthImg];
         currBossHealthImg += 1;
 
+    }
+
+    public void EndMovement()
+    {
+        Destroy(gameObject);
     }
 
 }

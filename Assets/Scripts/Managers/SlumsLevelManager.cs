@@ -15,6 +15,8 @@ public class SlumsLevelManager : MonoBehaviour
     // FOR CHARLIE: COULD STORE ALL COMICCUTSCENEDATA FOR THIS SCENE HERE, AND EVEN TRIGGER THEM HERE TOO
     public ComicCutsceneData introCutscene;
     public ComicCutsceneData renattoGetsAGift;
+    public ComicCutsceneData renattoSeesAnOldFriend;
+
     [SerializeField] private int moneyToTriggerCutscene = 1000;
 
     private void OnEnable()
@@ -35,8 +37,9 @@ public class SlumsLevelManager : MonoBehaviour
         //CutsceneManager.Instance.StartCutscene();
 
 
-        ComicCutsceneManager.Instance.SetToPlayCutscene(introCutscene);
-        //ComicCutsceneManager.Instance.SetToPlayCutscene(renattoGetsAGift);
+        ComicCutsceneManager.Instance.SetToPlayCutscene(introCutscene); // Intro!!!!!
+        //ComicCutsceneManager.Instance.SetToPlayCutscene(renattoGetsAGift); // FOR TESTING
+        //ComicCutsceneManager.Instance.SetToPlayCutscene(renattoSeesAnOldFriend); // FOR TESTING
 
 
         //ObjectiveManager.Instance.pages[0].objectives.Add("Talk to francheesqua.");

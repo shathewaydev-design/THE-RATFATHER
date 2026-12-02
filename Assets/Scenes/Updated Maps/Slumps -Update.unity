@@ -141916,6 +141916,7 @@ MonoBehaviour:
   InGameScenes: []
   introCutscene: {fileID: 11400000, guid: 24b606e4e084fcc41bb21bab5e6fe392, type: 2}
   renattoGetsAGift: {fileID: 11400000, guid: 24b606e4e084fcc41bb21bab5e6fe392, type: 2}
+  renattoSeesAnOldFriend: {fileID: 11400000, guid: e4f2973073f77e7408b0e17b4637bdec, type: 2}
   moneyToTriggerCutscene: 300
 --- !u!114 &1294648351
 MonoBehaviour:

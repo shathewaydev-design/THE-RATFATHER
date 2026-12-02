@@ -12,13 +12,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feecc672fd643784f85e8387f4733b84, type: 3}
   m_Name: NRYTransitionData
   m_EditorClassIdentifier: Assembly-CSharp::ComicCutsceneData
-  panelList: []
+  panelList:
+  - {fileID: 11400000, guid: adfcfe70621c55d4a8a8ecbef423a79e, type: 2}
+  - {fileID: 11400000, guid: 75bf768601fef7240823a67a73e60b31, type: 2}
+  - {fileID: 11400000, guid: 7135e8a9ff3de824fa3c19b34db262d0, type: 2}
+  - {fileID: 11400000, guid: 5d312bbcbe4a1c148b09bc7bbd7027ff, type: 2}
+  - {fileID: 11400000, guid: e58fc32c5c97f6c49b027b419bcbc88b, type: 2}
+  - {fileID: 11400000, guid: b189ac8bbc8df0a4c969cf4d66ff7d70, type: 2}
+  - {fileID: 11400000, guid: a84a6212833d51b43932da9706640e44, type: 2}
+  - {fileID: 11400000, guid: 163f1e33df410154c92429ded37a898d, type: 2}
+  - {fileID: 11400000, guid: 1459486455ff28d43b1e5f95c7a1c8cc, type: 2}
+  - {fileID: 11400000, guid: 2ee2d18855f443143ba3e91315ed52b5, type: 2}
+  - {fileID: 11400000, guid: 9b96f26456fbc7d47a57ca6b042dc738, type: 2}
+  - {fileID: 11400000, guid: 53e9e5a5fb5e64c4b88278ddac241d8b, type: 2}
+  - {fileID: 11400000, guid: 6a990c460f446b2418c4b5e385874564, type: 2}
+  - {fileID: 11400000, guid: 3ea4a71bd756cd248a08fafd473cc09a, type: 2}
+  - {fileID: 11400000, guid: 86d08035c8eb44c48980f2f91af13405, type: 2}
+  - {fileID: 11400000, guid: d26791bfedd661f45bb5b98d818c1738, type: 2}
+  - {fileID: 11400000, guid: e8e97fa1c935b224db7527ef4ac318f1, type: 2}
+  - {fileID: 11400000, guid: 6ffd017a1163bd646b6ee1f843be9618, type: 2}
+  - {fileID: 11400000, guid: 00ed31f2ee185674ca306b3ccc23efad, type: 2}
+  - {fileID: 11400000, guid: bd878a0425151c147a6e6894a58714ff, type: 2}
+  - {fileID: 11400000, guid: 441553a36969b854b950a6b8a79970bf, type: 2}
+  - {fileID: 11400000, guid: 7e6a449ffc3ce4346a0d275ff802795d, type: 2}
   bkg: {fileID: 0}
-  hasDialogue: 0
-  dialogueNode: 
+  hasDialogue: 1
+  dialogueNode: Renatto_Sees_An_Old_Friend
   teleportPlayer: 0
   teleLocation: {fileID: 0}
-  newSceneTeleport: 0
-  newSceneName: 
+  newSceneTeleport: 1
+  newSceneName: New Rat York - Update
   fadesIn: 0
   fadesOut: 0
