@@ -12,10 +12,79 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feecc672fd643784f85e8387f4733b84, type: 3}
   m_Name: InformantLapDanceData
   m_EditorClassIdentifier: Assembly-CSharp::ComicCutsceneData
-  panelList: []
+  panelList:
+  - {fileID: 11400000, guid: c8fed9ab57bc1df479b34a17cdff3186, type: 2}
+  - {fileID: 11400000, guid: 869b02d799fdeb448a16d3a47c007805, type: 2}
+  - {fileID: 11400000, guid: 967a46482dbe03e418b11bb7ef3bb236, type: 2}
+  - {fileID: 11400000, guid: 87692a8a749911e43a5e29112ce646fe, type: 2}
+  - {fileID: 11400000, guid: 2472bc3162f99eb45b2bdae9398b3f22, type: 2}
+  - {fileID: 11400000, guid: 9cb22c8029e14734e8fc2ba4bc156599, type: 2}
+  - {fileID: 11400000, guid: aec10f887fb8a9648a5ad97130c8dae8, type: 2}
+  - {fileID: 11400000, guid: fdbda31933350dd47bc5b7ccdcf0380d, type: 2}
+  - {fileID: 11400000, guid: dafbc33ffc6fa4b4ca73136a277e855b, type: 2}
+  - {fileID: 11400000, guid: a5c16d8d30559074b89cd3c9a4479018, type: 2}
+  - {fileID: 11400000, guid: 98ebe5c705429a644b34898019bcc162, type: 2}
+  - {fileID: 11400000, guid: ad1f1499a9741414599d4ac441c14ac4, type: 2}
+  - {fileID: 11400000, guid: f3766f6c1f73369479ba033008726d68, type: 2}
+  - {fileID: 11400000, guid: 8bbe613dbc059d84495eed59b6a376cc, type: 2}
+  - {fileID: 11400000, guid: 2f1897c528c704e428c42ec7b939b89b, type: 2}
+  - {fileID: 11400000, guid: 7a9934d255dba5b419c5d1e759098357, type: 2}
+  - {fileID: 11400000, guid: 4b6ec90d49e4e3c439187a037fc0398c, type: 2}
+  - {fileID: 11400000, guid: e554d7e1ee9cca641b9ce80627a98d34, type: 2}
+  - {fileID: 11400000, guid: b421c057d58eff24a8f3bbdd27e98b7c, type: 2}
+  - {fileID: 11400000, guid: f5f7bf2ff61da93409749e10caca3d6a, type: 2}
+  - {fileID: 11400000, guid: 9c1bd2de0bd9f8b4e8ed2b8404ece8b0, type: 2}
+  - {fileID: 11400000, guid: bc495197f1b429049adc4d3ca04ce094, type: 2}
+  - {fileID: 11400000, guid: 3c77ef9502383464a9d329b922729cfd, type: 2}
+  - {fileID: 11400000, guid: 75083dd1a1977d74a9a6b5f8444f191a, type: 2}
+  - {fileID: 11400000, guid: 7c6238556d61e5348b384376dc5aa9d9, type: 2}
+  - {fileID: 11400000, guid: 6a7ca7425b1f2e04ba7753ebcf7aa868, type: 2}
+  - {fileID: 11400000, guid: a6fa850d5af9c3e4babec21e8077a454, type: 2}
+  - {fileID: 11400000, guid: 8816473023a2aca40bb7d6037f07b990, type: 2}
+  - {fileID: 11400000, guid: b92d00b1395059046a13c8de8e4b0678, type: 2}
+  - {fileID: 11400000, guid: 4ae61aa2350540d4582c60a95bab0b22, type: 2}
+  - {fileID: 11400000, guid: 49849290f2989824fbe72d6c2081bf8a, type: 2}
+  - {fileID: 11400000, guid: 9ad719822ab6b3942a955819488eb412, type: 2}
+  - {fileID: 11400000, guid: b0b24f8318b3fba4899c7fcd6f0a53c1, type: 2}
+  - {fileID: 11400000, guid: dae87ac673bd46b419195f5c03457cbd, type: 2}
+  - {fileID: 11400000, guid: 7bf840c9034ee9e459f564f28dbcece4, type: 2}
+  - {fileID: 11400000, guid: 69b66756aa0b7a14081afc2459ded660, type: 2}
+  - {fileID: 11400000, guid: 9c91c07cbb0edac40a69fda1dabc420b, type: 2}
+  - {fileID: 11400000, guid: 8c86561c638457b4cb4444ba3cb0c415, type: 2}
+  - {fileID: 11400000, guid: 2be61224ff4bf5f46a447c127b48294c, type: 2}
+  - {fileID: 11400000, guid: 6048082236343c44d8cc354450f1d479, type: 2}
+  - {fileID: 11400000, guid: 6c07f6a31ebed4a4b8b8a26858e404db, type: 2}
+  - {fileID: 11400000, guid: dc9d13a628f61024493410fa6fb83f66, type: 2}
+  - {fileID: 11400000, guid: 11167b86e9563a845af8a89fb96e034f, type: 2}
+  - {fileID: 11400000, guid: b85113a5b019d35438b74afaac73b720, type: 2}
+  - {fileID: 11400000, guid: ed28a698c9657004da34d71c139395f4, type: 2}
+  - {fileID: 11400000, guid: 3f25933e9241d404195981a2eb08ec09, type: 2}
+  - {fileID: 11400000, guid: 70b4feeb5bf310241aaa4d44d76d66da, type: 2}
+  - {fileID: 11400000, guid: 1ef4746adbee7ab4baf13c295ed0913f, type: 2}
+  - {fileID: 11400000, guid: bcea85351a84ed144a453037b9e0a304, type: 2}
+  - {fileID: 11400000, guid: 263119cff460e6142a47c89e97d3fc19, type: 2}
+  - {fileID: 11400000, guid: 56e90bfeb3559e446b81fbde3ddeb1b8, type: 2}
+  - {fileID: 11400000, guid: bf965c00171bb3e4ba9d161bf7748fdb, type: 2}
+  - {fileID: 11400000, guid: 2e071bb58f28a3d45a0fb4e934e9d16f, type: 2}
+  - {fileID: 11400000, guid: 2a96fe55482ee15429e682c2cb47fc7a, type: 2}
+  - {fileID: 11400000, guid: 7ef7d318252afb64a8b01ef84b3a222b, type: 2}
+  - {fileID: 11400000, guid: 0b8996215f94e9642935401ad6fea5d5, type: 2}
+  - {fileID: 11400000, guid: ace1c0d3cf68b5744bfa7eb6772723ac, type: 2}
+  - {fileID: 11400000, guid: e21cd35f2dc591242a46c363a84a8ffb, type: 2}
+  - {fileID: 11400000, guid: 6ebc32d9ce786db4088f90fada5f61d5, type: 2}
+  - {fileID: 11400000, guid: a9c219ddc8e4a6548ad29c29eacc8ef6, type: 2}
+  - {fileID: 11400000, guid: bb4fa0a624e29ac43968b118ddc54ada, type: 2}
+  - {fileID: 11400000, guid: e8e00d584fc6442489001d403530cd06, type: 2}
+  - {fileID: 11400000, guid: ce8564a8a9d3e444b9d79fc8c73af165, type: 2}
+  - {fileID: 11400000, guid: 293514a6dbc265c4f974f2a6d7273e2d, type: 2}
+  - {fileID: 11400000, guid: 1f3705a1f35bbfb4e8ae08e8d742e07e, type: 2}
+  - {fileID: 11400000, guid: 90113066d8db58d4590f2c76ef789f64, type: 2}
+  - {fileID: 11400000, guid: 590acd11ec076ce45a5ac4c69fa499a8, type: 2}
+  - {fileID: 11400000, guid: 39f3990fff02eb34595ec97bd945becb, type: 2}
+  - {fileID: 11400000, guid: 6f64ed46f5b2ead478615d15201e6f0b, type: 2}
   bkg: {fileID: 0}
-  hasDialogue: 0
-  dialogueNode: 
+  hasDialogue: 1
+  dialogueNode: Renatto_Gets_A_LAPDANCE
   teleportPlayer: 0
   teleLocation: {fileID: 0}
   newSceneTeleport: 0

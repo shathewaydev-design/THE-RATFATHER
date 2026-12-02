@@ -166674,6 +166674,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1372097235}
+  - {fileID: 1698854340}
   - {fileID: 2033159653}
   - {fileID: 1006771255}
   - {fileID: 20060930}
@@ -166687,7 +166688,6 @@ Transform:
   - {fileID: 2011232547}
   - {fileID: 344127059}
   - {fileID: 1457333507}
-  - {fileID: 1698854340}
   - {fileID: 389871089}
   - {fileID: 1090764821}
   - {fileID: 1022657230}
@@ -191724,10 +191724,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa17a6f17c48c4c4685a09aefa047b81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicCutsceneManager
-  testIntro: {fileID: 11400000, guid: 24b606e4e084fcc41bb21bab5e6fe392, type: 2}
   advanceAction: {fileID: 6855829365645724083, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   cutscenePanel: {fileID: 1648196351}
   currComicPanel: {fileID: 834068543}
+  dialoguePanel: {fileID: 1628755733}
   fadeIn: {fileID: 542918892}
   fadeOut: {fileID: 671646200}
   fadeOutAnimator: {fileID: 671646203}
@@ -234585,6 +234585,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af49b2d94cc59244eadca9db8b142933, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NRYLevelManager
+  renattoGetsALapDance: {fileID: 11400000, guid: 7b8617e28c989ab41939da3b1c65bbdd, type: 2}
+  renattoTakesAVoyage: {fileID: 11400000, guid: cb9a0d7bbba66594f8f8a627d3047be2, type: 2}
   hasEnteredClubOnce: 0
 --- !u!1 &1700361409
 GameObject:
