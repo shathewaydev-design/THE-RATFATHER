@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using System;
+using System.Diagnostics;
 
 public class DayManager : MonoBehaviour, IDataPersistence
 {
@@ -25,7 +26,8 @@ public class DayManager : MonoBehaviour, IDataPersistence
     public int currentDay = 1;
 
     private bool hasLoadedData = false;
-    
+    [Header("Conditions")]
+    [SerializeField] private bool isSlumsTutorialComplete = true;
 
     public enum Level
     {
@@ -42,9 +44,9 @@ public class DayManager : MonoBehaviour, IDataPersistence
     [SerializeField] private int maxDaysAtSlumps = 7;
     [SerializeField] private int maxDaysAtNRY = 7;
 
-    [Header("End Game - Soldato Boss")]
-    public bool allSlumpsQuestsAreCompleted;
-    public GameObject gameOverUI;
+    // [Header("End Game - Soldato Boss")]
+    // public bool allSlumpsQuestsAreCompleted;
+    // public GameObject gameOverUI;
 
     [Header("End Game - Casino Boss")]
     public bool allCasinoQuestsAreCompleted;
@@ -112,14 +114,15 @@ public class DayManager : MonoBehaviour, IDataPersistence
         {
             ResumeLoadedDay();
         }
-
+        SubscribeToEvents();
     }
 
     private void Update()
     {
         if (!isDayActive)
             return;
-
+        if(isSlumsTutorialComplete)
+            return;
         timeLeft -= Time.deltaTime;
         timeLeft = Mathf.Max(0f, timeLeft);
 
@@ -175,7 +178,7 @@ public class DayManager : MonoBehaviour, IDataPersistence
         // Validate the clock configuration.
         if (TotalGameMinutes <= 0)
         {
-            Debug.LogError("Ending time must be later than starting time.");
+            UnityEngine.Debug.LogError("Ending time must be later than starting time.");
             isDayActive = false;
             return;
         }
@@ -207,7 +210,7 @@ public class DayManager : MonoBehaviour, IDataPersistence
         // Validate the clock configuration.
         if (TotalGameMinutes <= 0)
         {
-            Debug.LogError("Ending time must be later than starting time.");
+            UnityEngine.Debug.LogError("Ending time must be later than starting time.");
             isDayActive = false;
             return;
         }
@@ -282,36 +285,30 @@ public class DayManager : MonoBehaviour, IDataPersistence
     private void EndWeek()
     {
         
-        if (allSlumpsQuestsAreCompleted)
-        {
-            FightSlumpsBoss();
-        }
-        else if (allCasinoQuestsAreCompleted)
-        {
-            FightCasinoBoss();
-        }
-        else
-        {
-            GameOver();
-        }
+        // if (allSlumpsQuestsAreCompleted)
+        // {
+        //     FightSlumpsBoss();
+        // }
+        // else if (allCasinoQuestsAreCompleted)
+        // {
+        //     FightCasinoBoss();
+        // }
+        // else
+        // {
+        //     GameOver();
+        // }
         OnWeekEnd?.Invoke();
+        ResetWeek();
+        UnityEngine.Debug.Log("End of week!");
+    }
+    private void SlumsTutorialComplete()
+    {
+        isSlumsTutorialComplete = false;
     }
 
-    private void FightSlumpsBoss()
-    {
-        Debug.Log("Prepare for the final showdown with a Slumps Boss!");
-        ResetWeek();
-    }
-
-    private void FightCasinoBoss()
-    {
-        Debug.Log("Prepare for the final showdown with a Casino Boss!");
-        ResetWeek();
-    }
 
     private void GameOver()
     {
-        gameOverUI.SetActive(true);
         ResetWeek();
     }
 
@@ -319,6 +316,21 @@ public class DayManager : MonoBehaviour, IDataPersistence
     {
         currentDay = 1;
         StartDay();
+    }
+    private void SubscribeToEvents()
+    {
+        if(SlumsLevelManager.Instance != null)
+        {
+            SlumsLevelManager.Instance.OnSlumsTutorialComplete += SlumsTutorialComplete;    
+        }
+        
+    }
+    private void OnDisable()
+    {
+        if(SlumsLevelManager.Instance != null)
+        {
+            SlumsLevelManager.Instance.OnSlumsTutorialComplete -= SlumsTutorialComplete;
+        }
     }
 
     private void OnDestroy()
@@ -331,12 +343,14 @@ public class DayManager : MonoBehaviour, IDataPersistence
     {
         this.currentDay = data.currentDay;
         this.timeLeft = data.timeLeft;
+        this.isSlumsTutorialComplete = data.isSlumsTutorialComplete;
         //this.currentGameLevel = data.currentGameLevel;
     }
     public void SaveData(ref GameData data)
     {
         data.currentDay = this.currentDay;
         data.timeLeft = this.timeLeft;
+        data.isSlumsTutorialComplete = this.isSlumsTutorialComplete;
         //data.currentGameLevel = this.currentGameLevel;
     }
 }

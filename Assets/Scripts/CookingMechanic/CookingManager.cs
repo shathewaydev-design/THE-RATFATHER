@@ -72,7 +72,6 @@ public class CookingManager : MonoBehaviour, IInteractable
     private int currentStepIndex = -1;
 
     [Header("Input")]
-    public ThirdPersonController thirdPersonController;
     private bool playerInRange = false;
     bool hasInteracted = false;
     public List<IngredientButton> selectedIngredients = new List<IngredientButton>();//store selected ingredients that are selected when player click on IngredientButton.
@@ -108,8 +107,7 @@ public class CookingManager : MonoBehaviour, IInteractable
     void Start()
     {
         cookingPotGeo.SetActive(true);
-        thirdPersonController = ThirdPersonController.Instance;
-        thirdPersonController.OnStopInteract += ExitCookingMode;
+        SubscribeToEvents();
         mainCamera.Priority = 10;
         cookingPotCamera.Priority = 0;
     }
@@ -136,6 +134,14 @@ public class CookingManager : MonoBehaviour, IInteractable
     {
         UpdatePrompt();
         // HidePrompt();
+        //reset ingredient button
+        foreach (IngredientButton ingredient in selectedIngredients)
+        {
+            ingredient.ResetSelectionBool();
+            Debug.Log("Reset bool");
+        }
+        selectedIngredients.Clear();
+
         inventoryBigPanel.SetActive(true);
         cookButtonUI.SetActive(true);
         playerGeo.SetActive(false);
@@ -146,7 +152,7 @@ public class CookingManager : MonoBehaviour, IInteractable
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
-        thirdPersonController.GetComponent<PlayerInput>().SwitchCurrentActionMap("Cooking");
+        ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Cooking");
         //swap camera to cooking pot camera
         mainCamera.Priority = 0;
         cookingPotCamera.Priority = 10;
@@ -180,8 +186,17 @@ public class CookingManager : MonoBehaviour, IInteractable
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        thirdPersonController.GetComponent<PlayerInput>().SwitchCurrentActionMap("Player");
+        ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Player");
     }
+    private void ClearSelectedIngredients()
+    {
+        selectedIngredients.Clear();
+    }
+    private void ClearSelectedCheeses()
+    {
+        selectedCheeses.Clear();
+    }
+    
 
     // ---------- FLOW ----------
     private void SetStep(int newIndex)
@@ -241,7 +256,7 @@ public class CookingManager : MonoBehaviour, IInteractable
     {
         
         SetStep(1);
-        thirdPersonController.GetComponent<PlayerInput>().SwitchCurrentActionMap("Mouse");
+        ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Mouse");
     }
 
     public void StartHeat()
@@ -255,7 +270,7 @@ public class CookingManager : MonoBehaviour, IInteractable
         
         SetStep(3);
         cookingQualityUI.TurnOnTotalQualityPanel();
-        thirdPersonController.GetComponent<PlayerInput>().SwitchCurrentActionMap("Cooking");
+        ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Cooking");
     }
 
     public void FinishCooking()
@@ -464,10 +479,22 @@ public class CookingManager : MonoBehaviour, IInteractable
             step.root.SetActive(false);
         }
     }
+    private void SubscribeToEvents()
+    {
+        if (ThirdPersonController.Instance != null)
+        {
+            ThirdPersonController.Instance.OnStopInteract += ExitCookingMode;
+            ThirdPersonController.Instance.OnOpenInventory += ClearSelectedIngredients;
+            ThirdPersonController.Instance.OnOpenInventory += ClearSelectedCheeses;
+        }
+    }
     private void OnDestroy()
     {
-        if (thirdPersonController == null) return;
-
-        thirdPersonController.OnStopInteract -= ExitCookingMode;
+        if (ThirdPersonController.Instance != null)
+        {
+            ThirdPersonController.Instance.OnStopInteract -= ExitCookingMode;
+            ThirdPersonController.Instance.OnOpenInventory -= ClearSelectedIngredients;
+            ThirdPersonController.Instance.OnOpenInventory -= ClearSelectedCheeses;
+        }
     }
 }

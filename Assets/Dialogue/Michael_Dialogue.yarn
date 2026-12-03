@@ -17,7 +17,6 @@ title: Michael_CheesePreference
 ---
 <<dialogue_active>>
 Michael: ...You selling cheese?
-
 -> What kind of cheese do you usually like?
     Michael: Downer, mostly. Helps me keep my head straight. There's enough things out there trying to make me lose it.
     <<jump Michael_CheesePreference>>
@@ -27,7 +26,6 @@ Michael: ...You selling cheese?
 -> I'll see what I can do.
     Michael: Alright, alright. Don't go making a big fuss about it.
     <<begin_free_sample>>
-    <<end_conversation>>
 -> Never mind.
     Michael: No worries, bro. Take your time.
     <<end_conversation>>
@@ -53,14 +51,12 @@ title: Michael_Customer
 ---
 <<dialogue_active>>
 Michael: Oh, hey. Back again?
-
 -> I'm new to the area. Any tips?
     Michael: Keep your head down, don't ask too many questions, and definitely don't get involved with the wrong crowd.
     Michael: Trust me on that one.
 -> Interested in some more cheese?
     Michael: You know me too well. Let's see what you've got.
     <<begin_selling>>
-    <<end_conversation>>
 -> Just checking in.
     Michael: That's nice of you, bro. Not many people do that around here.
     <<end_conversation>>

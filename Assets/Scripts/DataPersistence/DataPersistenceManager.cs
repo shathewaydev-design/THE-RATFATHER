@@ -74,7 +74,7 @@ public class DataPersistenceManager : MonoBehaviour
         // Load any daved ddata from a file using the data handler
         this.gameData = dataHandler.Load();
         //start a new game if the data is null and we're configured to initialize data for debugging purposes
-        if(this.gameData != null && initializeDataIfNull)
+        if(this.gameData == null && initializeDataIfNull)
         {
             NewGame();
         }

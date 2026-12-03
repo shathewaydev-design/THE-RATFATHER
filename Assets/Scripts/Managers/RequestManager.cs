@@ -69,16 +69,13 @@ public class RequestManager : MonoBehaviour
 
     private void GenerateRequest(CustomerData customer) 
     { 
-        // check if request can be genrated here?
         if (HasActiveRequest(customer))
             return;
 
         if (!customer.isActiveCustomer)
             return;
 
-        // also check timer, but for now test previous perameter
-
-        // otherwise, add a new request!
+        //add a new request!
         RequestData newRequest = new RequestData();
         newRequest.customer = customer;
         newRequest.requestQuantity = UnityEngine.Random.Range(1, 6); // random number between 1 and 5
@@ -93,9 +90,6 @@ public class RequestManager : MonoBehaviour
         activeRequests.Add(newRequest);
         // Notify UI that a new request has been created.
         OnRequestCreated?.Invoke(newRequest);
-
-        UnityEngine.Debug.Log("New request created for " + customer.npcProfile.npcName);
-
     }
 
     private void CheckForNewRequests() // checks whether or not customer should generate a request MAY NOT BE NEEDED
@@ -164,7 +158,7 @@ public class RequestManager : MonoBehaviour
             return null;
         }
 
-        int totalQuantity = 0;
+        int submittedQuantity = 0;
 
         bool correctType = true;
         bool correctQuality = true;
@@ -180,7 +174,7 @@ public class RequestManager : MonoBehaviour
                 return null;
             }
 
-            totalQuantity += deliveryItem.quantity;
+            submittedQuantity += deliveryItem.quantity;
             
             //if player gives 4 low qualit cheese, this would return 4
 
@@ -194,76 +188,94 @@ public class RequestManager : MonoBehaviour
             }
 
             // This assumes higher enum values mean better quality.
-            if ((int)submittedQuality < (int)request.requestQuality)
+            if (!IsQualityEnough(submittedQuality, request.requestQuality))
             {
                 correctQuality = false;
             }
+            
         }
-            if (correctType)
-            {
-                points--;
-            }
-            if (correctQuality)
-            {
-                points--;
-            }
+        if (!correctType)
+        {
+            points--;
+            UnityEngine.Debug.Log("incorrect type");
+        }
+        if (!correctQuality)
+        {
+            points--;
+            UnityEngine.Debug.Log("incorrect quality");
+        }
 
-            if(totalQuantity != request.requestQuantity)
-            {
-                correctQuantity = false;
-                points--;
-            }
+        if(submittedQuantity < request.requestQuantity)
+        {
+            correctQuantity = false;
+            points--;
+            UnityEngine.Debug.Log("incorrect quantity");
+        }
 
-            RequestResult result = new RequestResult();
+        RequestResult result = new RequestResult();
 
-            result.correctType = correctType;
-            result.correctQuantity = correctQuantity;
-            result.correctQuality = correctQuality;
-            result.correctRequirements = points;
+        result.correctType = correctType;
+        result.correctQuantity = correctQuantity;
+        result.correctQuality = correctQuality;
+        result.correctRequirements = points;
 
-            // Determine outcome and payment.
-            float quantityRatio = Mathf.Clamp01((float)totalQuantity / request.requestQuantity);
+        // Determine outcome and payment.
+        float quantityRatio = Mathf.Clamp01((float)submittedQuantity / request.requestQuantity);
 
-            UnityEngine.Debug.Log("reputation: " + ReputationManager.Instance.GetReputationMultiplier());
-            UnityEngine.Debug.Log("estimated pay: " + request.estimatedPay);
-            UnityEngine.Debug.Log("total quantity: " + totalQuantity);
-            UnityEngine.Debug.Log("request quantity " + request.requestQuantity);
-            UnityEngine.Debug.Log("quantity ratio: " + quantityRatio);
+        UnityEngine.Debug.Log("estimated pay: " + request.estimatedPay);
+        UnityEngine.Debug.Log("total quantity: " + submittedQuantity);
+        UnityEngine.Debug.Log("request quantity " + request.requestQuantity);
+        UnityEngine.Debug.Log("quantity ratio: " + quantityRatio);
 
-            //make sure it scales with the submitted quantity of cheese
-            switch (points)
-            {
-                case 3:
-                    result.outcome = RequestOutcome.Perfect;
-                    result.paymentEarned = request.estimatedPay;
-                    ReputationManager.Instance.AddReputation(2);
-                    break;
+        //make sure it scales with the submitted quantity of cheese
+        switch (points)
+        {
+            case 3:
+                result.outcome = RequestOutcome.Perfect;
+                result.paymentEarned = request.estimatedPay;
+                ReputationManager.Instance.AddReputation(2);
+                break;
 
-                case 2:
-                    result.outcome = RequestOutcome.Partial;
-                    result.paymentEarned = Mathf.RoundToInt(request.estimatedPay * quantityRatio * 0.8f);
-                    ReputationManager.Instance.AddReputation(1);
-                    break;
+            case 2:
+                result.outcome = RequestOutcome.Partial;
+                result.paymentEarned = Mathf.RoundToInt(request.estimatedPay * quantityRatio * 0.8f);
+                ReputationManager.Instance.AddReputation(1);
+                break;
 
-                case 1:
-                    result.outcome = RequestOutcome.Partial;
-                    result.paymentEarned = Mathf.RoundToInt(request.estimatedPay * quantityRatio * 0.5f);
-                    ReputationManager.Instance.AddReputation(1);
-                    break;
+            case 1:
+                result.outcome = RequestOutcome.Partial;
+                result.paymentEarned = Mathf.RoundToInt(request.estimatedPay * quantityRatio * 0.5f);
+                ReputationManager.Instance.AddReputation(1);
+                break;
 
-                case 0:
-                    result.outcome = RequestOutcome.Failed;
-                    result.paymentEarned = 0;
-                    ReputationManager.Instance.AddReputation(-2);
-                    result.strikeAdded = true;
-                    break;
-            }
+            case 0:
+                result.outcome = RequestOutcome.Failed;
+                result.paymentEarned = 0;
+                ReputationManager.Instance.AddReputation(-2);
+                result.strikeAdded = true;
+                break;
+        }
 
-            // Apply consequences.
-            ApplyDeliveryResult(request, result);
+        // Apply consequences.
+        ApplyDeliveryResult(request, result);
 
-            return result;
+        return result;
     } 
+    private bool IsQualityEnough(Quality submitted, Quality required)
+    {
+        switch (required)
+        {
+            case Quality.Low:
+                return true;
+            case Quality.Medium:
+                return submitted == Quality.Medium || submitted == Quality.High;
+            case Quality.High:
+                return submitted == Quality.High;
+
+            default:
+                return false;
+        }
+    }
     private void ApplyDeliveryResult(RequestData request, RequestResult result)
     {
         CustomerData customer = request.customer;

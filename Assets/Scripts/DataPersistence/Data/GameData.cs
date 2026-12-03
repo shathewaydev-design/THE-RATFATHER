@@ -22,6 +22,11 @@ public class GameData
     public List<CheeseSaveData> playerCheese = new List<CheeseSaveData>();
     //id of cheese, quantity
     // What cheese the player has/ ScriptableObject
+    //SLUMPS TUTORIAL
+    public SlumsTutorialSaveData slumsTutorialSaveData = new SlumsTutorialSaveData();
+    public bool introCutscenePlayed = false; 
+    public bool isSlumsTutorialComplete;
+    //
     public float currencyInInventory;
     // Chedz
     // [NPCs]
@@ -52,6 +57,10 @@ public class GameData
         this.currentGameLevel = Level.Slumps;
         this.playerIngredients = new List<IngredientSaveData>();
         this.playerCheese = new List<CheeseSaveData>();
+        //SLUMPS TUTORIAL
+        this.slumsTutorialSaveData = new SlumsTutorialSaveData();
+        this.introCutscenePlayed = false;
+        this.isSlumsTutorialComplete = false;
     }
 
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-
+using StarterAssets;
 public class RecipeMenuUI : MonoBehaviour
 {
     public Button cookButton;
@@ -81,6 +81,7 @@ public class RecipeMenuUI : MonoBehaviour
     void Start ()
     {
         //cookButton.interactable = false;
+        SubscribeToEvents();
     }
     public void ResetSelections()//reset all buttons
 {
@@ -104,4 +105,18 @@ public class RecipeMenuUI : MonoBehaviour
 
     //cookButton.interactable = false;
 }
+    private void SubscribeToEvents()
+    {
+        if (CookingManager.Instance != null)
+        {
+            ThirdPersonController.Instance.OnOpenInventory += ResetSelections;
+        }
+    }
+    private void OnDisable()
+    {
+        if (CookingManager.Instance != null)
+        {
+            ThirdPersonController.Instance.OnOpenInventory -= ResetSelections;
+        }
+    }
 }

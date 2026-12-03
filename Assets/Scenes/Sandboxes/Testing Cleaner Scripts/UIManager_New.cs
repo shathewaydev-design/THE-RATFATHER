@@ -27,7 +27,6 @@ public class UIManager_New : MonoBehaviour
 
     private void Start()
     {
-        //UpdateCurrency();
         UpdateCurrency();
     }
 

@@ -2,7 +2,6 @@ title: Hoshi_Introduction
 ---
 <<dialogue_active>>
 Hoshi: Oh? A new face.
-
 -> Interested in some cheese?
     Hoshi: Perhaps. Tell me what you're selling.
     <<jump Hoshi_CheesePreference>>
@@ -19,7 +18,6 @@ Hoshi: Oh? A new face.
         Hoshi: I've heard whispers of a place called Velvet Tail.
         Hoshi: Maybe you'll find someone there who knows more than they should.
         <<end_conversation>>
-
 -> Never mind.
     Hoshi: Have a good day, then.
     <<end_conversation>>
@@ -65,7 +63,6 @@ title: Hoshi_Customer
 ---
 <<dialogue_active>>
 Hoshi: Hello again.
-
 -> Would you like to order more cheese?
     Hoshi: Yes, please. Something like last time.
     <<begin_selling>>

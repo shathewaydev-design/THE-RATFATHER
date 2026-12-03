@@ -5,7 +5,6 @@ Cecilia: Yes? Do you need something?
 -> Interested in some cheese?
     Cecilia: Maybe. What do you have?
     <<jump Cecilia_CheesePreference>>
-
 -> I'm new around here. Any advice?
     Cecilia: Keep your business private. People talk.
     <<jump Cecilia_Introduction>>
@@ -18,7 +17,6 @@ Cecilia: Yes? Do you need something?
     -> What kind of person is this informant?
         Cecilia: The sort who remembers every favor and every debt.
         Cecilia: Don't promise anything unless you're prepared to deliver.
-        <<end_conversation>>
 -> Never mind.
     Cecilia: Alright.
     <<end_conversation>>
@@ -30,16 +28,12 @@ title: Cecilia_CheesePreference
     Cecilia: Downer cheese. Medium quality, if you can manage it.
     Cecilia: I prefer something that helps me settle down.
     <<jump Cecilia_CheesePreference>>
-
 -> Are you particular about quality?
     Cecilia: I am. Medium quality is what I usually look for.
     <<jump Cecilia_CheesePreference>>
-
 -> I'll see what I can find.
     Cecilia: I'll give it a try.
     <<begin_free_sample>>
-    <<end_conversation>>
-
 -> Never mind.
     Cecilia: That's fine.
     <<end_conversation>>
@@ -63,16 +57,13 @@ Cecilia: I was looking for medium quality downer cheese.
 title: Cecilia_Customer
 ---
 Cecilia: Hello. What can I do for you?
-
 -> Would you like some more cheese?
     Cecilia: Yes. Something that helps me relax.
     <<begin_selling>>
     <<end_conversation>>
-
 -> Any advice for me?
     Cecilia: Don't let people see how desperate you are.
     <<end_conversation>>
-
 -> Never mind.
     Cecilia: Take care.
     <<end_conversation>>
@@ -104,7 +95,6 @@ title: Cecilia_NoLongerCustomer
 ---
 <<dialogue_active>>
 Cecilia: What do you want?
-
 -> Got another order for me?
 Cecilia: An order? From me? I think you've mistaken me for someone else.
 Cecilia: I've given you enough chances already. I'm done doing business with you.

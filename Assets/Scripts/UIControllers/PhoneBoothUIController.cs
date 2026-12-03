@@ -420,7 +420,10 @@ public class PhoneBoothUIController : MonoBehaviour
         CursorManager.Instance.LockCursor();
     }
 
-
+    public void TemporarilyHidePhoneBoothUI()
+    {
+        phoneBoothUIPanel.SetActive(false);
+    }
 
 
 

@@ -24,7 +24,6 @@ title: Jeena_CheesePreference
     <<jump Jeena_CheesePreference>>
 ->I'll see what I can do.
     <<begin_free_sample>>
-    <<stop>>
 -> Never mind.
     Jeena: Hmph. Suit yourself.
     <<end_conversation>>
@@ -54,7 +53,7 @@ Jeena: What do you want?
 -> Interested in some more cheese?
     Jeena: Fine, I'll indulge again...
     <<begin_selling>>
-    <<end_conversation>>
+    //<<end_conversation>>
 ===
 title: Jeena_NoRequest
 //this is when player has no active request

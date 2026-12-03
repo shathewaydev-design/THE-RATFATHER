@@ -2,15 +2,12 @@ title: Ronald_Introduction
 ---
 <<dialogue_active>>
 Ronald: What's your business?
-
 -> Interested in some cheese?
     Ronald: Depends on what you're offering.
     <<jump Ronald_CheesePreference>>
-
 -> I'm new around here. Any advice?
     Ronald: Don't get involved in other people's problems.
     <<jump Ronald_Introduction>>
-
 -> Never mind.
     Ronald: Then move along.
     <<end_conversation>>
@@ -23,16 +20,12 @@ title: Ronald_CheesePreference
     Ronald: Downer cheese. Low quality is good enough for me.
     Ronald: I don't need anything special.
     <<jump Ronald_CheesePreference>>
-
 -> Are you particular about quality?
     Ronald: Not at all. Low quality downer cheese is fine.
     <<jump Ronald_CheesePreference>>
-
 -> I'll see what I can find.
     Ronald: Don't keep me waiting.
     <<begin_free_sample>>
-    <<end_conversation>>
-
 -> Never mind.
     Ronald: Your choice.
     <<end_conversation>>
@@ -59,16 +52,13 @@ title: Ronald_Customer
 ---
 <<dialogue_active>>
 Ronald: What now?
-
 -> Need some more cheese?
     Ronald: Fine. Let's see what you've got.
     <<begin_selling>>
     <<end_conversation>>
-
 -> Any advice for me?
     Ronald: Keep your head down.
     <<end_conversation>>
-
 -> Never mind.
     Ronald: Good.
     <<end_conversation>>
@@ -101,7 +91,6 @@ title: Ronald_NoLongerCustomer
 ---
 <<dialogue_active>>
 Ronald: What do you want?
-
 -> Got another order for me?
 Ronald: An order? From me? I think you've mistaken me for someone else.
 Ronald: I've given you enough chances already. I'm done doing business with you.

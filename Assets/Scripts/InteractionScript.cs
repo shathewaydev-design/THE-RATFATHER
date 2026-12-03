@@ -57,10 +57,10 @@ public class InteractionScript : MonoBehaviour
                 continue;
 
             // Check whether the tutorial currently allows this interaction.
-            if (SlumsLevelManager.Instance != null && !SlumsLevelManager.Instance.CanInteract(interactableBehaviour.gameObject))
-            {
-                continue;
-            }
+            // if (SlumsLevelManager.Instance != null && !SlumsLevelManager.Instance.CanInteract(interactableBehaviour.gameObject))
+            // {
+            //     continue;
+            // }
 
             float distance = Vector3.Distance(transform.position, interactableBehaviour.transform.position);
 

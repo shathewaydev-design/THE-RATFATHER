@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using UnityEngine;
 
 
@@ -13,7 +14,7 @@ public enum ReputationTier
 }
 
 
-public class ReputationManager : MonoBehaviour
+public class ReputationManager : MonoBehaviour, IDataPersistence
 {
     public static ReputationManager Instance;
 
@@ -44,6 +45,7 @@ public class ReputationManager : MonoBehaviour
 
         OnReputationChanged?.Invoke(currentReputation);
         currentReputation += amount;
+        UnityEngine.Debug.Log("Current reputation " + currentReputation);
     
     }
     public void RemoveReputation(int amount) 

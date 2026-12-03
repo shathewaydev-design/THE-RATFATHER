@@ -63,13 +63,15 @@ public class NRYLevelManager : MonoBehaviour
 
     private void Start()
     {
-        //ObjectiveManager.Instance.pages[0].objectives.Clear();
+        ObjectiveManager.Instance.ClearActiveObjectives();
+        ObjectiveManager.Instance.AddObjective(nryObjectives[0]);
         //ObjectiveManager.Instance.pages[0].objectives.Add("Ask around for Tommy.");
         //ObjectiveManager.Instance.pages[0].objectives.Add("Continue your 'business'.");
 
         InventorySystem.Instance.AddToCurrency(10000);
         Debug.Log("Currency: " + InventorySystem.Instance.GetCurrency() );
         SubscribeToEvents();
+        InformantFirstPhoneCallCheck();
     }
 
     private void SubscribeToEvents()
@@ -80,6 +82,7 @@ public class NRYLevelManager : MonoBehaviour
         }
         //CasinoEntrance.OnEnteredCasino += FirstTimeEnterCasinoCutscene;
         StripClubBasement.OnEnteredBasementStripClub += LapdanceStripclubCutscene;
+        ObjectiveCallButton.PhoneCallRequested += PhoneCall;
 
     }
 
@@ -97,6 +100,7 @@ public class NRYLevelManager : MonoBehaviour
         }
         //CasinoEntrance.OnEnteredCasino -= FirstTimeEnterCasinoCutscene;
         StripClubBasement.OnEnteredBasementStripClub -= LapdanceStripclubCutscene;
+        ObjectiveCallButton.PhoneCallRequested -= PhoneCall;
     }
 
 
@@ -129,27 +133,42 @@ public class NRYLevelManager : MonoBehaviour
     }
     private void FrancheesquaPhoneCallCheck()
     {
-        if (completedSales >= 3)
+        if (completedSales >= 1)
         {
             if(addFrancheesquaPhoneCallObjective == false && !startFrancheesquaPhoneCall)
             {
                 addFrancheesquaPhoneCallObjective = true;
-                ObjectiveManager.Instance.AddObjective(nryObjectives[0]);
+                ObjectiveManager.Instance.AddObjective(nryObjectives[1]);
             }
             
         }
     }
     private void InformantFirstPhoneCallCheck()
     {
-        if (tommyHintedAlex && tommyHintedHoshi && tommyHintedCecilia && completedSales >= 5)
+        if (tommyHintedAlex && tommyHintedHoshi && tommyHintedCecilia && completedSales >= 1)
         {
             if(addFirstInformantPhoneCallObjective == false && !startInformant_First_PhoneCall)
             {
                 addFirstInformantPhoneCallObjective = true;
-                ObjectiveManager.Instance.AddObjective(nryObjectives[1]);
+                ObjectiveManager.Instance.AddObjective(nryObjectives[2]);
             }
             //ObjectiveManager.Instance.pages[0].objectives.Add("Ask around for Tommy.");
             //ObjectiveManager.Instance.pages[0].objectives.Add("Continue your 'business'.");
+        }
+    }
+    private void PhoneCall()
+    {
+        if(startFrancheesquaPhoneCall == false)
+        {
+            DialogueManager.Instance.StartDialogue("Francheesqua_Phone_Call");
+            startFrancheesquaPhoneCall = true;
+            //ObjectiveManager.Instance.ClearActiveObjectives();
+        }
+        if(startInformant_First_PhoneCall == false)
+        {
+            DialogueManager.Instance.StartDialogue("Informant_First_Call");
+            startInformant_First_PhoneCall = true;
+            //ObjectiveManager.Instance.ClearActiveObjectives();
         }
     }
     // private void FirstTimeEnterCasinoCutscene(Transform transform)
@@ -166,18 +185,19 @@ public class NRYLevelManager : MonoBehaviour
         {
             //Stripclub first Introduction Cutscene
             ComicCutsceneManager.Instance.SetToPlayCutscene(renattoGetsALapDance);
+            UnityEngine.Debug.Log("lapdance");
             stripclubBasement = true;
         }
     }
     public void RemoveFrancheesquaObjective()
     {
         
-        ObjectiveManager.Instance.RemoveObjective(nryObjectives[0]);
+        ObjectiveManager.Instance.RemoveObjective(nryObjectives[1]);
         
     }
     public void RemoveInformant_First_Objective()
     {
-        ObjectiveManager.Instance.RemoveObjective(nryObjectives[1]);
+        ObjectiveManager.Instance.RemoveObjective(nryObjectives[2]);
     }
     private void RoccoCheckMoney()
     {

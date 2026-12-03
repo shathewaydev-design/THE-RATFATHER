@@ -2,15 +2,12 @@ title: Brie_Introduction
 ---
 <<dialogue_active>>
 Brie: Oh, hello. Are you selling something?
-
 -> Interested in some cheese?
     Brie: I might be. What kind do you have?
     <<jump Brie_CheesePreference>>
-
 -> I'm new around here. Any advice?
     Brie: Try to make a few friends. It helps to know people.
     <<jump Brie_Introduction>>
-
 -> Never mind.
     Brie: No problem.
     <<end_conversation>>
@@ -23,16 +20,12 @@ title: Brie_CheesePreference
     Brie: Upper cheese. Low quality is perfectly fine for me.
     Brie: I'm not too demanding.
     <<jump Brie_CheesePreference>>
-
 -> Are you particular about quality?
     Brie: Not really. Low quality upper cheese is enough.
     <<jump Brie_CheesePreference>>
-
 -> I'll see what I can find.
     Brie: Sounds good!
     <<begin_free_sample>>
-    <<end_conversation>>
-
 -> Never mind.
     Brie: Maybe another time.
     <<end_conversation>>
@@ -59,16 +52,12 @@ title: Brie_Customer
 ---
 <<dialogue_active>>
 Brie: Hey! Good to see you.
-
 -> Would you like to order some more cheese?
     Brie: Sure! I'd love some more.
     <<begin_selling>>
-    <<end_conversation>>
-
 -> Any advice for me?
     Brie: Don't be afraid to ask around. You never know who might help.
     <<end_conversation>>
-
 -> Never mind.
     Brie: See you around!
     <<end_conversation>>
@@ -100,7 +89,6 @@ title: Brie_NoLongerCustomer
 ---
 <<dialogue_active>>
 Brie: What do you want?
-
 -> Got another order for me?
 Brie: An order? From me? I think you've mistaken me for someone else.
 Brie: I've given you enough chances already. I'm done doing business with you.

@@ -33,9 +33,9 @@ Renatto: I have to go find my supplies.
 Francheesqua: Alright. Well I have to go to work, I'll keep an eye out for anything that will help.
 You grab some pots.
 Renatto: It's time to get cookin'.
-<<slums_tutorial_intro_finished>>
+<<talked_to_francheesqua_1>>
 ===
-title: Francheesqua_Tell_You_To_Make_Cheese
+title: Francheesqua_Tutorial_Reminder
 ---
 <<dialogue_active>>
 Francheesqua: Still standing around? Go find some ingredients and make yourself some cheese.
@@ -55,6 +55,6 @@ You: So, can I get through that door now?
 Francheesqua: Ha! Eager to get yourself into trouble, are you?
 Francheesqua: Fine. You've earned it. Go on, see what's waiting for you.
 
-<<slums_tutorial_final_finished>>
+<<talked_to_francheesqua_2>>
 ===
 

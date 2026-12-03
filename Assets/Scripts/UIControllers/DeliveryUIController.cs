@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using TMPro;
+using StarterAssets;
 
 public class DeliveryUIController : MonoBehaviour
 {
@@ -316,7 +318,9 @@ public class DeliveryUIController : MonoBehaviour
     public void CloseDelivery()
     {
         ClearSelection();
-
+        if (ThirdPersonController.Instance.GetComponent<PlayerInput>() != null)
+            ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Player");
+        CursorManager.Instance.LockCursor();
         currentRequest = null;
 
         deliveryPanel.SetActive(false);

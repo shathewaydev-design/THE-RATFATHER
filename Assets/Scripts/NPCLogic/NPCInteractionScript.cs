@@ -61,13 +61,18 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
 
         if (profile == null || DialogueManager.Instance == null)
             return;
-        if (!string.IsNullOrEmpty(profile.overrideNode))
+        //FOR TUTORIAL - THIS WOULD ONLY RUN DURING TUTORIAL
+        if (SlumsLevelManager.Instance != null)
         {
-            npcState.hasMetPlayer = true;
-            DialogueManager.Instance.StartConversation(profile.overrideNode, this);
-            return;
+            string tutorialNode = SlumsLevelManager.Instance.GetTutorialDialogueNode(this);
+
+            if (!string.IsNullOrEmpty(tutorialNode))
+            {
+                DialogueManager.Instance.StartConversation(tutorialNode,this);
+                return;
+            }
         }
-        
+
         if (!npcState.hasMetPlayer)
         {
             npcState.hasMetPlayer = true;
@@ -108,6 +113,7 @@ public class NPCInteractionScript : MonoBehaviour, IInteractable
         // Start cheese delivery dialogue.
         DialogueManager.Instance.StartConversation(profile.customerNode, this);
     }
+    
     public void BecomeCustomer()
     {
         npcState.hasMetPlayer = true;

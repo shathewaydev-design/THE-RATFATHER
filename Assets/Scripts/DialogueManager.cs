@@ -26,7 +26,7 @@ public class DialogueManager : MonoBehaviour
 
     public void StartDialogue(string dialogueNode, NPCInteractionScript npc = null)
     {
-        //for monologue
+        //for monologue and phone call
         if (dialogueRunner == null)
         {
             UnityEngine.Debug.LogError("Cannot start dialogue: DialogueRunner is null.");
@@ -52,6 +52,11 @@ public class DialogueManager : MonoBehaviour
     }
     public void StartConversation(string dialogueNode, NPCInteractionScript npc)
     {
+        if (dialogueRunner == null)
+        {
+            UnityEngine.Debug.LogError("Cannot start dialogue: DialogueRunner is null.");
+            return;
+        }
         if (npc == null)
         {
             UnityEngine.Debug.LogError("Cannot start conversation: NPC is null.");
@@ -80,11 +85,37 @@ public class DialogueManager : MonoBehaviour
     {
         isDialogueActive = false;
         // SWITCH INPUT MAP
-        ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Player");
-        CursorManager.Instance.LockCursor();
+        bool inventoryOpen = InventoryUIController.Instance != null && InventoryUIController.Instance.isOpen;
 
-        // DISABLE FURTHER INPUT
-        customLineAdvancer.OnDialogueComplete();
+        bool deliveryOpen = InventoryUIController.Instance != null && InventoryUIController.Instance.isDeliveryMode;
+
+        bool anotherUIIsOpen = inventoryOpen || deliveryOpen;
+
+        if (anotherUIIsOpen)
+        {
+            // Dialogue ended, but the player is still interacting with UI.
+            if (ThirdPersonController.Instance != null)
+            {
+                if (ThirdPersonController.Instance.GetComponent<PlayerInput>() != null)
+                    ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Mouse");
+            }
+
+            CursorManager.Instance.UnlockCursor();
+        }
+        else
+        {
+            // No UI is open, so return control to gameplay.
+            if (ThirdPersonController.Instance != null)
+            {
+                if (ThirdPersonController.Instance.GetComponent<PlayerInput>() != null)
+                    ThirdPersonController.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Player");
+            }
+
+            CursorManager.Instance.LockCursor();
+        }
+
+        if (customLineAdvancer != null)
+            customLineAdvancer.OnDialogueComplete();
 
     }
     public bool GetIsDialogueActive()
@@ -112,22 +143,13 @@ public class DialogueManager : MonoBehaviour
         dialogueRunner.AddCommandHandler("begin_selling", BeginSelling);
         dialogueRunner.AddCommandHandler("end_conversation", EndConversation);
         dialogueRunner.AddCommandHandler("dialogue_active", DialogueActive);
-        dialogueRunner.AddCommandHandler("activate_inventory_consequence", ActivateInventoryConsequence);
-        dialogueRunner.AddCommandHandler("activate_currency_consequence", ActivateCurrencyConsequence);
+        //dialogueRunner.AddCommandHandler("activate_inventory_consequence", ActivateInventoryConsequence);
+        //dialogueRunner.AddCommandHandler("activate_currency_consequence", ActivateCurrencyConsequence);
         
     }
 
     public void BeginSelling() // should bring up inventory. Only the cheese inventory should be available (other tabs unclickable)
     {
-        // PLEASE FILL THIS OUT. IT SHOULD BE SIMPLE
-        // YOU ALSO NEED TO FIX UP THE CODE THAT CHECKS WHETHER 
-        // OR NOT IT IS A TIME TO SELL WHEN INVENTORY IS UP.
-        // YOU ALSO NEED TO ACOUNT FOR PLAYERS SELECTING A CERTAIN AMOUNT/TYPE OF CHEESE WITH OUR NEW
-        // REQUEST SYSTEM
-        // PLEASE REVIEW EVERYTHING AND KEEP IT SIMPLE, STUPD, BUT CLEVER!!
-        // REMEMBER, YOU ARE A PROGRAMMER! I SHOULDN'Y HAVE TO HOLD YOUR HAND THROGUH THIS.
-        // I SHOULD BE ABLE TO TRUST THAT I CAN ASK YOU FOR A SIMPLE SYSTEM LIKE THIS
-        // AND YOU'RE ABLE TO REVIEW WHAT YOU NEED AND CREATE IT
         UnityEngine.Debug.Log("Begin selling");
         if (currentNPC == null)
             return;
@@ -138,11 +160,8 @@ public class DialogueManager : MonoBehaviour
             return;
 
         DeliveryUIController.Instance.OpenDelivery(request);
-        // TODO:
-        // 1. Set UseButton mode to Selling.
-        // 2. Open inventory.
-        // 3. Let the player select cheese.
-        // 4. Pass selected cheese to the request/selling system.
+        CursorManager.Instance.UnlockCursor();
+
     }
     public void BeginFreeSample()
     {
@@ -156,7 +175,11 @@ public class DialogueManager : MonoBehaviour
         // Tell the UseButton that the selected cheese is a free sample,
         // not a normal sale or something the player consumes.
         InventoryUIController.Instance.useButton.GetComponent<UseButton>().SetUseButtonMode(UseButtonMode.FreeSample);
-        InventoryUIController.Instance.ToggleInventory();
+        if (!InventoryUIController.Instance.isOpen)
+        {
+            InventoryUIController.Instance.ToggleInventory();
+        }
+        InventoryUIController.Instance.OpenCheeseInventory();
         CursorManager.Instance.UnlockCursor();
     }
     public void SubmitFreeSample(FinalResultCheese_Runtime cheese)
@@ -175,10 +198,6 @@ public class DialogueManager : MonoBehaviour
 
             // Update the NPC's runtime state.
             currentNPC.BecomeCustomer();
-
-            // TODO: Register this NPC with RequestManager.
-
-            // RequestManager.Instance.RegisterCustomer(currentNPC.Profile);
 
             // Start the acceptance dialogue.
             StartConversation(currentNPC.profile.sampleAcceptedNode, currentNPC);

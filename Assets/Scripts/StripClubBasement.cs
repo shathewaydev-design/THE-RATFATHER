@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 public class StripClubBasement : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class StripClubBasement : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             OnEnteredBasementStripClub?.Invoke();
+            UnityEngine.Debug.Log("Player in basement");
         }
     }
 

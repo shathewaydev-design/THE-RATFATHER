@@ -3,18 +3,22 @@ using UnityEngine;
 using Yarn.Unity;
 using System;
 
-public enum SlumsTutorialStage
+[System.Serializable]
+public class SlumsTutorialSaveData
 {
-    WaitingForIntroCutscene,
-    PlayingOpeningMonologue,
-    TalkToTommy,
-    TalkToFrancheesqua,
-    CraftCheese,
-    TalkToFrancheesquaAgain,
-    Complete
+    public bool talkedToTommy;
+    public bool talkedToFrancheesqua;
+    public bool craftedCheese;
+    public bool talkedToFrancheesquaAgain;
+
+    public bool IsComplete =>
+        talkedToTommy &&
+        talkedToFrancheesqua &&
+        craftedCheese &&
+        talkedToFrancheesquaAgain;
 }
 
-public class SlumsLevelManager : MonoBehaviour
+public class SlumsLevelManager : MonoBehaviour, IDataPersistence
 {
     public static SlumsLevelManager Instance;
     [Header("Tutorial Settings")]
@@ -23,9 +27,10 @@ public class SlumsLevelManager : MonoBehaviour
     [SerializeField] private DialogueRunner dialogueRunner;
     [SerializeField] private List<ObjectiveData> slumpObjectives = new List<ObjectiveData>();
 
-    [SerializeField] private SlumsTutorialStage tutorialStage = SlumsTutorialStage.WaitingForIntroCutscene;
     [SerializeField] private NPCInteractionScript tommyNPC;
     [SerializeField] private NPCInteractionScript francheesquaNPC;
+    SlumsTutorialSaveData tutorialData = new SlumsTutorialSaveData();
+    [SerializeField] private bool introCutscenePlayed = false;
 
     [Header("Level NPCs")]
     [SerializeField] private List<GameObject> levelNPCS = new List<GameObject>();
@@ -39,8 +44,10 @@ public class SlumsLevelManager : MonoBehaviour
     public ComicCutsceneData renattoSeesAnOldFriend;
 
     [Header("Level Progression")]
+
     private int salesCompleted = 0;
     [SerializeField] private bool talkedToRemi = false;
+    [SerializeField] private bool spawnedRemi = false;
     [SerializeField] private int moneyToTriggerCutscene = 1000;//actual in game is 25000?
     [SerializeField] private int moneyToPayOffDebt = 50000;
     [SerializeField] private int requiredDayForLevelComplete = 7;
@@ -48,18 +55,18 @@ public class SlumsLevelManager : MonoBehaviour
     private bool transitionTriggered = false;
     private bool isSubscribedToCutsceneEvent = false;
 
+    public event Action OnSlumsTutorialComplete;
     public event Action GameOver1;
     public event Action GameEnding1;
+    
     private void OnEnable()
     {
-        CookingManager.OnCheeseCrafted += OnCheeseCrafted;
         // InventorySystem.OnCurrencyChange += LevelCompCheck;
 
     }
 
     private void OnDisable()
     {
-        CookingManager.OnCheeseCrafted -= OnCheeseCrafted;
         if (ComicCutsceneManager.Instance != null && isSubscribedToCutsceneEvent)
         {
             ComicCutsceneManager.Instance.OnCutsceneFinished -= OnCutsceneFinished;
@@ -75,6 +82,10 @@ public class SlumsLevelManager : MonoBehaviour
         {
             DayManager.Instance.OnWeekEnd -= LevelCompCheck;
         }
+
+        
+        CookingManager.OnCheeseCrafted -= MarkCheeseCrafted;
+        
     }
 
     private void Awake()
@@ -90,170 +101,139 @@ public class SlumsLevelManager : MonoBehaviour
             return;
         }
 
-        dialogueRunner.AddCommandHandler("slums_tutorial_intro_finished", OnTutorialIntroFinished);
-        dialogueRunner.AddCommandHandler("slums_tutorial_final_finished", OnTutorialFinalFinished);
-        dialogueRunner.AddCommandHandler("Tommy_finished", OnTommyDialogueFinished);
+        dialogueRunner.AddCommandHandler("talked_to_francheesqua_1", MarkFrancheesquaIntroFinished);
+        dialogueRunner.AddCommandHandler("Tommy_finished", MarkTalkedToTommy);
+        dialogueRunner.AddCommandHandler("talked_to_francheesqua_2", MarkFrancheesquaFinalFinished);
         dialogueRunner.AddCommandHandler("Renatto_monologue", OnRenattoMonologueFinished);
         dialogueRunner.AddCommandHandler("Talked_to_Remi", TalkedToRemi);
     }
 
     private void Start()
-    {
+    {   
+        salesCompleted = 6;
         SubscribeToEvents();
         if (francheesquaProf == null || tutorialDoor == null)
         {
             Debug.LogError("SlumsLevelManager: Tutorial references are missing.",this);
             return;
         }
-
-        // Keep the other NPCs unavailable until the tutorial is completed.
-        SetLevelNPCsActive(false);
-
-        if (introCutscene != null && ComicCutsceneManager.Instance != null)
+        ApplyTutorialState();
+        if (!introCutscenePlayed)
         {
+            introCutscenePlayed = true;
             ComicCutsceneManager.Instance.SetToPlayCutscene(introCutscene);
+        }
+        // InitializeLevel();
+
+        //remiNPC.SetActive(false); 
+    }
+    public void InitializeLevel(GameData data)
+    {
+        LoadData(data);
+        ApplyTutorialState();
+
+        if (!introCutscenePlayed)
+        {
+            introCutscenePlayed = true;
+            ComicCutsceneManager.Instance.SetToPlayCutscene(introCutscene);
+        }
+    }
+    private void ApplyTutorialState()
+    {
+        if (tutorialData.IsComplete)
+        {
+            UnlockTutorialDoor();
+            SetLevelNPCsActive(true);
         }
         else
         {
-            Debug.LogWarning("SlumsLevelManager: Intro cutscene or ComicCutsceneManager is missing.",this);
+            SetLevelNPCsActive(false);
         }
-
-        SetTutorialStage(SlumsTutorialStage.WaitingForIntroCutscene);
-
-        //remiNPC.SetActive(false); 
     }
     private void OnCutsceneFinished()
     {
         DialogueManager.Instance.StartDialogue("Renatto_Introduction");
-        SetTutorialStage(SlumsTutorialStage.PlayingOpeningMonologue);
     }
     private void OnRenattoMonologueFinished()
     {
-        if (tutorialStage != SlumsTutorialStage.PlayingOpeningMonologue)
-            return;
-
-        SetTutorialStage(SlumsTutorialStage.TalkToTommy);
-
         Debug.Log("Tutorial: Talk to Tommy.");
     }
-    private void OnTommyDialogueFinished()
+    public void MarkTalkedToTommy()
     {
-        if (tutorialStage != SlumsTutorialStage.TalkToTommy)
-            return;
-
-        SetTutorialStage(SlumsTutorialStage.TalkToFrancheesqua);
-
-        Debug.Log("Tutorial: Talk to Francheesqua.");
-    }
-    private void OnTutorialIntroFinished()
-    {
-        if (tutorialStage != SlumsTutorialStage.TalkToFrancheesqua)
-            return;
-
-        francheesquaProf.overrideNode = "Francheesqua_Tell_You_To_Make_Cheese";
-
-        SetTutorialStage(SlumsTutorialStage.CraftCheese);
-
-        Debug.Log("Tutorial: Collect ingredients and make cheese.");
+        tutorialData.talkedToTommy = true;
+        CheckTutorialCompletion();
     }
 
-    private void OnCheeseCrafted(FinalResultCheese_Runtime cheese)
+    public void MarkFrancheesquaIntroFinished()
     {
-        if (tutorialStage != SlumsTutorialStage.CraftCheese)
-            return;
-
-        francheesquaProf.overrideNode = "Francheesqua_Slums_Done";
-
-        SetTutorialStage(SlumsTutorialStage.TalkToFrancheesquaAgain);
-
-        Debug.Log("Tutorial: Cheese crafted! Talk to Francheesqua again.");
+        tutorialData.talkedToFrancheesqua = true;
+        CheckTutorialCompletion();
     }
 
-    private void OnTutorialFinalFinished()
+    public void MarkCheeseCrafted(FinalResultCheese_Runtime finalResultCheeseRuntime)
     {
-        if (tutorialStage != SlumsTutorialStage.TalkToFrancheesquaAgain)
-            return;
-
-        francheesquaProf.overrideNode = null;
-
-        SetTutorialStage(SlumsTutorialStage.Complete);
-
-        UnlockTutorialDoor();
-        SetLevelNPCsActive(true);
-
-        Debug.Log("Slums tutorial completed!");
+        //this is used to listen for tutorial session for now
+        tutorialData.craftedCheese = true;
+        CheckTutorialCompletion();
     }
-    
 
-    private void SetTutorialStage(SlumsTutorialStage newStage)
+    public void MarkFrancheesquaFinalFinished()
     {
-        tutorialStage = newStage;
-
-        switch (tutorialStage)
+        tutorialData.talkedToFrancheesquaAgain = true;
+        CheckTutorialCompletion();
+    }
+    private void CheckTutorialCompletion()
+    {
+        if (tutorialData.IsComplete)
         {
-            case SlumsTutorialStage.TalkToFrancheesqua:
-            {
-                ObjectiveData talkObjective = FindObjective("Talk To Francheesqua");
-
-                if (talkObjective != null)
-                {
-                    ObjectiveManager.Instance.AddObjective(talkObjective);
-                }
-                break;
-            }
-
-            case SlumsTutorialStage.CraftCheese:
-            {
-                ObjectiveData talkObjective = FindObjective("Talk To Francheesqua");
-                ObjectiveData cheeseObjective = FindObjective("Craft Cheese");
-
-                if (talkObjective != null)
-                {
-                    ObjectiveManager.Instance.RemoveObjective(talkObjective);
-                }
-                if (cheeseObjective != null)
-                {
-                    ObjectiveManager.Instance.AddObjective(cheeseObjective);
-                }
-
-                Debug.Log("Objective: Craft cheese.");
-                break;
-            }
-
-            case SlumsTutorialStage.TalkToFrancheesquaAgain:
-            {
-                ObjectiveData cheeseObjective = FindObjective("Craft Cheese");
-                ObjectiveData talkAgainObjective = FindObjective("Talk to Francheesqua Again");
-
-                if (cheeseObjective != null)
-                {
-                    ObjectiveManager.Instance.RemoveObjective(cheeseObjective);
-                }
-                if (talkAgainObjective != null)
-                {
-                    ObjectiveManager.Instance.AddObjective(talkAgainObjective);
-                }
-
-                break;
-            }
-
-            case SlumsTutorialStage.Complete:
-            {
-                ObjectiveData talkAgainObjective = FindObjective("Talk to Francheesqua Again");
-                ObjectiveData debtObjective = FindObjective("Pay Off Debt");
-
-                if (talkAgainObjective != null)
-                {
-                    ObjectiveManager.Instance.RemoveObjective(talkAgainObjective);
-                }
-                if (debtObjective != null)
-                {
-                    ObjectiveManager.Instance.AddObjective(debtObjective);
-                }
-                break;
-            }
+            CompleteTutorial(); 
         }
     }
+    public string GetTutorialDialogueNode(NPCInteractionScript npc)
+    {
+        if (npc == tommyNPC)
+        {
+            if (!tutorialData.talkedToTommy)
+                return "Tommy_Introduction";
+
+            return null;
+        }
+
+        if (npc == francheesquaNPC)
+        {
+            if (!tutorialData.talkedToFrancheesqua)
+                return "Francheesqua_Introduction";
+            if (tutorialData.craftedCheese && !tutorialData.talkedToFrancheesquaAgain)
+            {
+                return "Francheesqua_Slums_Done";
+            }
+
+            return "Francheesqua_Tutorial_Reminder";
+        }
+
+        return null;
+    }
+    private void CompleteTutorial()
+    {
+        UnlockTutorialDoor();
+        SetLevelNPCsActive(true);
+        ObjectiveData payOffDebtObjective = FindObjective("Pay Off Debt");
+        if(ObjectiveManager.Instance != null)
+        {
+            ObjectiveManager.Instance.AddObjective(payOffDebtObjective);
+        }
+        OnSlumsTutorialComplete?.Invoke();
+        Debug.Log("Slums tutorial completed!");
+    }
+    //this will be implemented when the tutorial is more fleshed out
+    // private void UpdateTutorialObjective()
+    // {
+    //     ObjectiveData payOffDebtObjective = FindObjective("Pay Off Debt");
+    //     if(ObjectiveManager.Instance != null)
+    //     {
+    //         ObjectiveManager.Instance.AddObjective(payOffDebtObjective);
+    //     }
+    // }
 
     private ObjectiveData FindObjective(string objectiveName)
     {
@@ -281,28 +261,7 @@ public class SlumsLevelManager : MonoBehaviour
             }
         }
     }
-    public bool CanInteract(GameObject target)
-    {
-        switch (tutorialStage)
-        {
-            case SlumsTutorialStage.TalkToTommy:
-                return target == tommyNPC.gameObject;
 
-            case SlumsTutorialStage.TalkToFrancheesqua:
-            case SlumsTutorialStage.TalkToFrancheesquaAgain:
-                return target == francheesquaNPC.gameObject;
-
-            case SlumsTutorialStage.CraftCheese:
-                // Allow pickups and the cooking pot.
-                return true;
-
-            case SlumsTutorialStage.Complete:
-                return true;
-
-            default:
-                return false;
-        }
-    }
     //Remi Checks
     private void RemiCheck()
     {
@@ -311,9 +270,12 @@ public class SlumsLevelManager : MonoBehaviour
             Debug.LogError("SlumsLevelManager: Remi NPC reference is missing.", this);
             return;
         }
+        Debug.Log("RemiCheck: Sales completed = " + salesCompleted);
         salesCompleted++;
-        if (salesCompleted >= 5)
+        if (salesCompleted >= 5 && !spawnedRemi)
         {
+            spawnedRemi = true;
+            Debug.Log("Spawn Remi");
             remiNPC.SetActive(true);
             //spawn Remi so player can talk to him and trigger soldato cutscene later
         }
@@ -421,5 +383,26 @@ public class SlumsLevelManager : MonoBehaviour
         {
             Debug.LogError("SlumsLevelManager: DayManager instance is missing.", this);
         }
+
+        CookingManager.OnCheeseCrafted += MarkCheeseCrafted;
+        
+    }
+    public void LoadData(GameData data)
+    {
+        if (data.slumsTutorialSaveData == null)
+        {
+            tutorialData = new SlumsTutorialSaveData();
+        }
+        else
+        {
+            tutorialData = data.slumsTutorialSaveData;
+        }
+
+        introCutscenePlayed = data.introCutscenePlayed;
+        }
+    public void SaveData(ref GameData data)
+    {
+        data.slumsTutorialSaveData = tutorialData;
+        data.introCutscenePlayed = this.introCutscenePlayed;
     }
 }

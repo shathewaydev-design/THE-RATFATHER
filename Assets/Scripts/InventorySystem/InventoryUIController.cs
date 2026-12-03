@@ -10,10 +10,8 @@ public class InventoryUIController : MonoBehaviour
     [SerializeField] private GameObject inventoryBigPanel;
     [SerializeField] private GameObject ingredientInventoryPanel;
     [SerializeField] private GameObject cheeseInventoryPanel;
-    [SerializeField] private GameObject logPanel;
     public GameObject useButton;//ref to use button to pass to cheese button
     
-    public ThirdPersonController thirdPersonController;
     public bool isOpen = false;
     [Header("Input")]
     public List<CheeseButton> selectedCheeses = new List<CheeseButton>();//store selected cheeses that are selected when player click on CheeseButton.
@@ -38,12 +36,10 @@ public class InventoryUIController : MonoBehaviour
 
     void Start()
     {
-        thirdPersonController = ThirdPersonController.Instance;
         inventoryBigPanel.SetActive(isOpen);
         ingredientInventoryPanel.SetActive(isOpen);
         cheeseInventoryPanel.SetActive(isOpen);
-        logPanel.SetActive(isOpen);
-        thirdPersonController.OnOpenInventory += ToggleInventory;
+        ThirdPersonController.Instance.OnOpenInventory += ToggleInventory;
     }
     void Update()
     {
@@ -57,12 +53,12 @@ public class InventoryUIController : MonoBehaviour
         itemInfoPanel.Hide();
 
         inventoryBigPanel.SetActive(isOpen);
-        // Debug.Log(
-        // $"ToggleInventory CALLED | " +
-        // $"Object: {gameObject.name} | " +
-        // $"Instance ID: {GetInstanceID()} | " +
-        // $"Frame: {Time.frameCount} | " +
-        // $"IsOpen: {isOpen}");
+        Debug.Log(
+        $"ToggleInventory CALLED | " +
+        $"Object: {gameObject.name} | " +
+        $"Instance ID: {GetInstanceID()} | " +
+        $"Frame: {Time.frameCount} | " +
+        $"IsOpen: {isOpen}");
         //ingredientInventoryPanel.SetActive(isOpen);
 
         //play inventory Sounds
@@ -76,7 +72,6 @@ public class InventoryUIController : MonoBehaviour
         {   
             ingredientInventoryPanel.SetActive(false);
             cheeseInventoryPanel.SetActive(false);
-            logPanel.SetActive(false);
             
             ClearCheeseSelection();
         }
@@ -92,13 +87,13 @@ public class InventoryUIController : MonoBehaviour
         }
         else
         {
-            DialogueManager_New dialogueManager = DialogueManager_New.Instance;
+            DialogueManager dialogueManager = DialogueManager.Instance;
             if(dialogueManager != null)
             {
-                if (DialogueManager_New.Instance.isDialogueActive)
+                if (DialogueManager.Instance.GetIsDialogueActive())
                 {
                     CursorManager.Instance.UnlockCursor();
-                    DialogueManager_New.Instance.ResumeDialogue();
+                    Debug.Log("InventoryUIController: Dialogue is active, cursor unlocked.");
                 }
             }
             else
@@ -113,7 +108,6 @@ public class InventoryUIController : MonoBehaviour
 
         ingredientInventoryPanel.SetActive(true);
         cheeseInventoryPanel.SetActive(false);
-        logPanel.SetActive(false);
 
         itemInfoPanel.Hide();//hide info panel
     }
@@ -123,20 +117,10 @@ public class InventoryUIController : MonoBehaviour
 
         ingredientInventoryPanel.SetActive(false);
         cheeseInventoryPanel.SetActive(true);
-        logPanel.SetActive(false);
 
         itemInfoPanel.Hide();
     }
-    public void OpenLogPanel()
-    {
-        ClearCheeseSelection();
 
-        ingredientInventoryPanel.SetActive(false);
-        cheeseInventoryPanel.SetActive(false);
-        logPanel.SetActive(true);
-        
-        itemInfoPanel.Hide();
-    }
     public void IsSellingCheese()
     {
         isSelling = true;
@@ -241,8 +225,8 @@ public class InventoryUIController : MonoBehaviour
     }
     private void OnDestroy()
     {
-        if (thirdPersonController == null) return;
+        if (ThirdPersonController.Instance == null) return;
 
-        thirdPersonController.OnOpenInventory -= ToggleInventory;
+        ThirdPersonController.Instance.OnOpenInventory -= ToggleInventory;
     }
 }
